@@ -1,3 +1,8 @@
+## v3.0.43 — 2026-12-15
+- Abrir coletas inicia um mapa limpo, mesmo quando os arquivos têm os mesmos nomes. Para conservar salas e ajustes, salve com Ctrl+S e reabra o projeto .topologia.
+- Clique na sala e arraste uma das oito alças com Ctrl para ajustar suas bordas. O tamanho respeita os equipamentos internos e pode ser desfeito com Ctrl+Z.
+- Os títulos das salas evitam as etiquetas das portas. Ao colar localidades, indicações de origem como (banner) e (DTA) ficam fora do nome da sala.
+
 ## v3.0.42 — 2026-12-15
 - O mapa e a lista lateral agrupam os equipamentos pelo nome da sala, sem o IP e sem observações como “nome provisório”. A correção também se aplica ao abrir projetos anteriores.
 - Ao colar ou importar a lista, o IP entre parênteses pode vir com ou sem dois-pontos. As indicações “sem sala na planilha” e “fora da planilha” entram em Sem localidade.

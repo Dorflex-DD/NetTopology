@@ -2,11 +2,11 @@
 
 Transforme coletas CDP e LLDP em um mapa da rede. Siga um cabo de uma porta à outra, confira qual switch responde pelo IP virtual e exporte o inventário por equipamento.
 
-**[Baixar v3.0.42 para Windows x64 · ZIP de 47,7 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.42/NetTopology_v3.0.42_executavel_sem-runtime.zip)** · [Notas da versão e SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/latest)
+**[Baixar v3.0.43 para Windows x64 · ZIP de 47,7 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.43/NetTopology_v3.0.43_executavel_sem-runtime.zip)** · [Notas da versão e SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/latest)
 
 [Exemplo de rede](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Todos os comandos](comandos-coleta.txt) · [Histórico](CHANGELOG-PUBLICO.md)
 
-> **Novidade na v3.0.42** · O mapa e a lista lateral reúnem os equipamentos da mesma sala. O IP entre parênteses identifica o equipamento e fica fora do título.
+> **Novidade na v3.0.43** · Abrir coletas inicia um mapa limpo. Para recuperar salas e ajustes, salve com **Ctrl+S** e abra o arquivo `.topologia`.
 
 ![Mapa de Engenharia com quatro switches de demonstração agrupados por HSRP e VRRP](docs/pares.png)
 
@@ -41,6 +41,8 @@ Guarde o log da sessão com o nome do equipamento e o comando antes de cada resp
 | Compartilhar o desenho | Exporte o mapa em PDF, PNG ou SVG. Para editar em outra ferramenta, use Visio ou draw.io. |
 
 ### Localidades por texto
+
+Clique na sala, mantenha **Ctrl** pressionado e arraste uma das oito alças. Para desfazer, use **Ctrl+Z**.
 
 Use uma linha por equipamento. A localidade informada tem prioridade sobre a inferida pela coleta.
 
