@@ -2,11 +2,11 @@
 
 Transforme coletas CDP e LLDP em um mapa da rede. Siga um cabo de uma porta à outra, confira qual switch responde pelo IP virtual e exporte o inventário por equipamento.
 
-**[Baixar v3.0.41 para Windows x64 · ZIP de 47,7 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.41/NetTopology_v3.0.41_executavel_sem-runtime.zip)** · [Notas da versão e SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/latest)
+**[Baixar v3.0.42 para Windows x64 · ZIP de 47,7 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.42/NetTopology_v3.0.42_executavel_sem-runtime.zip)** · [Notas da versão e SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/latest)
 
 [Exemplo de rede](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Todos os comandos](comandos-coleta.txt) · [Histórico](CHANGELOG-PUBLICO.md)
 
-> **Novidade na v3.0.41** · A barra superior mantém a mesma altura ao maximizar e restaurar a janela. Para ganhar mais espaço no mapa, recolha o menu lateral pelo botão acima de **Início**.
+> **Novidade na v3.0.42** · O mapa e a lista lateral reúnem os equipamentos da mesma sala. O IP entre parênteses identifica o equipamento e fica fora do título.
 
 ![Mapa de Engenharia com quatro switches de demonstração agrupados por HSRP e VRRP](docs/pares.png)
 
@@ -45,7 +45,7 @@ Guarde o log da sessão com o nome do equipamento e o comando antes de cada resp
 Use uma linha por equipamento. A localidade informada tem prioridade sobre a inferida pela coleta.
 
 ```text
-SW-HSRP-1  Prédio Central
+SW-HSRP-1 (192.0.2.1) Prédio Central
 SW-HSRP-2  Prédio Central
 SW-VRRP-1  Sala Técnica
 SW-VRRP-2  Sala Técnica

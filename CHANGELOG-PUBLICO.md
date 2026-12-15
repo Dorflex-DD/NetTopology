@@ -1,3 +1,7 @@
+## v3.0.42 — 2026-12-15
+- O mapa e a lista lateral agrupam os equipamentos pelo nome da sala, sem o IP e sem observações como “nome provisório”. A correção também se aplica ao abrir projetos anteriores.
+- Ao colar ou importar a lista, o IP entre parênteses pode vir com ou sem dois-pontos. As indicações “sem sala na planilha” e “fora da planilha” entram em Sem localidade.
+
 ## v3.0.41 — 2026-12-15
 - Corrigida a faixa vazia que aparecia acima dos botões ao restaurar a janela no tema moderno. A barra mantém a mesma altura em janela normal, maximizada e restaurada.
 
