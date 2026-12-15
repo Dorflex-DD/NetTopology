@@ -1,3 +1,7 @@
+## v3.0.44 — 2026-12-15
+- Em Início, cada arquivo recente tem um × para retirar apenas seu atalho. Limpar lista remove todo o histórico, sem apagar arquivos nem fechar o mapa aberto.
+- Coletas abertas juntas podem ser reabertas em conjunto ou individualmente. A lista da bandeja acompanha a limpeza.
+
 ## v3.0.43 — 2026-12-15
 - Abrir coletas inicia um mapa limpo, mesmo quando os arquivos têm os mesmos nomes. Para conservar salas e ajustes, salve com Ctrl+S e reabra o projeto .topologia.
 - Clique na sala e arraste uma das oito alças com Ctrl para ajustar suas bordas. O tamanho respeita os equipamentos internos e pode ser desfeito com Ctrl+Z.
