@@ -1,0 +1,750 @@
+## v3.0.41 — 2026-12-15
+- Corrigida a faixa vazia que aparecia acima dos botões ao restaurar a janela no tema moderno. A barra mantém a mesma altura em janela normal, maximizada e restaurada.
+
+## v3.0.40 — 2026-12-15
+- O menu lateral recolhido ocupa 31% menos largura. Com a tela em 125%, a barra passa de 65 para 45 pixels.
+- Os ícones e a altura dos botões mantêm o tamanho anterior. Ao expandir o menu, os nomes e a largura continuam iguais.
+
+## v3.0.39 — 2026-12-15
+- Em Todos juntos, a lista e o texto copiado usam ## para fabricantes e # para modelos e sistemas. Os 19 perfis individuais continuam disponíveis.
+- O inventário reconhece Huawei CloudEngine com YunShan OS V600 e mostra modelo, versão e patch quando informados.
+- Em pilhas Huawei com esse formato, o mapa identifica o modelo do mestre mesmo quando o reserva aparece primeiro.
+
+## v3.0.38 — 2026-12-15
+- A coleta agora oferece 19 perfis, com opções próprias para Cisco IOS XR, Cisco Business e Dell OS6, OS9 e OS10.
+- O mapa e o inventário identificam portas e vizinhos nas tabelas LLDP do Dell OS6 e OS10.
+- No Huawei, o mapa usa a prioridade em operação e a preempção do VRRP e identifica cobre ou fibra quando a interface informa o meio físico.
+- Os perfis FortiGate e FortiSwitch incluem novos comandos de roteamento, PoE e spanning tree conforme o equipamento.
+
+## v3.0.37 — 2026-12-15
+- O mapa agora lê a preempção do VRRP na coluna Pre, mesmo quando a coluna Own indica outro valor.
+- A coleta Cisco IOS e IOS-XE inclui os detalhes de HSRP, VRRP e GLBP, além dos resumos.
+- O inventário combina o resumo e os detalhes do mesmo grupo sem duplicar o gateway.
+
+## v3.0.36 — 2026-12-15
+- Em L2 + L3, os pares de gateways HSRP, VRRP e GLBP aparecem lado a lado em um quadro com o IP virtual e os papéis de cada equipamento.
+- O quadro reúne as VLANs do mesmo par e mostra a prioridade e a preempção quando disponíveis na coleta.
+
+## v3.0.35 — 2026-12-15
+- Ao ativar SPOF, os oito estilos do mapa mostram um ponto vermelho com contorno branco nos equipamentos identificados como pontos únicos de falha.
+- O Resumo por switch ajusta a largura aos nomes dos equipamentos. Nomes longos podem ocupar mais de uma linha.
+- O painel do mapa usa o mesmo tamanho de fonte do menu lateral, inclusive nos títulos, nas camadas e nas localidades.
+
+## v3.0.34 — 2026-12-15
+- Botões, abas e filtros seguem o mesmo padrão visual no mapa, nas tabelas, no inventário, na exportação e nas configurações.
+- No inventário, as setas ocupam menos espaço e o seletor de vizinhos fica alinhado com as opções de exportação.
+- Nas janelas de confirmação, Cancelar aparece antes da ação principal.
+
+## v3.0.33 — 2026-12-14
+- Ao abrir coletas, escolha um TXT ou Excel de localidades ou cole uma lista de equipamentos e salas. Essa etapa é opcional.
+- No mapa, use Colar texto para atualizar as localidades sem criar um arquivo. A lista tem prioridade sobre a coleta e preserva os ajustes manuais.
+- As abas Mapa, Locais e Exibir agrupam as opções do painel. A navegação pode ser expandida para mostrar os nomes dos atalhos.
+
+## v3.0.32 — 2026-12-14
+- O painel do mapa permite carregar localidades por TXT ou Excel. No TXT, escreva o nome do equipamento e a localidade na mesma linha. Os dados importados têm prioridade sobre a coleta e preservam os ajustes manuais.
+- O painel ficou mais compacto. A lista de localidades mostra os nomes em mais de uma linha e alinha as quantidades à direita.
+- Os nomes das salas e localidades ficam no canto superior esquerdo dos quadros, com espaço reservado para os títulos.
+
+## v3.0.31 — 2026-12-14
+- A janela maximizada aproveita o espaço acima dos botões da barra de título.
+- A atualização mostra o progresso do download, o volume recebido quando o tamanho é desconhecido e a etapa em andamento durante a verificação e a instalação.
+- Os títulos das localidades se ajustam ao espaço dentro dos quadros, com quebra de linha e preferência por áreas livres de cabos e portas.
+
+## v3.0.30 — 2026-12-14
+- O mapa por localidade organiza os equipamentos por camada e permite importar localidades, prédios, salas e racks do Excel. A posição manual tem prioridade.
+- A visualização L2 e L3 separa os rótulos das sub-redes e usa conexões ortogonais.
+- O inventário distingue APs identificados e prováveis. A aba Verificação de APs mostra as evidências e as portas para conferir.
+- O Excel de vizinhos detalha a origem e o destino com as duas portas, o core, os enlaces únicos e os anúncios CDP para conferir.
+- As páginas com exportação própria deixam de repetir o botão superior. Os nomes dos mapas incluem o estilo escolhido.
+- O inventário STP inclui a prioridade de fábrica e orientações para modelos e modos compatíveis.
+
+## v3.0.29 — 2026-12-14
+- A lista Todos juntos agora inclui os comandos dos 15 perfis de coleta. São 201 comandos distintos e 37 no perfil Cisco IOS e IOS-XE.
+- A coleta por fabricante e por SSH ganhou consultas de pilhas, transceptores, PoE, agregação de portas, STP, GLBP e roteamento, conforme o equipamento.
+- A leitura do VTP distingue as versões suportadas da versão em uso, inclusive em saídas antigas do Cisco IOS.
+
+## v3.0.28 — 2026-12-13
+- O inventário permite escolher os tipos de equipamento e exportar fichas com vizinhos de rede, portas locais e remotas e até três saltos.
+- O desenho de vizinhos começa com a origem à esquerda. Cada salto tem sua própria tabela de ligações. Os cabos em ângulo seguem dobras de 90° e os cruzamentos usam lombadas.
+- A análise de interfaces e VLANs e a comparação entre coletas passam a considerar as informações disponíveis em cada equipamento.
+
+## v3.0.27 — 2026-12-13
+- O inventário preserva a seleção e as opções de exportação ao abrir fichas da mesma rede. Na exportação em lote, os arquivos existentes são preservados e os novos recebem um sufixo.
+- A Engenharia distingue a capacidade informada pelo módulo da velocidade negociada no enlace. O NetBox reconhece portas multigigabit e grupos de interfaces com nomes personalizados.
+- O inventário separa portas com ausência de módulo confirmada (SM) das que têm ausência apenas inferida (SM?). O resumo inclui as portas sem confirmação. Nos switches em pilha, a verificação considera a placa de uplink do próprio membro.
+- A exportação para o NetBox usa o tipo coletado na interface e evita atribuir cobre ou fibra apenas pelo nome da porta.
+- A busca e o inventário cruzam MAC e VLAN quando a tabela ARP identifica o segmento. Se houver mais de um IP possível, o campo fica vazio. Desmarcar a opção de IP de gerência também oculta na tabela de hosts os endereços de gerência vindos das outras coletas.
+- O mapa e o inventário distinguem fibra, cobre e DAC a partir do tipo de porta e do módulo instalado. A velocidade ou a sigla SFP sozinha não confirma fibra. Se faltarem dados, o meio fica como não informado.
+- A lista de inventário mostra quantos equipamentos têm dados e quantos só aparecem como vizinhos. Marque Incluir vizinhos para consultar e exportar a rede completa. O rodapé mostra quantos equipamentos vão para o arquivo.
+- O Excel identifica a VLAN de voz e permite localizar endereços MAC e IP na aba Hosts por porta. O CSV e o JSON também incluem os endereços aprendidos quando disponíveis.
+- O painel físico identifica as interfaces pelo nome completo, separa os membros da pilha e distingue as portas sem módulo. O resumo mostra a contagem dessas portas. A tela, o Excel e o PDF identificam os módulos SFP e QSFP e mostram a variante quando disponível.
+- O PDF usa letras maiores, quebra as descrições longas em linhas e indica no resumo as páginas de cada equipamento com coleta direta.
+
+## v3.0.26 — 2026-12-13
+- Mantenha Ctrl pressionado e arraste um trecho do cabo para ajustar o caminho sem mover as portas. Um aviso no mapa explica o gesto. Solte o botão antes de soltar Ctrl ou pressione Esc para cancelar.
+- Selecione equipamentos com Ctrl + clique e arraste o grupo. As dobras dos cabos ajustados entre eles acompanham o movimento. Ctrl + Z desfaz e Ctrl + Y refaz.
+- Aproxime ou afaste os equipamentos selecionados, ajuste o espaçamento horizontal e vertical do mapa ou use a compactação automática.
+- Engenharia e Padrão aproveitam os quatro lados do núcleo quando há espaço, priorizam ligações retas e sinalizam cruzamentos. A opção Ao redor distribui os vizinhos em torno do equipamento central.
+- Quando o LLDP informa um endereço MAC como identificador da porta, o mapa usa o nome da interface disponível na descrição.
+- Na Engenharia, os cabos chegam aos equipamentos nas duas pontas. O desenho não usa mais a barra preta que sobrava ao lado dos enlaces.
+- No mapa, escolha Layer 2, Layer 3 ou L2 + L3 sem perder o zoom, mover equipamentos ou refazer o desenho.
+- Em Detalhes das camadas, escolha quais informações de portas, VLANs, STP, EtherChannel, endereços, gateways e roteamento ficam visíveis.
+- O projeto guarda a visualização e os filtros. Projetos antigos com o estilo Camada 3 abrem na visualização Layer 3 em Engenharia.
+- As exportações do mapa acompanham as camadas selecionadas. O inventário e os relatórios continuam com os dados das coletas.
+
+## v3.0.25 — 2026-12-13
+- No estilo Padrão, o mapa aproxima os equipamentos ligados entre si e reduz cruzamentos no traçado automático dos cabos.
+- Na Camada 3, grupos grandes de sub-redes aparecem em colunas sob o roteador correspondente. As redes de trânsito e os gateways continuam identificados.
+- Ao abrir vários arquivos, o diagnóstico evita repetir o aviso de falta de vizinhos e considera as descobertas do equipamento em todo o conjunto.
+
+## v3.0.24 — 2026-12-13
+- O mapa começa em Engenharia. É possível mudar o estilo e salvar as posições de cada desenho no projeto.
+- As exportações para draw.io e Visio mantêm os cabos do mapa de Engenharia e destacam os bloqueios do STP.
+- O diagnóstico considera todos os trechos do equipamento antes de avisar que faltam vizinhos CDP ou LLDP.
+- O leitor reconhece o proprietário VRRP com dois indicadores e o gateway do resumo GLBP.
+- Os relatórios em Word, PDF e Excel incluem gateways, protocolos, vizinhos de roteamento e sub-redes da camada 3.
+
+## v3.0.23 — 2026-12-12
+- Diagnóstico: a contagem de redundância na tela (rodapé, Início, cartões do Diagnóstico, painel do equipamento e realce no mapa) não conta mais computadores, telefones e pontos de acesso, igual ao relatório.
+- Topologia: o aviso de rede partida volta a aparecer quando um switch só tem servidores ligados; aparelhos com nomes como IMPRESSORA-N4020 não viram switch; Dell N-series com sufixo (N1524P, N3024F) é reconhecido como switch.
+- Diagnóstico: porta desligada numa VLAN que não existe não gera mais aviso alto; portas sem cabo saem num aviso só por switch; o aviso de nome de VLAN diferente sai uma vez por par de switches e ignora o nome padrão.
+- Localizar: diz "sem tabela de MAC" quando o equipamento não tem a tabela coletada.
+
+## v3.0.22 — 2026-12-12
+- Topologia: cruza o resumo e os detalhes do LLDP quando a porta local está ausente. Reconhece nomes colados à porta, estações anunciadas por LLDP e switches Dell N1524.
+- Inventário: evita duplicar chassis com códigos regionais e inclui módulos ópticos identificados pela descrição e pelo serial. A revisão de hardware (VID) aparece no Excel, CSV e JSON.
+- Diagnóstico: distingue a VLAN de voz da de dados, informa portas suspensas em agregados e compara a VLAN nativa com a anunciada pelo vizinho. Os relatórios incluem os avisos de VLAN, saúde das interfaces e camada 3.
+- Topologia: o mesmo aparelho não aparece mais duas vezes na mesma porta quando o CDP e o LLDP mandam o nome de jeitos diferentes (ponto no fim, nome cortado em 20 letras ou sem nome no LLDP).
+- Topologia: vários equipamentos no mesmo arquivo (log de terminal, ssh de um switch para outro, prompts do Huawei/H3C, Extreme e FortiGate com VDOM) agora são separados certo; nomes de porta abreviados ("Hun", "For", "Two", "Fiv") e colunas coladas nas tabelas do Huawei/H3C são lidos certo.
+- Topologia: equipamento coletado sem IP pega o IP de gerência que os vizinhos anunciam; tipo do equipamento mais certo (servidores ESXi/Proxmox/Windows, switches SONiC/Cumulus, pontos de acesso).
+- Inventário: número de série, peças, fontes e ventiladores de Huawei, H3C, Juniper e Aruba; pilhas com o modelo de cada membro; módulo de cada porta nos Nexus; lista de materiais sem peça repetida; agregados fora da contagem de portas; "--More--" colado não some mais com linhas.
+- Spanning Tree: MST com instâncias e região, Huawei/H3C, Juniper, Aruba e ProCurve; avisa STP desligado, a mesma VLAN com raízes diferentes num cabo, portas presas por inconsistência (o cabo fica âmbar no mapa); menos avisos falsos (portfast no core, mudanças antigas, MST com RSTP, prioridade com o número da VLAN somado).
+- PoE: orçamento estourado por membro da pilha ou módulo; leitura de Huawei, H3C e Aruba.
+- VLANs e trunks: leitura de Huawei, H3C, Juniper, Aruba e FortiSwitch (também pela configuração); sem aviso falso por poda; avisa porta de acesso numa VLAN que não existe ou está suspensa e porta híbrida com VLAN diferente do outro lado.
+- Telas: aba Spanning Tree mostra "Por instância" no MST; o modelo do Nexus aparece pelo código do produto; a coluna "Modo (* inferido)" mostra o modo lido na coleta (inclusive Híbrido).
+- Visual: tabelas com linha de 22 e colunas na largura do texto (nada cortado); seleção, cores de situação e barra de título iguais ao padrão comum nos 3 visuais; lista suspensa do Windows 7 sem texto cortado.
+- Leitura de coletas grandes um pouco mais rápida.
+
+## v3.0.21 — 2026-12-12
+- Mapa: com o painel da direita aberto, a barra de baixo não corta mais o último botão. Quando não cabe, os botões ficam só com o ícone (o nome aparece ao passar o mouse); com espaço, os nomes voltam.
+
+## v3.0.20 — 2026-12-12
+- Localizar: no Ctrl+K, digite um IP ou MAC e o app mostra em que switch, porta e VLAN o aparelho está, com o caminho até o core.
+- Coletar por SSH: nova opção no Início e no menu Arquivo. Conecta nos equipamentos, roda só comandos de leitura, grava a coleta e abre no mapa. A senha não é gravada; a chave de cada equipamento é conferida a cada conexão. Para coletar outro grupo com outra senha, a opção "Acrescentar ao mapa aberto" já vem marcada e junta tudo no mesmo mapa.
+- Mapa Camada 3: novo estilo de mapa com roteadores, sub-redes, gateway redundante (HSRP/VRRP) e vizinhos OSPF/BGP/EIGRP, com aviso quando uma vizinhança não fechou.
+- Relatório para o cliente em PDF e Word: capa, resumo, mapa, problemas por gravidade com recomendação, inventário e lista de materiais. O IP de gerência só sai se você marcar a opção.
+- NetBox: exporta os CSVs de importação em massa (localidades, modelos, equipamentos, interfaces, cabos e IPs) com a ordem de importação.
+- Diagnóstico: novos grupos "VLANs e trunks" (VLAN nativa diferente e VLANs permitidas só de um lado do cabo), "Saúde das interfaces" (porta desativada por erro, CRC, colisões tardias, descartes), "O que faltou na coleta" (os comandos que faltaram, por equipamento) e "Camada 3".
+- Cabos com VLAN bloqueada pelo Spanning Tree: a dica do cabo diz quais VLANs estão bloqueadas, e a marcação vai também para draw.io, Visio e Mermaid.
+- Excel, PDF e JSON: levam a análise de Spanning Tree, VTP e PoE, e o Excel ganha a coluna de PoE.
+## v3.0.19 — 2026-12-12
+- Mapa: o painel da direita é refeito uma vez só por clique (antes eram duas), deixando a seleção mais leve e estável.
+
+## v3.0.18 — 2026-12-12
+- Mapa: a tela não pisca mais ao clicar; o que foi marcado continua marcado e a barra de baixo, o Resumo e o painel da direita não são refeitos a cada clique.
+- Mapa: o botão direito num equipamento já marcado não desmarca mais e o menu fica aberto.
+- Janela: o tema só é reaplicado ao maximizar ou restaurar (antes podia ficar se reaplicando e piscando).
+- Pasta vigiada: quando a pasta não reconecta, as coletas não são recarregadas de 10 em 10 segundos.
+
+## v3.0.17 — 2026-12-12
+- Spanning Tree: port-channel bloqueado agora aparece no mapa (cabos em âmbar) e nas interfaces; porta parada por inconsistência (ROOT_Inc, LOOP_Inc e outras) entra na lista e gera aviso grave no Diagnóstico.
+- Spanning Tree: acabou o falso aviso de "modos misturados" quando os switches estão no mesmo modo; raiz lida também pelo show spanning-tree root (inclusive Nexus) e no H3C; prioridade certa no Huawei/H3C com MSTP.
+- VTP: o app lê o show vtp status e avisa sobre domínios diferentes, vários servidores e revisões diferentes no mesmo domínio (risco de um switch apagar as VLANs dos outros).
+- PoE: o app lê o show power inline (também por porta e no formato dos Catalyst 4500/6500) e avisa sobre porta com falha, porta sem energia por falta de orçamento e orçamento acima de 90%.
+- Diagnóstico: novo quadro "VTP e PoE", que aparece quando a coleta traz esses comandos.
+- Comandos abreviados (sh span, sho span, sh ver, sh mac add, sh int sw, disp stp) são lidos.
+- Redes grandes abrem mais rápido: o Spanning Tree é lido de uma vez e editar o mapa não relê os arquivos.
+- MAC virtual de HSRP/VRRP não é mais confundido com o MAC do roteador.
+- Lista de comandos de coleta com show spanning-tree root, show vtp status e show power inline.
+
+## v3.0.16 — 2026-12-12
+- Estilo Engenharia: corrigido o fechamento do app ao abrir redes grandes nesse estilo.
+- Análise de Spanning Tree: o app lê o STP das coletas (Cisco IOS/NX-OS, Arista, Huawei, H3C, Aruba e Juniper) e mostra no Diagnóstico a raiz de cada VLAN, raiz com prioridade padrão, modos misturados, portas bloqueadas, mudanças de topologia demais e falta de portfast/BPDU guard.
+- Mapa: o switch raiz mostra "Raiz do STP" e a prioridade; os outros switches mostram a prioridade; o cabo bloqueado pelo STP fica tracejado em âmbar (com explicação ao passar o mouse e item na legenda do Engenharia).
+- Inventário: nova aba Spanning Tree (resumo, uma linha por VLAN e o papel e o estado de cada porta) e coluna Spanning Tree nas interfaces e nas exportações.
+- Inventário: nova coluna "Modo" (Trunk, Acesso, Acesso* e Roteada), lida de show interfaces switchport; o * indica modo deduzido só pela VLAN. Também nas exportações e no filtro.
+- Inventário e exportações: MAC do switch (MAC da pilha ou MAC base).
+- Tabela de MAC: aceita "show mac-address", guarda a VLAN certa do MAC e não conta duas vezes a mesma tabela coletada de novo.
+- Lista de comandos de coleta com os comandos de Spanning Tree de cada fabricante.
+
+## v3.0.15 — 2026-12-11
+- Estilo Engenharia mais bonito: cada equipamento num cartão em pé com ícone, nome, IP, modelo e portas; nome da porta em etiquetas em pé nos cabos; cada cabo sai do seu ponto do cartão; cascatas centralizadas embaixo do switch de cima.
+- Cercas no mapa: firewalls em alta disponibilidade e gateways redundantes (HSRP/VRRP) aparecem dentro de uma moldura com o nome do grupo e o IP virtual, em todos os estilos.
+- Todos os estilos de mapa mostram as mesmas informações (IP, modelo, resumo das portas, HSRP/VRRP e roteamento); muda só o desenho. Cartões da mesma fileira ficam do mesmo tamanho.
+- Estilo Mermaid no jeito dos diagramas do GitHub: caixas azul-claras arredondadas e setas finas.
+- Access points aparecem no mapa por padrão.
+- Computadores com nome começando em DSK-, NTB-, NB-, PC- ou WKS- são reconhecidos como computador.
+- Inventário, aba Interfaces: nova coluna "MAC da porta" com o MAC de cada porta do switch, busca pelo MAC e o MAC nas exportações (CSV, Excel e JSON). Aparece quando a coleta traz o comando novo (show interfaces / display interface), que entrou na lista de coleta por fabricante.
+- Coletas repetidas do mesmo equipamento se completam, e as correções feitas no inventário ficam guardadas no projeto.
+- Painel do mapa no visual Moderno: botões de escolha mais nítidos.
+- Campos onde se digita IP (destacar no mapa, busca Ctrl+K e filtros do inventário) sem o botão "×", para o IP não ser apagado com um clique sem querer.
+- Ajuda: comandos de coleta separados por fabricante e todos juntos.
+
+## v3.0.14 — 2026-12-11
+- Mapa: cartões, localidades, camadas, imagens, legenda, cabeçalho e cabos só saem do lugar segurando o Ctrl; sem o Ctrl, o arraste anda com o mapa (Ctrl + Alt move fora da grade).
+- Mapa: legenda dos cabos pode ficar no mapa e ser arrastada para onde quiser.
+- Localidades: crie uma localidade vazia ("+ Nova"), troque a cor do bloco e apague as criadas à mão (os equipamentos voltam para a localidade de origem). Com várias coletas, as localidades vêm dos nomes dos equipamentos, juntando os arquivos.
+- Camadas: troque a cor de qualquer camada.
+- Tipos de equipamento: crie tipos novos (ex.: Câmera, Relógio de ponto), renomeie e apague os criados; mude o tipo de um equipamento pelo botão direito.
+- Equipamento: dê um nome próprio no mapa (o nome real fica embaixo) e escreva uma anotação, que aparece ao passar o mouse e sai nas exportações.
+- Resumo por switch: painel no mapa (botão "Resumo") com portas, em uso, sem uso e % de uso, e a mesma tabela completa no Excel, CSV, JSON e PDF.
+- Lista de materiais: quantidade por modelo, módulo óptico e fonte, com os números de série (Excel, JSON e PDF).
+- PDF do inventário: uma página por equipamento, capa com números e sumário, "Página X de N", pilhas grandes divididas por membro e nova coluna "Conectado a".
+- Exportações completas e iguais em CSV, Excel, JSON e PDF: port-channel, "Conectado a", localidade, camada, fibra e DAC separados, coluna "Sem uso" e IP de gerência opcional.
+- Comparar coletas: veja o que entrou, saiu ou mudou (versão, portas, VLAN, vizinhos, módulos e fontes) em relação a uma coleta antiga, e exporte para Excel.
+- Roteadores Cisco 1900, 800 e C1100 aparecem como roteador.
+- Corrigido: o filtro "UTP" do inventário e das tabelas não mostrava as portas de cobre.
+- Coleta da tabela de MAC e do ARP em todos os fabricantes (Cisco, Fortinet, Huawei, H3C, HP/Aruba, Juniper, Extreme, Palo Alto, MikroTik e Dell): os comandos entraram na lista de coleta e, quando faltam CDP/LLDP, as ligações são estimadas por essas tabelas em qualquer fabricante.
+- Inventário, aba Interfaces: coluna "Ligado na porta" com o IP e o MAC do aparelho (ou quantos MACs, ou "Uplink" quando a porta leva a outro switch), busca por IP e MAC e a lista de MACs nos detalhes da porta. Aparece quando a coleta traz a tabela de MAC.
+- Novo estilo de mapa "Engenharia": barramento L3 com roteadores e firewalls, o core, barramento L2 com os switches e as cascatas embaixo; cada equipamento numa caixa com ícone, nome, IP, modelo e resumo das portas; cabos coloridos pela velocidade e pelo meio, com o nome da porta nas duas pontas; legenda e VLANs do core. Exporta em PNG, PDF e SVG.
+- Gateway redundante e roteamento lidos da coleta: HSRP e VRRP (interface, grupo, ativo ou reserva e IP virtual) e os protocolos em uso (OSPF, BGP, EIGRP, RIP, IS-IS, estática), mostrados embaixo do equipamento no estilo Engenharia. Os comandos entraram na lista de coleta, e há uma lista nova separada por fabricante (comandos-coleta-por-fabricante.txt).
+- Trocar ícone: grade com as figuras, filtro por biblioteca e busca; importe bibliotecas de formas do Visio (.vssx, .vsdx) e do PowerPoint (.pptx) ou imagens (PNG, JPG, EMF); aplique o ícone em um equipamento, nos selecionados, no mesmo modelo, em toda a camada ou em todo o tipo.
+## v3.0.13 — 2026-12-11
+- Visual alinhado ao padrão comum dos aplicativos: barra de cima mais baixa no Moderno, com só Configurações e os botões da janela à direita; menus Arquivo, Exibir, Ferramentas e Ajuda nos visuais Windows 7; barra de baixo, tabelas e lista do inventário mais compactas.
+- Configurações: cor de destaque escolhida em quadradinhos coloridos; janela mais alta, com rodapé mais baixo.
+- Cores do mouse e do clique nos botões de destaque iguais às dos outros aplicativos; no modo escuro, o botão principal fica azul com texto branco.
+- Menu do botão direito no mapa com o mesmo desenho em todos os visuais; "Excluir" e "Remover" em vermelho e "Ajustar à tela" com o atalho Ctrl+0.
+- Perguntas (como renomear camada) com o botão principal primeiro.
+- Menu do ícone ao lado do relógio com "Abrir o NetTopology" no topo.
+- Acrescentar coletas ao mapa aberto: botão + na barra (Moderno), Arquivo > Acrescentar ao mapa (Windows 7), Ctrl+Shift+O ou arrastando os arquivos para cima do mapa. Os arquivos que já estão no mapa continuam nele.
+## v3.0.12 — 2026-12-11
+- Mapa: lombadinha nos cruzamentos de cabos em todos os formatos (Em ângulo, Suave, Curva e Reta).
+- Mapa: mova o traçado de um cabo com o mouse, mude o tamanho dos equipamentos, arraste o cabeçalho e a legenda para onde quiser e insira imagens (logo, foto, planta) pelo botão direito, com tamanho ajustável. Tudo fica salvo e sai nas exportações.
+- Mapa: cabeçalho com mais campos (cliente, projeto, local, autor, revisão, data, documento) e opção de quadro com bordas; legenda aparece só se você quiser.
+- Mapa: Ctrl+Z desfaz e Ctrl+Y refaz os ajustes feitos à mão; Delete remove a imagem ou o traçado marcado.
+- O painel de opções do mapa não pisca mais ao clicar em um equipamento ou localidade.
+- Inventário: exporte direto da lista e escolha os equipamentos marcando as caixinhas.
+- Barra superior: o nome do arquivo não fica mais por baixo da busca, e os botões minimizar, maximizar e fechar ocupam a barra inteira.
+- Pacote menor e atualização mais limpa: antes de atualizar, o programa guarda uma cópia dos dados e a versão anterior num único arquivo dentro da pasta do programa, e apaga as sobras ao abrir.
+## v3.0.11 — 2026-12-10
+- Inventário: abrir um equipamento sem portas na coleta (por exemplo, um roteador) não congela mais o programa; no lugar do painel vazio aparece um aviso com o comando que traz as portas.
+- Abrir o inventário de um equipamento ficou mais rápido.
+## v3.0.10 — 2026-12-10
+- O Inventário não fecha mais o programa ao abrir um equipamento sem portas (por exemplo, um roteador); se algum dado da coleta não puder ser mostrado, aparece um aviso e o programa continua aberto.
+- Exportar o inventário de vários equipamentos para Excel: cada aba traz no topo a imagem do painel de portas, como no PDF.
+## v3.0.9 — 2026-12-10
+- Atualizar pelo programa funciona também em internet lenta: o download do pacote não é mais interrompido depois de 20 segundos.
+## v3.0.8 — 2026-12-10
+- O Inventário abre numa lista de todos os equipamentos (com filtro); clique em um para ver o inventário dele e use "Equipamentos" para voltar à lista.
+- Exportar o inventário: deste equipamento, de todos num arquivo (no Excel uma aba por equipamento; no PDF uma página nova por equipamento), um arquivo por equipamento, um arquivo por camada ou um por localidade, em CSV, JSON, PDF ou Excel. O filtro "Só:" escolhe uma camada ou localidade.
+- As tabelas (Equipamentos, Enlaces, Interfaces) ganharam o botão PDF.
+- No painel do equipamento, as abas Resumo, Portas, Conexões e Caminho cabem inteiras.
+- Atualizar pelo programa ficou mais seguro: mostra o andamento do download, aceita um clique só e não trava mais com o erro de arquivo em uso.
+## v3.0.7 — 2026-12-10
+- No painel do equipamento, Camada e Localidade aceitam um nome escrito: um nome que já existe move o equipamento para lá, e um nome novo cria e já move. Funciona também com vários equipamentos marcados com Ctrl.
+- Colocar equipamentos na mesma localidade vai povoando o prédio, e o mapa passa a mostrar os prédios.
+- Arraste o prédio para mover ele e tudo o que está dentro; os equipamentos dentro continuam podendo ser movidos um a um.
+- Arraste a faixa da camada pelo nome, para cima ou para baixo, para trocar a ordem das camadas.
+- O Inventário agora é uma página no menu da esquerda.
+## v3.0.6 — 2026-12-10
+- Ao arrastar um equipamento, os nomes das portas, os port-channels e a moldura dos firewalls em par acompanham o cartão.
+- No formato de cabo "Reta", o nome da porta fica em cima do cabo.
+- A dica ao passar o mouse aparece em cima do cabo também nas curvas e retas.
+- Ctrl+clique fora do cartão ou arrastar o mapa não desmarcam mais os equipamentos marcados.
+- No painel do equipamento, cancelar "+ Nova camada…" volta a lista ao normal, e um nome repetido usa a camada existente.
+- Mapas grandes mais leves ao arrastar, e o nome de arquivo longo não corta mais a busca da barra de cima.
+## v3.0.5 — 2026-12-10
+- Ao arrastar um equipamento no mapa, os cabos dele acompanham o cartão, e os cabos dos outros equipamentos ficam onde estavam.
+- Novo "Formato dos cabos": em ângulo, suave (cantos arredondados), curva ou reta; vale também na imagem e no PDF.
+- Clicar no fundo vazio do mapa desmarca o equipamento e devolve as cores normais.
+- No painel do equipamento, a nova seção "Organização no mapa" muda a camada e a localidade, cria uma nova e devolve o equipamento ao lugar automático.
+- Janelas pequenas e telas com escala de 125% e 150%: as janelas de opções cabem inteiras e o nome do app não some atrás da busca.
+## v3.0.4 — 2026-12-10
+- Novos estilos de mapa: Excalidraw, tldraw, Eraser, Lucidchart e FigJam, além do Padrão e do Mermaid, no claro e no escuro; a imagem e o PDF saem no estilo escolhido.
+- Central de Exportação com botão Visualizar: veja como o mapa fica em cada formato antes de exportar.
+- Inventário físico: switches em pilha abrem direto nas portas, e a nova legenda explica as cores (conectada, livre, desativada) e os tipos de porta (cobre, fibra/SFP, DAC e gerência) com a quantidade e o modelo informado pelo equipamento.
+## v3.0.3 — 2026-12-10
+- Coletas sem CDP/LLDP agora montam o mapa: as ligações são estimadas pelas tabelas de MAC e ARP e aparecem tracejadas, com aviso claro na lista de avisos e na barra inferior.
+- Corrigida a leitura de coletas com banner de linhas "=====", que aparecia no lugar do IP dos equipamentos.
+- Novas exportações: Excalidraw, tldraw, Eraser, Lucidchart e Figma/FigJam.
+- Inventário completo: todos os equipamentos num arquivo só (Excel, CSV ou JSON) ou um arquivo por equipamento.
+- Corrigida a cor dos botões ao passar o mouse no modo claro.
+## v3.0.2 — 2026-12-10
+- Visual renovado em todo o aplicativo, no mesmo padrão dos outros aplicativos da suíte: textos maiores e mais legíveis, botões, campos e filtros com tamanho uniforme e cantos padronizados nos 3 visuais.
+- Configurações mais compactas e organizadas, com o menu das páginas alinhado.
+- Windows 7 Clássico: o item escolhido do menu lateral agora fica com ícone e texto brancos, mais fácil de ler.
+- Corrigida a versão mostrada no título dos Termos de Uso.
+## v3.0.1 — 2026-12-10
+- Corrigida a tela Sobre, que mostrava a versão anterior na linha de autoria; agora a versão é a mesma em todo o aplicativo (Sobre, rodapé, Configurações e verificação de atualizações).
+## v3.0.0 — 2026-12-09
+- Novo estilo de visualização **Mermaid (Fluxograma)** integrado ao mapa interativo com troca em 1 clique (na gaveta lateral, na barra inferior e na busca rápida Ctrl+K), exibindo subgrafos pontilhados por camada/localidade, formas diferenciadas por tipo de ativo (roteador, firewall, switch e servidor) e suporte a exportação direta em `.mmd` / Markdown, além de PNG e PDF nesse estilo.
+- Inventário Físico completamente reformulado: navegação direta entre equipamentos (Anterior/Próximo e seletor), abas fixas no topo, nova aba **VLANs & Trunks**, tabelas pesquisáveis e filtráveis para Interfaces e Módulos (com cópia rápida do número de série), Port-Channels agrupados por agregado, painel frontal interativo com pré-visualização ao passar o mouse e legenda SFP/Fibra, e nova exportação em **PDF** além de CSV, JSON e Excel.
+- Enquadramento automático do mapa corrigido ao abrir coletas e ao alternar painéis laterais, mantendo toda a topologia centralizada e legível nos 3 visuais.
+- Aba Diagnóstico aprimorada com enlaces críticos sem redundância exibidos de forma legível e clicável para centralizar no mapa.
+- Configurações aprimoradas com rodapé de confirmação (Restaurar padrão, OK e Cancelar com reversão imediata), exportação de Equipamentos corrigida em JSON/Excel/CSV, novos filtros por equipamento e tipo de cabo em Interfaces e grade organizada no seletor de ícones.
+## v2.0.2 — 2026-12-04
+- Textos da tela Sobre e da busca rápida simplificados para linguagem direta de usuário, mantendo apenas a versão limpa no rodapé e o selo de verificação digital ativa.
+## v2.0.1 — 2026-12-04
+- Comandos de coleta e leitura da topologia expandidos no mesmo nível completo do Cisco para todos os fabricantes: Huawei VRP, H3C Comware, HPE Aruba (AOS-S/ProCurve e AOS-CX), Juniper Junos, Fortinet (FortiGate e FortiSwitch), Arista EOS, Dell OS10, Extreme EXOS, Palo Alto PAN-OS e MikroTik RouterOS.
+- Leitura completa de inventário de transceivers (identificação automática de fibra, cobre e DAC), descrições completas de portas, tabelas de VLANs, trunks 802.1Q, agregações de enlace (Eth-Trunk, Bridge-Aggregation, LAG, Trk, ae, Port-Channel e bonding) e status de pilha ou alta disponibilidade em todos os fabricantes suportados.
+- Corrigido o movimento da janela ao segurar e arrastar a barra superior com o mouse nos três visuais (Moderno, Windows 7 Normal e Windows 7 Clássico), incluindo duplo clique para maximizar/restaurar e restauração suave ao arrastar a janela maximizada.
+- Canal alternativo de verificação de atualizações atualizado para o repositório público oficial no GitHub.
+## v2.0.0 — 2026-12-04
+- Aplicativo totalmente reformulado com inicialização nativa instantânea e execução portátil autossuficiente — não precisa instalar nenhum pacote extra no Windows.
+- Três estilos visuais integrados juntos na mesma versão, com troca imediata em Configurações › Aparência: **Moderno** (modos Escuro, Claro e automático do sistema com 5 paletas de destaque), **Windows 7 Normal** (moldura opaca em 10 cores selecionáveis e ícones coloridos de 16 px) e **Windows 7 Clássico** (relevo 3D tradicional, cantos retos e fonte clássica).
+- Nova análise inteligente de resiliência da topologia e cálculo de menor caminho entre equipamentos, destacando pontos críticos sem redundância no mapa e na aba Diagnóstico.
+- Interface 100% bilíngue (Português e English) com alternância imediata em todas as telas, menus, tabelas e janelas.
+- Busca rápida global (Ctrl+K) para acionar comandos, alternar layouts ou localizar e centralizar qualquer switch pelo nome ou IP instantaneamente.
+- Todas as 6 telas principais (Início, Mapa, Equipamentos, Enlaces, Interfaces e Diagnóstico) e todas as janelas auxiliares (Inventário físico com painel frontal interativo de portas, Trocar Ícone, Editar Legenda, Cabeçalho/Logo, Ajuda e Configurações em 6 categorias) redesenhadas com nitidez e sem cortes.
+- Central completa de exportação com 9 formatos integrados: PDF vetorial nativo, PNG em alta resolução (1x/2x/3x), SVG vetorial, Microsoft Visio (.vsdx), diagrams.net (.drawio), Excel multi-aba (.xlsx), CSV, JSON e projeto .topologia.
+- Opções completas de integração com o sistema: monitoramento automático de pasta para abrir novas coletas, ícone e menu na bandeja do sistema, inicialização minimizada com o Windows, prevenção de suspensão e retorno seguro para versões anteriores.
+## v0.14.7 — 2026-12-02
+- Correções na escala da interface e na moldura das janelas.
+## v0.14.6 — 2026-12-02
+- Aparência Fedora GNOME Adwaita com layouts Normal e Clássico e fontes incluídas no aplicativo.
+## v0.14.5 — 2026-12-02
+- Aparência WLK Normal e WLK Clássico com escolha em Configurações.
+- Mapa com busca, zoom e Enquadrar mapa na barra compacta. O painel de detalhes pode ser recolhido.
+- O menu do equipamento ou da conexão abre junto ao ponto selecionado.
+## v0.14.4 — 2026-12-01
+- Os comandos da faixa, dos menus e dos painéis usam ícones vetoriais de traço fino nos temas Claro, Escuro e Clássico.
+- Em Aparência, escolha o traço fino na cor de destaque ou o traço colorido por ação.
+## v0.14.3 — 2026-12-01
+- Novo visual com faixa de opções, busca no título e comandos de topologia.
+- Em Exibir, escolha Faixa de opções, Menus ou Vidro. Ctrl+1, Ctrl+2 e Ctrl+3 alternam os modos.
+## v0.14.2 — 2026-12-01
+- Ajustados os botões, o filtro das tabelas e os títulos das novidades ao tamanho do tema.
+- Configurações: a página Atualizações usa a largura do painel e mostra a versão de retorno e o motivo de bloqueio no idioma escolhido.
+- No tema Clássico, o ícone da categoria selecionada aparece em branco.
+- A busca de versões e o download usam o canal direto do GitLab.
+## v0.14.1 — 2026-11-28
+- Antes de instalar: o retorno à 0.14.0 ficará bloqueado porque ela descarta campos novos ao salvar projetos e preferências. Before installing: returning to 0.14.0 will be blocked because it drops new fields when saving projects and settings.
+- Visual revisto em todas as janelas: painel lateral, abas, lista de coletas, painel do equipamento e barra de situação com a versão. Refined look in every window: side panel, tabs, captures list, device panel and status bar with the version.
+- Configurações: Tamanho da interface com Pequeno, Médio e Grande, que vale na hora em todas as janelas. Settings: Interface size with Small, Medium and Large, applied right away to every window.
+- Menu do ícone na barra de tarefas com Configurações e ícones. Taskbar icon menu with Settings and icons.
+## v0.14.0 — 2026-11-27
+- Juntar várias coletas num mapa só ficou mais rápido, com o mesmo resultado de antes. Merging several captures into one map is faster, with the same results as before.
+## v0.13.0 — 2026-11-27
+- A junção de várias coletas num mapa só também passou para o componente novo (nettopology_motor.dll). O resultado é o mesmo de antes. Merging several captures into one map also moved to the new component, with the same results as before.
+
+## v0.12.0 — 2026-11-27
+- A leitura das coletas passou para um componente novo, mais rápido (nettopology_motor.dll, que fica junto do programa). O resultado é o mesmo de antes: mesmos equipamentos, enlaces e portas. Reading of captures moved to a new, faster component (nettopology_motor.dll, next to the program), with the same results as before.
+- O programa sai com os nomes reais dos seus componentes, sem embaralhar. The program now ships with the real names of its components.
+
+## v0.11.0 — 2026-11-27
+- Visual novo em todas as janelas, com dois temas: Padrão e Clássico. A escolha fica em Configurações › Aparência e vale na hora para todas as janelas abertas. New look in every window, with two themes, Standard and Classic, chosen in Settings › Appearance.
+- Dez cores para a moldura das janelas no tema Padrão. Ten window-frame colors in the Standard theme.
+- Ícones coloridos nos menus, na faixa de comandos e nas Configurações; quem preferir pode voltar aos ícones de linha. Colored icons in menus, ribbon and Settings, with the option to keep line icons.
+- Configurações com a lista de páginas à esquerda e uma página por vez. A página Aparência reúne o tema, a cor da janela, claro ou escuro, o tamanho da interface e os ícones. Settings show the page list on the left and one page at a time; Appearance gathers theme, window color, light or dark, interface size and icons.
+- Mensagens e o aviso de versão nova no formato de mensagem, com o texto principal em destaque e os botões embaixo. Messages and the new-version notice use a message layout with the main text highlighted and buttons at the bottom.
+- Tabelas mais compactas e o filtro por tipo numa caixa "Mostrar". Compact tables and a "Show" box for the type filter.
+- Exportar inventário: a última opção não fica mais cortada no tema Clássico. Export inventory: the last option is no longer cut off in the Classic theme.
+## v0.10.0 — 2026-11-20
+- Antes de atualizar ou reiniciar o NetTopology, instale o Microsoft .NET 11 Desktop Runtime (x64). Before updating or restarting NetTopology, install Microsoft .NET 11 Desktop Runtime (x64).
+- A nova tela inicial reúne o painel, a busca e as ações de topologia na faixa de comandos.
+- As configurações estão organizadas por assunto, com pesquisa e ajuda da página. Os atalhos de teclado e o guia podem ser abertos pela aba Ajuda.
+- O cálculo de mapas com muitos equipamentos ficou mais rápido.
+
+## v0.9.61 — 2026-11-17
+- Escala padrão em 80% para novas configurações e Restaurar; escolhas salvas são preservadas.
+
+NetTopology — Histórico completo de mudanças e correções
+© 2024-2026 Fabio Fernando Giacomelli. Todos os direitos reservados. Uso conforme TERMOS-DE-USO.txt
+
+Todas as versões, da mais nova para a mais antiga. Nada é apagado: cada versão nova entra no topo.
+
+## v0.9.60 — 2026-11-11
+- Tudo o que o NetTopology grava (preferências, aparência, registros, diagnósticos e os arquivos da atualização) agora fica na pasta "dados", dentro da pasta do programa. Vale para o portátil e para o instalado. Nada mais fica espalhado pelo Windows.
+- Na primeira abertura desta versão, o NetTopology traz para a pasta "dados" o que estava nos lugares antigos. Ele copia, confere cada arquivo e só então apaga o antigo, para nenhuma preferência se perder.
+- O instalador cria a pasta "dados" já com permissão de escrita. Desinstalar continua apagando tudo, inclusive essa pasta.
+- A "Escala da interface" vem em 90%, e todas as janelas do NetTopology ficam em 90%. Quem usava o padrão antigo, 100%, passa para 90%. Quem tinha escolhido outro valor continua com ele. "Restaurar configurações" também volta para 90%.
+
+## v0.9.59 — 2026-11-09
+- Atualização pelo instalador: se a versão nova não puder ser instalada, o NetTopology avisa e diz onde está o registro da instalação. Antes a versão antiga voltava sem dizer nada.
+- Atualização com o NetTopology escondido na área de notificação: depois de atualizar ele volta escondido, como estava.
+- "Iniciar com o Windows": o aviso de que deu certo só aparece depois de conferido. Se o Windows não aceitar, a opção volta ao que era e o aviso explica.
+- Duas cópias do NetTopology no mesmo computador (a portátil e a instalada) não disputam mais o início com o Windows: vale a última em que você ligou a opção, e desligar numa não tira o início da outra.
+- Pasta vigiada: se a pasta ficar inacessível (pendrive tirado, rede fora do ar), o NetTopology avisa, volta a vigiar sozinho quando ela reaparece e lê as coletas que chegaram nesse meio tempo. Antes parava de vigiar sem avisar.
+- Abrir uma coleta com o NetTopology já aberto não cria mais um segundo ícone na área de notificação.
+- Se as configurações não puderem ser lidas, o arquivo antigo fica guardado e o NetTopology avisa onde, antes de voltar ao padrão.
+- Coletas salvas em ANSI ou UTF-16 abrem com os acentos certos.
+- Versão nova com o NetTopology escondido: o aviso aparece também ao lado da hora; clicar nele abre a janela.
+
+## v0.9.58 — 2026-11-08
+- Configurações reorganizadas, na mesma ordem e com os mesmos nomes dos outros apps: Aparência e Pasta vigiada à esquerda; Atualizações, Energia, Windows, Logs e diagnóstico, Privacidade e Backup à direita.
+- O novo cartão "Windows" junta "Iniciar com o Windows", "Ao fechar, continuar na área de notificação" e o ícone ao lado da hora. Nenhuma escolha se perdeu: só mudaram de lugar.
+
+## v0.9.57 — 2026-11-08
+- Nova opção "Iniciar com o Windows", em Configurações: ao entrar no Windows, o NetTopology abre sozinho e fica escondido na área de notificação, ao lado da hora. Dois cliques no ícone mostram a janela.
+- O instalador tem a caixa "Iniciar o NetTopology com o Windows".
+- Abrir o NetTopology de novo quando ele já está aberto mostra a janela que já existe, em vez de abrir outra.
+- Desinstalar também tira o NetTopology da inicialização do Windows.
+
+## v0.9.56 — 2026-11-07
+- O X da janela agora só esconde o NetTopology, que continua na área de notificação, ao lado da hora. Isso já vem ligado, inclusive para quem atualizar.
+- Para fechar de vez, use "Fechar o NetTopology" no menu do botão direito do ícone. Na primeira vez que a janela se esconder, aparece um aviso explicando.
+- A opção continua nas Configurações para quem preferir que o X feche de verdade.
+
+## v0.9.55 — 2026-11-06
+- Ícone da área de notificação: dois cliques abrem o NetTopology, o botão direito abre o menu e um clique sozinho não faz nada.
+
+## v0.9.54 — 2026-11-06
+- Ícone da área de notificação igual ao dos outros apps: ocupa o quadrado inteiro, fica cinza quando nenhuma coleta está aberta, e qualquer clique abre o menu, com "Abrir o NetTopology" e "Fechar o NetTopology" no fim.
+- Os atalhos do NetTopology (Área de Trabalho, Menu Iniciar e barra de tarefas) agora mudam de cor junto com o tema escolhido.
+- O ícone da área de notificação é o mesmo desenho do canto da janela, só maior.
+
+## v0.9.53 — 2026-11-06
+- Ícone da área de notificação mais nítido, com uma pequena folga em volta como os ícones vizinhos, e bolinha com contorno branco.
+- O menu do ícone mostra na primeira linha quantas coletas estão no mapa.
+
+## v0.9.52 — 2026-11-06
+- Ícone na área de notificação, ao lado da hora: grande e fácil de ver, nas cores do tema. Clique para abrir a janela; o botão direito abre o último projeto, os recentes e a pasta vigiada.
+- Bolinha no ícone: verde quando as coletas foram lidas, amarela quando alguma ficou de fora.
+- Pasta vigiada: escolha uma pasta e cada coleta nova que cair nela entra sozinha no mapa, com um aviso saindo do ícone.
+- Nova opção nas Configurações para o NetTopology continuar aberto na área de notificação ao fechar a janela (desligada no padrão).
+
+## v0.9.51 — 2026-11-05
+- Textos das telas no padrão dos outros apps: títulos do inventário sem letras maiúsculas, "Exportar backup…" e "Importar backup…" nas Configurações, e as mesmas palavras dos outros apps (Configurações, logs, Excluir).
+
+## v0.9.50 — 2026-11-04
+- Botões, campos, listas e menu lateral mais compactos, com os mesmos tamanhos dos outros apps.
+- Janelas de Novidades e Termos de Uso com menos espaço em volta do texto.
+
+## v0.9.49 — 2026-11-04
+- Inventário do equipamento mais limpo: colunas sem nenhum dado no equipamento não aparecem (a exportação continua com todas) e os textos ficaram no tamanho padrão dos outros apps.
+
+## v0.9.48 — 2026-11-03
+- A rodinha do mouse agora rola a janela também com o mouse em cima das tabelas e listas, mesmo as curtas, que já cabem inteiras. Antes a janela parava de rolar nesses lugares.
+
+## v0.9.47 — 2026-11-03
+- Tabelas mais compactas e iguais às dos outros apps: linhas e cabeçalho mais baixos, e os nomes das colunas sempre inteiros. O "Espaço entre as linhas" nas Configurações continua deixando as linhas mais juntas ou mais folgadas.
+
+## v0.9.46 — 2026-11-03
+- As opções de marcar agora ficam gravadas também quando são trocadas pelo leitor de tela ou por outra ferramenta de acessibilidade do Windows. Antes só ficavam gravadas com o clique do mouse ou a tecla de espaço.
+
+## v0.9.45 — 2026-11-02
+- Desinstalar com o NetTopology aberto agora fecha o app antes e apaga tudo, sem deixar programa, atalho ou dados para trás.
+## v0.9.44 — 2026-11-02
+- Abrir um arquivo que não é coleta (vazio, imagem ou outro texto) agora avisa: o arquivo não entra no mapa e o aviso lembra que os comandos de coleta estão na Ajuda (?). Antes a tela ficava em branco sem explicação. As coletas boas abertas junto continuam entrando.
+- Exportar por cima de um arquivo que está aberto no Excel ou no Visio agora diz para fechar o arquivo lá e tentar de novo. Salvar numa pasta sem permissão diz para escolher outra pasta.
+## v0.9.43 — 2026-11-01
+- Avisos de erro mais claros: quando algo não dá certo (salvar, exportar, abrir uma coleta ou projeto, backup, logs ou diagnóstico), o aviso diz o que não deu e o que fazer, sem a mensagem técnica do Windows. O detalhe técnico fica guardado no pacote de diagnóstico.
+- Configurações › Aparência › Restaurar configurações: a confirmação agora tem os botões "Restaurar configurações" e "Cancelar", no lugar de "Sim" e "Não".
+- Atualizar fica ainda mais seguro: a atualização só troca os arquivos do programa e nunca mexe nas suas preferências nem nos seus dados.
+## v0.9.42 — 2026-11-01
+- Desinstalar o NetTopology instalado agora apaga tudo: o programa, os atalhos e também as preferências e registros que ele guardou em %LOCALAPPDATA%\NetTopology. Nenhuma pasta ou arquivo fica para trás.
+- Atualizar continua sem perder nada: as preferências e os dados ficam como estavam.
+## v0.9.41 — 2026-11-01
+- Novo instalador (.msi), além do portátil (zip). Ele instala só para você, sem pedir administrador, e cria atalho na Área de Trabalho e no Menu Iniciar (pasta NetTopology, com "Desinstalar NetTopology"). O app aparece em Configurações › Aplicativos e desinstala por lá.
+- Instalado, o NetTopology guarda as preferências em %LOCALAPPDATA%\NetTopology e se atualiza sozinho pelo instalador novo. O portátil continua como sempre: tudo na pasta dele, atualizado pelo zip.
+
+## v0.9.40 — 2026-10-31
+- Janela esticada depois de mudar a resolução da tela (Área de Trabalho Remota ou outro monitor): a janela principal ocupa a altura toda, sem faixa preta embaixo. As janelas internas (inventário, detalhes, legenda e outras) também podem crescer até a altura nova da tela.
+
+## v0.9.39 — 2026-10-31
+- Configurações › Aparência: o botão principal da prévia também aparece sem negrito, igual aos botões do app.
+
+## v0.9.38 — 2026-10-31
+- As planilhas do Excel exportadas também saem sem negrito no cabeçalho e no título.
+
+## v0.9.37 — 2026-10-31
+- Tabelas: quando falta espaço, as colunas extras saem primeiro e o nome só encurta depois. A tabela inteira usa um tamanho só de letra.
+- Interfaces: com a janela estreita, as listas de filtro descem para a linha de baixo em vez de ficarem cortadas.
+- Letras sem negrito em todo o app, inclusive no desenho e nos arquivos exportados (SVG, draw.io, Visio). Só os títulos das janelas e dos cartões ficam um pouco mais fortes. Os tamanhos de letra seguem um padrão só.
+
+## v0.9.36 — 2026-10-31
+- O backup tem extensão própria: o Exportar grava NetTopology-Backup-AAAAMMDD-HHMMSS.ntbak. O Importar abre o .ntbak e também os backups antigos (.json).
+- Configurações: Logs e Diagnóstico viraram um cartão só, "Logs e diagnóstico".
+
+## v0.9.35 — 2026-10-31
+- O menu lateral e a área do desenho viraram dois painéis iguais, com contorno fino na cor do tema, cantos arredondados e o mesmo espaço entre eles — com o menu fixo, recolhido ou aberto por cima, e também nas tabelas.
+
+## v0.9.34 — 2026-10-31
+- Cantos arredondados em tudo o que abre por cima da tela: menu lateral por cima, listas das caixas de escolha, menus (Exportar e botão direito), dicas ao passar o mouse, avisos e cartões — com a borda e a sombra acompanhando o canto, no claro e no escuro.
+
+## v0.9.33 — 2026-10-31
+- O arquivo exportado para o draw.io leva o nome NetTopology.
+
+## v0.9.32 — 2026-10-31
+- Ao mudar o tamanho da janela (por exemplo, sair do tela cheia), o desenho se ajusta de novo à tela — a não ser que você tenha mexido no zoom ou arrastado o desenho.
+- Configurações: a barra de rolagem não encosta mais nos cartões da direita.
+
+## v0.9.31 — 2026-10-29
+- Configurações › Aparência com mais opções, como nos outros apps: Escala da interface e Escala das janelas, Ferramentas (texto ou ícones), Tamanho dos ícones da barra retraída, Texto nítido (ClearType), Avisos flutuantes na barra com o tempo, Espaço entre as linhas e Tamanho da fonte das tabelas.
+- O cartão "Privacidade" ficou com esse nome.
+- Novidades mostra todas as versões e abre sozinha depois de atualizar (dá para desligar na própria janela).
+- Busca e filtro das tabelas aceitam vários termos separados por vírgula.
+
+## v0.9.30 — 2026-10-29
+- O programa é o NetTopology.exe e o pacote é NetTopology_v<versão>_executavel_sem-runtime.zip.
+- As preferências e os projetos salvos continuam valendo.
+- Versões novas em gitlab.com/fabioffg/NetTopology.
+
+## v0.9.29 — 2026-10-29
+- Configurações completas como nos outros apps: novos cartões Energia (impedir o repouso do computador com o app aberto), Logs (Pasta de logs e Compactar logs) e Privacidade e Hello (permitir captura e compartilhamento).
+- Aparência: botão "Restaurar configurações", que volta as preferências ao padrão sem mexer nos projetos.
+- A Ajuda abre como nos outros apps: cada clique abre uma janela nova, uma ao lado da outra.
+
+## v0.9.28 — 2026-10-29
+- A dica que aparece ao passar o mouse ficou igual à dos outros apps.
+
+## v0.9.27 — 2026-10-29
+- Menu lateral igual ao dos outros apps: Diagrama, Equipamentos, Enlaces e Interfaces ficam à esquerda, com ícone e a contagem; as opções continuam embaixo.
+- A coluna da esquerda pode ser alargada ou estreitada arrastando a borda, e a largura fica guardada.
+- O botão ☰ recolhe a coluna em ícones; recolhida, ele mostra a lista por cima do desenho, e o alfinete fixa a coluna aberta de novo.
+- O número de portas agora aparece ao lado de "Interfaces".
+- Legenda: o port-channel aparece só com o anel, sem os três riscos.
+
+## v0.9.26 — 2026-10-29
+- Configurações › Backup: "Exportar…" salva as suas escolhas (camadas, cabeçalhos, ícones, localidades, legenda e aparência) num arquivo; "Importar…" junta ao que já existe, sem apagar nem trocar nada, e "Desfazer importação" volta tudo como estava.
+- Configurações › Backup mostra a pasta onde ficam os dados, com o botão "Abrir pasta".
+- Configurações › Diagnóstico: "Gerar pacote de diagnóstico…" salva um arquivo com a versão, o sistema e os registros de erro (sem as coletas) para mandar quando der problema.
+
+## v0.9.25 — 2026-10-27
+- Todas as janelas com o mesmo visual dos outros apps: barra com a marca do app, área com cantos arredondados e o nome "NetTopology · janela".
+- Mensagens do app numa caixa própria, que acompanha o claro e o escuro, com Sim/Não em português e Esc para cancelar.
+- Ajuda nova: não trava o app, mostra a versão, tem os botões "Termos de Uso" e "Novidades" e o "Sobre" no fim. O botão "Sobre" saiu do topo.
+- Novidades: mostra o que mudou na versão instalada.
+- Configurações: abrem sem travar o app, uma só por vez, com o "Fechar" embaixo e o aviso "Salvo." ao mudar algo.
+- Aparência no formato dos outros apps: modo em cartões, paletas em 5 colunas e uma prévia.
+- Listas, campos, caixas de marcar, menus e tabelas com o mesmo desenho dos outros apps, inclusive no escuro.
+- Termos de Uso com o botão "Tenho autorização e aceito".
+- Ao salvar uma exportação, um aviso rápido embaixo mostra o nome do arquivo salvo.
+- Aviso de versão nova mostra as primeiras melhorias e "Ver todas"; o "Depois" avisa que vai lembrar na próxima abertura.
+- O pacote sai só "sem-runtime" (precisa do .NET 10 Desktop Runtime x64).
+
+## v0.9.24 — 2026-10-27
+- A partir da próxima versão, o app sai só no pacote "sem-runtime", que precisa do .NET 10 Desktop Runtime (x64) instalado.
+- Quem usa o pacote "com-runtime" e já tem o .NET 10 instalado passa sozinho para o "sem-runtime" na atualização; sem o .NET 10, o app avisa onde baixar.
+
+## v0.9.23 — 2026-10-27
+- Configurações com o mesmo visual dos outros apps: título, cartões "Aparência" e "Atualizações" lado a lado e o botão "Fechar" embaixo.
+- Na barra de cima, o botão de claro/escuro virou o botão de Aparência, que abre a escolha do modo e das cores (antes do ⚙ e do ?).
+
+## v0.9.22 — 2026-10-27
+- Abrir um projeto junto com outros arquivos agora avisa que só o projeto foi aberto (antes os outros eram ignorados sem dizer nada).
+- O painel de portas do equipamento abre mais rápido em switches com muitas portas.
+- Desenhos com muitos cabos ficam mais leves ao mexer.
+
+## v0.9.21 — 2026-10-27
+- Vizinho sem nome (telefone, AP, servidor) que aparece pelo endereço MAC não é mais cortado: antes dois aparelhos diferentes podiam virar um só.
+- FortiGate e FortiSwitch: as portas "port1", "port2"… voltam a aparecer na aba Interfaces e no resumo de portas, com o nome certo no desenho.
+- O modo do Organizar "por tipo" e os modos sem nomes das camadas continuam escolhidos depois de fechar e abrir o app.
+- Ao fechar uma das coletas abertas, as camadas, o cabeçalho, os ícones e as localidades voltam a ser os guardados para as que ficaram.
+- Se o arquivo de configuração estiver estragado, o app começa do zero e volta a guardar as escolhas (antes pedia o aceite dos Termos toda vez).
+- Excel: versões como "16.10" e números de série longos ficam como texto (antes o Excel mostrava 16.1 ou 1,2E+11); texto muito longo não estraga mais a planilha.
+- CSV: descrição de porta que começa com "=", "+", "-" ou "@" não vira fórmula no Excel.
+- SVG e draw.io: nomes com caracteres estranhos colados do terminal não estragam mais o arquivo.
+- Exportar com nada visível no desenho não dá mais erro.
+- Exportar: o arquivo só é gerado depois de escolher onde salvar; erro ao gravar (arquivo aberto no Excel, pasta sem permissão) mostra um aviso em vez de fechar o app, também no inventário.
+- Logo e ícones com "#" ou "%" no nome do arquivo agora abrem.
+- Arrastar uma pasta para a janela abre as coletas que estão nela.
+- Arrastar um equipamento e trocar de janela no meio (Alt+Tab) não deixa mais o cartão grudado no mouse.
+- Atualização: o pacote só é instalado se conferir com a lista assinada pelo autor; o aviso de versão nova acompanha a troca de tema.
+- Desenhos grandes ficam mais rápidos para montar e redesenhar.
+
+## v0.9.20 — 2026-10-27
+- Barra de cima igual à dos outros apps: a versão aparece como "v0.9.20", e Configurações e Ajuda viraram botões só com ícone (o nome aparece ao passar o mouse).
+- O pacote agora traz só o programa (com ou sem o runtime).
+
+## v0.9.19 — 2026-10-26
+- Atualização: com o disco cheio, o app avisa na hora "Sem espaço no disco. Libere espaço e tente de novo." (antes esperava 1 minuto e dizia que o arquivo estava em uso).
+- Atualização: quando o site responde com erro (ex.: arquivo não encontrado), o app diz "Não deu certo. Tente de novo." em vez de "Sem conexão".
+- Projeto (.topologia): o "espaço entre portas" abre igual no HTML e no programa.
+
+## v0.9.18 — 2026-10-26
+- Atualização: quando o site das versões está com muito acesso, o app agora avisa "O site está ocupado. Tente daqui a alguns minutos." em vez de "Sem conexão".
+- Atualização: se o antivírus segura o arquivo baixado por alguns segundos, o app espera e instala; só avisa "O arquivo baixado está em uso" se continuar preso.
+- "Sem conexão" aparece só quando falta internet de verdade; os outros problemas mostram "Não deu certo. Tente de novo."
+
+## v0.9.17 — 2026-10-26
+- Barra de cima mais fina, igual à dos outros apps: o nome do app com a versão à esquerda e os botões à direita.
+- As abas Diagrama, Equipamentos, Enlaces e Interfaces ficam numa faixa logo abaixo da barra, com a aba aberta destacada.
+
+## v0.9.16 — 2026-10-26
+- As 15 paletas de cores dos outros apps: Homem de Ferro, Capitão América (padrão), Homem-Aranha, Hulk, Thor, Pantera Negra, Viúva Negra, Doutor Estranho, Feiticeira Escarlate, Thanos, Loki, Venom, Jaqueta Amarela, Valinhos e Campinas, todas com claro e escuro. A Campinas mostra uma faixa arco-íris embaixo da barra de cima.
+- Quem usava uma das paletas da versão anterior passa para a Capitão América.
+- A janela "Atualizar o NetTopology" ficou no tamanho do resto do app (letras e botões iguais aos das Configurações).
+- Ícones dos botões (tema, Configurações, Ajuda, Sobre, zoom, editar a legenda) no mesmo traço fino dos outros apps.
+- Cantos e tamanhos iguais aos dos outros apps: cartões, linhas da tabela e letra das janelas.
+- A janela Aparência abre sem travar o programa.
+- Janela maximizada fica dentro da área de trabalho, sem cobrir a barra de tarefas.
+- Na versão para navegador, com a escala grande num notebook, o menu Exportar passava da tela; agora ele rola por dentro.
+
+## v0.9.15 — 2026-10-24
+- Salvar projeto: em Exportar › Salvar projeto (.topologia), um arquivo com as coletas e tudo o que você ajustou (posições, camadas, localidades, cabeçalho e logo, ícones). Abre igual no navegador e no programa, em qualquer computador, por Abrir coletas… ou arrastando o arquivo.
+- Firewalls em alta disponibilidade: o par aparece dentro de uma moldura "FIREWALL CLUSTER · HA", no desenho e nas exportações.
+- Inventário do equipamento com as VLANs (número, nome, status e portas) e os trunks (VLAN nativa, VLANs permitidas e ativas), também no CSV, JSON e Excel do inventário.
+
+## v0.9.14 — 2026-10-24
+- Visual novo, igual ao dos outros apps: letra, botões, campos, tabelas e barras de rolagem no mesmo padrão.
+- Nova janela Aparência (em Configurações › Aparência…): modo Claro, Escuro ou Seguir o Windows e 9 paletas de cores (Original, Suavizada, Azul acinzentado, Azul suave, Coral suave, Petróleo e turquesa, Índigo, Âmbar e Jaqueta Amarela), com prévia na hora, "Restaurar padrão" e "Salvar aparência".
+- As paletas antigas foram trocadas pelas novas: quem usava uma delas passa a usar a Original.
+- As janelas (Configurações, Inventário, Sobre e as outras) ganharam a barra de título fina, com o nome da janela.
+
+## v0.9.13 — 2026-10-23
+- Trocar o ícone do equipamento: no painel do equipamento, "Trocar ícone" abre a escolha entre os ícones do app, ícones no estilo Visio (roteador, switch, switch L3, firewall, access point, servidor, computador, telefone IP, impressora, câmera, nuvem) ou uma imagem sua (PNG ou JPG).
+- O ícone vale só para aquele equipamento ou para todos do mesmo tipo, e fica guardado.
+- O ícone escolhido aparece no desenho e em todas as exportações; no Visio cada ícone é uma forma separada, que dá para trocar lá também.
+- O logo, o cabeçalho, os nomes das localidades e das camadas e a legenda dos cabos agora ficam guardados de uma abertura para outra.
+
+## v0.9.12 — 2026-10-23
+- Inventário do equipamento em janela completa: ocupa a tela toda, com os botões Exportar (Excel / CSV) e Exportar (JSON) no topo.
+- A janela do inventário só rola para cima e para baixo: as tabelas usam a largura toda e a descrição quebra a linha, sem barra para o lado.
+- Painel de portas: em janela estreita o módulo SFP desce para a linha de baixo em vez de rolar para o lado.
+- Visio: cada cabo agora é uma linha de verdade; ao clicar aparecem as duas pontas do cabo, e não mais um quadrado em volta.
+
+## v0.9.11 — 2026-10-22
+- Atualizar ficou mais simples: "Baixar e instalar" abre a janela "Atualizar o NetTopology" com tudo o que mudou desde a sua versão; em "Instalar" o app baixa, instala sozinho e reabre, sem precisar ir a nenhum site.
+- Depois de atualizar, o app avisa "NetTopology atualizado" e mostra as melhorias da versão nova.
+- Em Configurações › Atualizações: "Verificar atualização", e quando tem versão nova aparecem "Baixar e instalar" e "Ver o que mudou".
+- Na versão para navegador, "Ver o que mudou" mostra as novidades de todas as versões novas.
+- Nomes dos arquivos mais curtos: NetTopology_vX_executavel_sem-runtime.zip e _com-runtime.zip.
+
+## v0.9.10 — 2026-10-22
+- Versão de manutenção, igual à v0.9.9: confirma a atualização automática pelo GitLab (quem tem a v0.9.9 recebe o aviso e atualiza pelo botão Atualizar).
+
+## v0.9.9 — 2026-10-22
+- As versões novas passam a ser publicadas no GitLab (gitlab.com/fabioffg/NetTopology); o aviso de versão nova e o botão Atualizar procuram lá.
+
+## v0.9.8 — 2026-10-21
+- Aviso de versão nova sem o botão "Pular esta versão": versão nova sempre aparece; "Depois" fecha e o aviso volta na próxima abertura.
+- Tabelas cabem na tela com a escala grande ou em notebook: o texto quebra a linha e as colunas ficam mais juntas; quando não cabe mesmo, o nome do equipamento fica parado ao rolar para o lado.
+- Exportar inventário com escala grande: os botões Exportar e Cancelar ficavam abaixo da tela; agora ficam sempre à vista.
+- A opção "Ambos (.zip com Excel e JSON)" saía para fora da janela de exportar.
+- O número de linhas da aba Equipamentos ficava cortado entre os filtros.
+- Termos de Uso no navegador com escala grande: o botão Fechar ficava abaixo da tela.
+
+## v0.9.7 — 2026-10-20
+- Escala da tela de 80% a 150% (Configurações › Aparência): o app inteiro fica menor ou maior, inclusive as outras janelas; 100% é o tamanho normal.
+- Com a escala grande, a barra do topo encolhe sozinha para não cortar os botões.
+
+## v0.9.6 — 2026-10-20
+- Aviso de versão nova: toda vez que o app abre, ele confere se há versão mais nova e mostra um aviso no canto com o que mudou.
+- Botão Atualizar no aviso: baixa a versão nova, confere o arquivo, troca sozinho e reabre o app já atualizado (suas preferências continuam).
+- Configurações › Atualizações: versão atual, opção para avisar ou não sobre versão nova e o botão "Procurar agora".
+- No app aberto pelo navegador, o aviso de versão nova traz o botão para baixar a versão nova.
+- Termos de Uso numa janela própria na primeira abertura, antes de o app aparecer, com Aceito / Não aceito.
+
+## v0.9.5 — 2026-10-19
+- Licença: o app passa a ser de uso gratuito, com todos os direitos reservados ao autor (veja Termos de Uso).
+- Na primeira abertura aparecem os Termos de Uso para aceitar; sem aceitar, o app não abre. Os Termos também ficam no botão "Termos de Uso" da tela Sobre.
+- Tela Sobre com o resumo da licença: pode usar de graça, inclusive no trabalho; não pode modificar, copiar para outras pessoas nem vender.
+- Painel do equipamento (clique no desenho) sem rolagem para o lado: as portas aparecem em lista, cada uma com status, cabo, VLAN e velocidade na mesma linha e, embaixo, o vizinho e a descrição.
+- Equipamento sem o status das portas: a lista mostra porta, vizinho e se o enlace foi visto pelos 2 lados ou por 1.
+- Aba Hardware do painel em lista: nome, descrição, modelo e nº de série de cada peça.
+- Pacote com runtime traz a pasta Licencas com as licenças dos componentes de terceiros.
+- Botão "Inventário completo" do painel do equipamento aparecia sem formato de botão.
+- Textos das portas não quebram mais no meio da palavra no painel do equipamento.
+
+## v0.9.4 — 2026-10-13
+- Inventário do equipamento sem a caixa de aviso de "não coletado" (o subtítulo já mostra se o equipamento foi coletado).
+- O pacote com runtime levava um arquivo de preferências que não devia ir junto.
+
+## v0.9.3 — 2026-10-10
+- O arquivo de novidades que vem no pacote agora é o histórico completo: todas as mudanças e correções de todas as versões.
+
+## v0.9.2 — 2026-10-10
+- Tela Sobre mostra também o cargo do autor (Senior Lead, Network Support); em inglês aparece como "Position".
+
+## v0.9.1 — 2026-10-10
+- Prova de autoria: cada versão sai assinada digitalmente pelo autor, e os arquivos exportados (PNG, SVG, Excel, Visio, draw.io, JSON) levam a identificação do programa e do autor nas propriedades do arquivo. As planilhas CSV ficam sem marca, para não aparecer nada a mais no Excel.
+- O oval do port-channel saía preto nas imagens exportadas pela versão para navegador (PNG, SVG e Excel).
+- Contagem de portas: o total de portas, a aba Interfaces, o resumo do equipamento e o painel agora contam só as portas físicas (sem port-channel, VLAN e portas internas).
+
+## v0.9.0 — 2026-10-10
+- Port-channel no desenho: os cabos do mesmo agregado ficam juntos no lado do cartão e ganham um oval fino atravessando os cabos, com uma plaquinha com o nome verdadeiro (Po1, Port-channel10…). Quando o agregado vai reto de um equipamento ao outro, fica um oval só, no meio; se o nome for diferente em cada ponta, a plaquinha mostra os dois ("Po1 ⇄ Po10"). Lido do show etherchannel summary (Cisco IOS/IOS-XE) e do show port-channel summary (Nexus). A legenda ganha o item "port-channel (agregação)" quando há agregado, e passar o mouse no cabo mostra o port-channel. Aparece no desenho, no PNG, no SVG e no Excel; no Visio e no draw.io ainda não.
+- Painel de portas como a frente do switch: cada membro da pilha é uma caixa escura com o número do membro, as portas de cobre (ímpares em cima, pares embaixo, com a trava do RJ45) e o módulo SFP à direita (gaiola metálica); porta de gerência no mesmo chassi; legenda das cores e dos formatos. Passar o mouse mostra status, cabo, velocidade, VLAN e descrição; clicar leva à linha da porta.
+- Inventário de cada equipamento só com o que é dele: modelo, versão, nº de série, pilha, portas e hardware, sem vizinhos (também na planilha e no JSON do equipamento).
+- Inventário: clicar no título da coluna ordena (de novo inverte); status na ordem conectada → livre → desativada → sem SFP → erro; porta e VLAN pelos números (Gi1/0/2 antes de Gi1/0/10).
+- Aba Interfaces virou o inventário de portas: totais no topo (portas, conectadas, livres, desativadas, fibra, UTP e % em uso), visão "Por equipamento" (portas, conectadas, livres, desativadas, problema, UTP, fibra e barra de % em uso, ordenável) e "Todas as portas" com filtros em listas (equipamento, status e cabo). Só portas físicas e sem vizinhos.
+- Aba Equipamentos: clicar no nome abre o inventário do equipamento (antes levava ao desenho).
+- Exportar inventário: escolha os tipos de equipamento (com quantos tem de cada, coletados / total), só os coletados, com portas e hardware, e o formato: Excel (.xlsx), CSV, JSON ou os dois juntos num .zip. Opção "um arquivo por equipamento": um .zip com uma pasta por tipo; nomes repetidos viram "(2)". O app lembra as últimas escolhas.
+- Excel de verdade (.xlsx): cabeçalho colorido, filtro nas colunas, primeira linha congelada, largura pelo conteúdo, números como número (nº de série com zero na frente continua texto) e a imagem do desenho numa aba própria. Novo "Relatório completo (Excel)" no menu Exportar: desenho, equipamentos, interfaces, hardware e enlaces (com o port-channel de cada ponta).
+- Cada aba (Equipamentos, Enlaces, Interfaces) tem o seu Exportar, com o que está na tela (filtros e ordem da tabela), em Excel, CSV, JSON ou os dois; no JSON os números saem como número.
+- Alinhar equipamentos: com 2 ou mais marcados, o botão direito alinha em cima, no meio, embaixo, à esquerda, no centro ou à direita, ou distribui com o mesmo espaço (3 ou mais). Quem ficaria em cima de outro é afastado; as posições ficam guardadas como se tivessem sido arrastadas.
+- Espaço entre portas no painel Desenho: automático (espalha no lado inteiro) ou fixo de 16 a 60 px, com as portas juntas no meio do lado; o cartão cresce se precisar.
+- Localidades: clicar no nome da localidade no desenho renomeia; dar o mesmo nome a duas localidades junta as duas num bloco só; nome em branco volta ao original.
+- Visual novo: painel lateral em cartões com a barrinha da cor do tema no título, opções do desenho como chaves liga/desliga, campos e listas arredondados, menus mais arredondados e com sombra.
+- Versão também dos equipamentos não coletados quando o vizinho anuncia (APs, telefones Cisco, switches HP), com a mesma regra na tabela, no inventário e nas exportações; "Sistema" não repete quando é só a versão.
+- "Peças" agora se chama "Hardware" em toda a tela, nas planilhas e no JSON.
+- Ajuda atualizada: 9 passos com tudo o que é novo, tabela com todos os comandos de coleta de cada fabricante (um por linha) e a explicação do port-channel. Tela Sobre conferida.
+
+## v0.8.0 — 2026-10-09
+- Nova aba Interfaces: todas as portas de todos os equipamentos, com status, cabo, tipo, velocidade, duplex, VLAN, descrição e vizinho, e filtros por status, por cabo e por texto.
+- Cabo de cada porta: Cobre (UTP), Fibra, DAC ou Sem módulo — pelo tipo da porta (Cisco IOS, Nexus, Aruba) ou, se não diz, pelo módulo instalado naquela porta. FortiGate, FortiSwitch, Huawei, H3C e Juniper não informam (fica "não informado").
+- Inventário mais enxuto: aba Equipamentos só com nome, tipo, modelo, versão e número de série, com filtro por tipo e por texto. Sem o IP dos equipamentos (tela e planilha).
+- Planilhas para o Excel: inventário (sem IP, com portas de fibra e de cobre) e interfaces (com o cabo de cada porta; o arquivo agora se chama "-interfaces.csv"). Menu Exportar diz "Excel / CSV".
+- Painel do equipamento: linha "Portas: N conectadas de M · Fibra · Cobre" no resumo e coluna Cabo na aba Portas; painel mais largo.
+- Aba Avisos removida; aba Enlaces sem VLAN nativa e observação. As tabelas têm filtro próprio (não dependem mais do MOSTRAR).
+- Arrastar equipamentos ficou bem mais leve, inclusive em desenhos grandes (só os cartões arrastados se movem), e soltar ficou cerca de 3 vezes mais rápido, com o mesmo resultado.
+- Camadas: renomear (botão direito na faixa), criar camada nova logo abaixo de outra, apagar as criadas; "Nova camada…" também no menu do equipamento. Fica guardado por projeto.
+- Cabeçalho do desenho com título, texto livre e o logo da empresa (reduzido para caber), em cima do desenho e nas exportações (PNG, SVG, Visio e draw.io). Fundo branco atrás do logo, para logo escuro não sumir no tema escuro. Botão "Cabeçalho e logo…" no painel Desenho.
+- Organizar por localidade: um bloco por localidade, com cor e nome grande, e as camadas dentro. Com várias coletas, cada coleta vira uma localidade; com uma coleta só, os lugares saem pelo código no nome dos equipamentos; quem não tem vai com a maioria dos vizinhos. O automático escolhe por localidade quando há 2 ou mais lugares. Dá para renomear, esconder e mover equipamentos entre localidades; fica guardado por projeto.
+- Ordenar a tabela por uma coluna com link (na versão para navegador) não funcionava.
+- A janela de digitar nome (na versão para navegador) podia não responder com a aba em segundo plano; agora responde aos botões, ao Enter e ao Esc.
+
+## v0.7.2 — 2026-10-07
+- Firewall Cisco ASA: modelo, versão, número de série e tempo ligado não apareciam; agora aparecem no painel e nas planilhas.
+- FortiWeb: versão e modelo agora aparecem.
+- Nexus: portas com status "unknown" mostravam VLAN, duplex e velocidade nas colunas erradas.
+- FortiGate e FortiSwitch 7.x: o tempo ligado volta a aparecer. Novo comando na lista de coleta: get system performance status.
+- Ajuda: aviso mais claro quando a lista de comandos não está disponível.
+- Nomes dos pacotes padronizados: um "sem-runtime" e um "com-runtime".
+
+## v0.7.1 — 2026-10-05
+- Novo botão ⚙ Configurações: aparência (modo Claro, Escuro ou Seguir o Windows e as 13 paletas de cores, 5 por linha) e idioma ficam numa janela própria. O painel lateral ficou só com as opções do desenho.
+- O ícone na barra de tarefas segue a cor da paleta também quando o app é aberto por um atalho (área de trabalho, menu Iniciar); nenhum atalho é alterado.
+- Botão principal com efeito suave ao passar o mouse.
+- Cores de estado padronizadas: verde para porta conectada e enlace visto dos dois lados, âmbar para porta sem SFP e enlace visto de um lado só, vermelho para erro.
+
+## v0.7.0 — 2026-10-05
+- Paletas de cores Marvel: Homem de Ferro, Capitão América (padrão), Homem-Aranha, Hulk, Thor, Pantera Negra, Viúva Negra, Doutor Estranho, Feiticeira Escarlate, Thanos, Loki, Venom e Jaqueta Amarela. Todas com modo claro e escuro ("Inspiradas em heróis e vilões da Marvel, todas com claro e escuro").
+- As paletas antigas saíram (Original, Suavizada, Azul acinzentado, Azul suave, Coral suave, Petróleo e turquesa, Índigo, Âmbar). Quem usava uma delas passa para o Capitão América; quem usava a Jaqueta Amarela continua nela.
+- Contraste de textos e botões revisado em todas as paletas, no claro e no escuro (130 verificações, todas no mínimo 4,5:1).
+
+## v0.6.3 — 2026-10-05
+- Em desenhos muito grandes (várias coletas abertas juntas), alguns cabos passavam por cima de equipamentos; agora nenhum passa, no mesmo tempo. Coletas abertas sozinhas não mudam nada.
+
+## v0.6.2 — 2026-10-04
+- O ícone do app muda com o modo claro/escuro, além da paleta (usa a cor de destaque do modo atual), na barra de tarefas, na barra de título, no Alt+Tab e na aba do navegador, na hora — inclusive quando o Windows troca de tema com o app aberto ("Seguir o Windows").
+
+## v0.6.1 — 2026-10-04
+- Menus (Exportar e botão direito) usam as cores da paleta, em vez do cinza padrão do Windows.
+- Ajuda: selos "sim" com os tons certos no tema escuro e sem esticar nas linhas de duas linhas.
+- Removida a opção "sempre escura", que tinha sobrado (toda paleta tem claro e escuro).
+- Janela maximizada sem corte nos botões e no topo; janelas Sobre e Ajuda com cantos arredondados, contorno e ✕ redondo.
+
+## v0.6.0 — 2026-10-04
+- Paletas de cores (as mesmas em todos os apps do autor): Original, Suavizada, Azul acinzentado, Azul suave, Coral suave, Petróleo e turquesa, Índigo, Âmbar e Jaqueta Amarela (preto e amarelo). Todas com modo claro e escuro, com amostras para escolher; a escolha fica guardada.
+- Modo Claro, Escuro ou Seguir o Windows (acompanha a troca do Windows com o app aberto).
+- O ícone do app muda com a paleta, na hora (barra de título, barra de tarefas, Alt+Tab e aba do navegador). Atalhos da área de trabalho e do menu Iniciar não são alterados (o app é 100% portátil).
+- Caixas de marcar, seleção e botão principal seguem a cor da paleta; o texto em cima do destaque fica preto ou branco conforme a claridade da cor.
+- Janela nova com barra de título própria: cantos arredondados com contorno (janela principal, Ajuda e Sobre) e botões minimizar/maximizar/fechar com fundo redondo ao passar o mouse (✕ vermelho). Em janela estreita o topo encolhe ("Abrir", "?", "ⓘ").
+- Cantos da janela com um triângulo cinza em acesso remoto (o app agora pinta o próprio fundo).
+
+## v0.5.0 — 2026-10-03
+- Idioma Português / English: tela, painel do equipamento, tabelas, avisos, legenda, dicas, menus, Ajuda, Sobre, nomes das camadas e blocos no desenho, cabeçalhos das planilhas e nomes das formas no Visio e no draw.io. Padrão: idioma do Windows; a escolha fica guardada (no navegador, ou num arquivo ao lado do programa).
+- Cabeçalho "SPEED" da aba Portas quebrava linha.
+- Tipos de equipamento ficavam em português com o app em inglês.
+
+## v0.4.0 — 2026-10-03
+- Programa Windows nativo, com a mesma organização da versão para navegador e exatamente o mesmo resultado.
+- Portátil: não instala nada e não grava nada fora da pasta do programa (nem em pastas temporárias ou de usuário); as preferências ficam ao lado do programa.
+- Sempre dois pacotes: sem o runtime (menor, precisa do .NET 10) e com o runtime (roda sem instalar nada).
+- Pacotes sem subpastas: tudo junto do programa.
+- Largura das etiquetas de porta no desenho.
+- Arredondamento de números igual ao da versão para navegador.
+
+## v0.3.0 — 2026-10-03
+- Primeira versão como programa Windows (.exe).
+- Inventário por equipamento: abas Resumo (modelo, versão, nº de série, uptime, pilha, HA), Portas (status, VLAN, velocidade, descrição, vizinho, com filtros) e Peças (show inventory); planilhas de inventário e de portas.
+- Exportar para Visio (.vsdx), além de PNG, SVG, draw.io e CSV, num botão único Exportar ▾.
+- Seleção múltipla (Ctrl+clique, Ctrl+A), arrastar vários, mover para a camada pelo botão direito.
+- Tela Sobre e licença GNU GPL v3.
+- Barra do topo encolhe em janela estreita (sem rolagem para o lado).
+- O mesmo vizinho visto por CDP e LLDP com nome de porta diferente virava 2 cabos (numa coleta: de 344 para 240 enlaces, o número certo).
+- Escolha manual de camada empurrava outros switches de camada.
+- Prompt "HOST $" do FortiWeb não era reconhecido; firewalls com "FW" sem hífen no nome saíam como "não identificado"; modelo de FortiWeb e FortiMail.
+- Linhas 2 e 3 do cartão no Visio saíam com as letras empilhadas.
+- Legenda vazia aparecendo na tela inicial.
+
+## v0.2 — 2026-10-01
+- Leitura de Huawei/H3C, HPE/Aruba (ArubaOS-Switch e CX) e Juniper.
+- Botão ? Ajuda com a lista única de comandos de coleta e o botão Copiar comandos.
+- FortiOS 7.4 ou mais novo (diagnose lldprx neighbor) não era lido (numa coleta: de 0 para 5 enlaces).
+- Mesmo cabo com nome de porta diferente em cada lado virava 2 cabos.
+- FortiAP classificado como roteador (agora é AP).
+
+## v0.1 — 2026-09-26
+- Primeira versão: lê CDP/LLDP (Cisco IOS/IOS-XE/NX-OS, FortiGate, FortiSwitch), junta os dois lados num enlace, desenha por camada ou por site, cabos em ângulo reto que não passam por cima dos equipamentos, cor pela velocidade, tabelas, busca, filtros, tema claro/escuro, exporta SVG/PNG/draw.io/CSV.

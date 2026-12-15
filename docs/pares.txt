@@ -1,0 +1,64 @@
+===== 192.0.2.1 =====
+SW-HSRP-1#show version
+Cisco IOS XE Software, Version 17.09.04
+Model Number: C9300-24T
+SW-HSRP-1#show cdp neighbors detail
+Device ID: SW-HSRP-2
+Entry address(es):
+  IP address: 192.0.2.2
+Platform: cisco C9300-24T, Capabilities: Router Switch
+Interface: GigabitEthernet1/0/1, Port ID (outgoing port): GigabitEthernet1/0/1
+SW-HSRP-1#show ip interface
+Vlan10 is up, line protocol is up
+  Internet address is 192.0.2.1/24
+SW-HSRP-1#show standby brief
+Vl10 10 110 P Active local 192.0.2.2 192.0.2.254
+SW-HSRP-1#
+===== 192.0.2.2 =====
+SW-HSRP-2#show version
+Cisco IOS XE Software, Version 17.09.04
+Model Number: C9300-24T
+SW-HSRP-2#show cdp neighbors detail
+Device ID: SW-HSRP-1
+Entry address(es):
+  IP address: 192.0.2.1
+Platform: cisco C9300-24T, Capabilities: Router Switch
+Interface: GigabitEthernet1/0/1, Port ID (outgoing port): GigabitEthernet1/0/1
+SW-HSRP-2#show ip interface
+Vlan10 is up, line protocol is up
+  Internet address is 192.0.2.2/24
+SW-HSRP-2#show standby brief
+Vl10 10 100 P Standby 192.0.2.1 local 192.0.2.254
+SW-HSRP-2#
+===== 198.51.100.1 =====
+SW-VRRP-1#show version
+Cisco IOS XE Software, Version 17.09.04
+Model Number: C9300-24T
+SW-VRRP-1#show cdp neighbors detail
+Device ID: SW-VRRP-2
+Entry address(es):
+  IP address: 198.51.100.2
+Platform: cisco C9300-24T, Capabilities: Router Switch
+Interface: GigabitEthernet1/0/1, Port ID (outgoing port): GigabitEthernet1/0/1
+SW-VRRP-1#show ip interface
+Vlan20 is up, line protocol is up
+  Internet address is 198.51.100.1/24
+SW-VRRP-1#show vrrp brief
+Vl20 20 110 3003 N Y Master 198.51.100.1 198.51.100.254
+SW-VRRP-1#
+===== 198.51.100.2 =====
+SW-VRRP-2#show version
+Cisco IOS XE Software, Version 17.09.04
+Model Number: C9300-24T
+SW-VRRP-2#show cdp neighbors detail
+Device ID: SW-VRRP-1
+Entry address(es):
+  IP address: 198.51.100.1
+Platform: cisco C9300-24T, Capabilities: Router Switch
+Interface: GigabitEthernet1/0/1, Port ID (outgoing port): GigabitEthernet1/0/1
+SW-VRRP-2#show ip interface
+Vlan20 is up, line protocol is up
+  Internet address is 198.51.100.2/24
+SW-VRRP-2#show vrrp brief
+Vl20 20 100 3003 N N Backup 198.51.100.1 198.51.100.254
+SW-VRRP-2#

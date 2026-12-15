@@ -1,0 +1,424 @@
+## Cisco
+# IOS / IOS-XE (Catalyst, ISR, ASR com IOS-XE)
+terminal length 0
+show version
+show inventory
+show switch
+show interfaces transceiver
+show cdp neighbors detail
+show lldp neighbors detail
+show interfaces status
+show interfaces description
+show interfaces trunk
+show interfaces switchport
+show interfaces
+show interfaces status err-disabled
+show interfaces counters errors
+show etherchannel summary
+show vlan brief
+show ip interface brief
+show ip interface
+show ip route connected
+show ip ospf neighbor
+show ip bgp summary
+show ip eigrp neighbors
+show mac address-table
+show ip arp
+show standby brief
+show vrrp brief
+show glbp brief
+show standby | exclude [Aa]uthentication
+show glbp | exclude [Aa]uthentication
+show vrrp | exclude [Aa]uthentication
+show ip protocols summary
+show ip protocols
+show ip route summary
+show spanning-tree summary
+show spanning-tree root
+show spanning-tree mst
+show vtp status
+show power inline
+show spanning-tree
+show spanning-tree detail
+
+# NX-OS (Nexus)
+terminal length 0
+show version
+show inventory
+show interface transceiver
+show cdp neighbors detail
+show lldp neighbors detail
+show interface status
+show interface description
+show interface trunk
+show interface switchport
+show interface counters errors
+show interface | include "is up|is down|address:"
+show port-channel summary
+show vpc
+show vlan brief
+show ip interface brief
+show ip interface
+show ip route direct
+show ip ospf neighbors
+show ip bgp summary
+show ip eigrp neighbors
+show mac address-table
+show ip arp vrf all
+show hsrp brief
+show vrrp
+show ip route summary
+show spanning-tree summary
+show spanning-tree root
+show spanning-tree mst
+show vtp status
+show spanning-tree
+show spanning-tree detail | include ieee|occurr|from|is exec
+
+# ASA / Firepower (FTD)
+terminal pager 0
+show version
+show inventory
+show failover
+show interface ip brief
+show arp
+show route summary
+
+# IOS XR (ASR 9000, NCS, 8000)
+terminal length 0
+show version
+show inventory
+show platform
+show interfaces brief
+show interfaces description
+show lldp neighbors detail
+show cdp neighbors detail
+show ipv4 interface brief
+show arp
+show bundle brief
+show hsrp brief
+show vrrp brief
+show ospf neighbor
+show bgp summary
+show route summary
+
+# Business (CBS, SG com CLI)
+terminal datadump
+show version
+show system
+show inventory
+show interfaces status
+show interfaces description
+show interfaces switchport
+show lldp neighbors
+show lldp neighbors detail
+show cdp neighbors detail
+show vlan
+show mac address-table
+show ip interface
+show arp
+show spanning-tree
+show power inline
+
+## Arista
+# EOS
+terminal length 0
+show version
+show inventory
+show interfaces transceiver
+show lldp neighbors detail
+show interfaces status
+show interfaces description
+show interfaces trunk
+show interfaces switchport
+show interfaces counters errors
+show interfaces | include line protocol|address is
+show port-channel summary
+show mlag
+show lldp neighbors
+show vlan brief
+show ip interface brief
+show ip interface
+show ip route connected
+show ip ospf neighbor
+show ip bgp summary
+show mac address-table
+show ip arp
+show vrrp brief
+show ip route summary
+show spanning-tree summary
+show spanning-tree
+show spanning-tree detail | include occurr|from
+
+## Dell
+# OS10 (SmartFabric)
+terminal length 0
+show version
+show inventory
+show inventory media
+show lldp neighbors
+show lldp neighbors detail
+show interface status
+show interface description
+show port-channel summary
+show interface port-channel
+show vlt 1
+show vlan
+show ip interface brief
+show ip ospf neighbor
+show ip bgp summary
+show mac address-table
+show ip arp
+show vrrp brief
+show ip route summary
+show spanning-tree
+
+# OS9 (Force10, FTOS)
+terminal length 0
+show version
+show inventory
+show interfaces status
+show interfaces description
+show interfaces port-channel brief
+show lldp neighbors
+show lldp neighbors detail
+show vlan
+show mac-address-table
+show ip interface brief
+show arp
+show vrrp brief
+show ip ospf neighbor
+show ip bgp summary
+show ip route summary
+show spanning-tree
+
+# OS6 (N-Series, N1524)
+terminal length 0
+show version
+show system
+show switch
+show inventory
+show interfaces status
+show interfaces description
+show interfaces switchport
+show interfaces port-channel
+show lldp remote-device all
+show vlan
+show mac address-table
+show ip interface brief
+show arp
+show spanning-tree
+show power inline
+
+## Fortinet
+# FortiGate (config global e end somente com VDOM)
+config global
+get system status
+get system performance status
+get system ha status
+diagnose lldprx neighbor summary
+diagnose lldprx neighbor details
+get system interface physical
+diagnose netlink aggregate list
+diagnose switch-controller switch-info lldp neighbors-detail
+diagnose switch-controller switch-info mac-table
+end
+get system interface
+get system arp
+diagnose ip arp list
+get router info protocols
+get router info routing-table connected
+get router info ospf neighbor
+get router info bgp summary
+diagnose lldp rx neighbor summary
+diagnose lldp rx neighbor details
+
+# FortiSwitch
+get system status
+get switch lldp neighbors-summary
+get switch lldp neighbors-detail
+diagnose switch physical-ports summary
+get switch poe inline
+diagnose stp instance list
+diagnose switch trunk list
+diagnose switch vlan list
+diagnose switch mac-address list
+
+## Huawei
+# VRP e YunShan OS V600 (CloudEngine S6730-H48X6C-V2)
+screen-length 0 temporary
+display version
+display device
+display elabel brief
+display elabel
+display esn
+display transceiver brief
+display transceiver interface
+display lldp neighbor brief
+display lldp neighbor
+display interface brief
+display interface description
+display interface
+display port vlan
+display eth-trunk
+display stack
+display css status
+display vlan summary
+display vlan
+display poe interface
+display poe power
+display poe information
+display ip interface brief
+display ip routing-table protocol direct
+display mac-address
+display arp
+display vrrp brief
+display vrrp verbose | exclude Auth
+display ospf peer brief
+display bgp peer
+display ip routing-table statistics
+display stp
+display stp brief
+
+## H3C / HPE
+# Comware
+screen-length disable
+display version
+display device manuinfo
+display transceiver interface
+display lldp neighbor-information list
+display lldp neighbor-information verbose
+display interface brief
+display interface description
+display interface
+display port vlan
+display link-aggregation verbose
+display irf
+display vlan brief
+display poe interface
+display poe device
+display poe pse
+display ip interface brief
+display mac-address
+display arp
+display vrrp brief
+display ip routing-table statistics
+display stp
+display stp brief
+display lldp neighbor-information
+display bridge mac-address
+
+## Aruba
+# AOS-CX
+no paging
+show version
+show system
+show interface transceiver
+show vsf
+show lldp neighbor-info detail
+show interface brief
+show interface
+show power-over-ethernet
+show lag brief
+show vsx status
+show vlan
+show ip interface brief
+show ip ospf neighbors
+show bgp ipv4 unicast summary
+show mac-address-table
+show arp all-vrfs
+show vrrp brief
+show ip route summary
+show spanning-tree
+show spanning-tree detail
+show lldp neighbor-info
+
+# ProCurve (AOS-S)
+no page
+show system information
+show modules
+show interface transceiver
+show interfaces transceivers
+show lldp info local-device
+show power-over-ethernet brief
+show lldp info remote-device detail
+show interfaces brief
+show name
+show trunks
+show lacp
+show vsf
+show stacking
+show vlan
+show ip
+show mac-address
+show arp
+show vrrp
+show ip route summary
+show spanning-tree
+show lldp info remote-device
+
+## Juniper
+# Junos
+set cli screen-length 0
+show version
+show system uptime
+show chassis hardware
+show lldp neighbors
+show interfaces terse
+show interfaces descriptions
+show interfaces media
+show ethernet-switching interface
+show vlans
+show virtual-chassis
+show lacp interfaces
+show ethernet-switching table
+show arp no-resolve
+show chassis mac-addresses
+show vrrp summary
+show route summary
+show ospf neighbor
+show bgp summary
+show spanning-tree bridge
+show spanning-tree interface
+
+## Extreme
+# EXOS
+disable clipaging
+show switch
+show version
+show stacking
+show lldp neighbors detailed
+show ports no-refresh
+show ports description
+show sharing
+show vlan
+show fdb
+show iparp
+show vrrp
+show iproute summary
+
+## Palo Alto
+# PAN-OS
+set cli pager off
+show system info
+show high-availability state
+show lldp neighbors all
+show interface all
+show arp all
+show mac all
+show routing summary
+
+## MikroTik
+# RouterOS
+/system resource print
+/system routerboard print
+/ip neighbor print detail without-paging
+/interface ethernet print without-paging
+/interface bonding print detail without-paging
+/interface bridge vlan print without-paging
+/ip address print without-paging
+/interface bridge host print without-paging
+/ip arp print without-paging
+/interface vrrp print without-paging
+/routing ospf instance print without-paging
+/routing bgp connection print without-paging

@@ -1,0 +1,25 @@
+TERMOS DE LICENÇA DE USO GRATUITO — NetTopology
+
+Titular: Fabio Fernando Giacomelli (fabio.s91@icloud.com).
+
+1. Licença. O titular concede ao usuário uma licença gratuita, não exclusiva, intransferível e revogável para instalar e usar o aplicativo, inclusive para fins pessoais ou comerciais.
+
+2. Restrições. Sem autorização expressa e por escrito do titular, é proibido modificar, adaptar, traduzir, descompilar, fazer engenharia reversa, distribuir, repassar, revender, alugar ou sublicenciar o aplicativo, no todo ou em parte, ressalvados os direitos garantidos ao usuário pela Lei nº 9.609/1998, incluindo uma cópia de segurança.
+
+3. Direitos do titular. O titular mantém todos os direitos autorais e de propriedade intelectual sobre o aplicativo, seu código, seu nome e sua marca. Nenhum direito é transferido ao usuário além do previsto no item 1.
+
+4. Componentes de terceiros. Bibliotecas e fontes de terceiros incluídas no aplicativo continuam regidas por suas próprias licenças, listadas na pasta "Licencas" do pacote.
+
+5. Privacidade. O aplicativo grava seus dados apenas na própria pasta e não envia informações ao titular. A verificação de nova versão consulta apenas o endereço público de publicação e pode ser desligada nas Configurações.
+
+6. Sem garantias. O aplicativo é fornecido "no estado em que se encontra", sem garantias de qualquer tipo, salvo quando exigido por lei.
+
+7. Limitação de responsabilidade. Na máxima extensão permitida pela lei, o titular não responde por danos diretos ou indiretos, perda de dados, lucros cessantes ou interrupções decorrentes do uso ou da impossibilidade de uso do aplicativo, inclusive de comandos executados em equipamentos ou sistemas.
+
+8. Revogação. O descumprimento destes termos revoga automaticamente a licença, sem prejuízo das medidas legais cabíveis.
+
+9. Aceite. Ao instalar ou usar o aplicativo, o usuário declara ter lido e aceitado estes termos.
+
+10. Lei aplicável. Estes termos são regidos pelas leis brasileiras, em especial as Leis nº 9.609/1998 e 9.610/1998.
+
+© 2024-2026 Fabio Fernando Giacomelli. Todos os direitos reservados.
