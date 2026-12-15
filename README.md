@@ -1,27 +1,36 @@
 # NetTopology
 
-Transforme coletas CDP e LLDP em um mapa da rede. Siga um cabo de uma porta à outra, confira qual switch responde pelo IP virtual e exporte o inventário por equipamento.
+**Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.44 para Windows x64 · ZIP de 47,7 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.44/NetTopology_v3.0.44_executavel_sem-runtime.zip)** · [Notas da versão e SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/latest)
+**[Baixar v3.0.44 para Windows x64 · ZIP portátil de 47,7 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.44/NetTopology_v3.0.44_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.44/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.44)
 
-[Exemplo de rede](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Todos os comandos](comandos-coleta.txt) · [Histórico](CHANGELOG-PUBLICO.md)
+[Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Novidade na v3.0.44** · Em **Início**, use o **×** para retirar um atalho ou **Limpar lista** para esvaziar os recentes. Os arquivos permanecem no disco.
+> **Novidade na v3.0.44** · Em **Início → Projetos e coletas recentes**, use **×** para retirar um arquivo da lista ou **Limpar lista** para remover todos os atalhos. Os arquivos permanecem no disco e o mapa aberto continua na tela.
 
-![Mapa de Engenharia com quatro switches de demonstração agrupados por HSRP e VRRP](docs/pares.png)
+## Primeiro mapa
 
-## Experimente sem conectar à rede
+1. Confira se o **.NET Runtime 11 x64** está instalado. Extraia o ZIP inteiro em uma pasta nova e execute `NetTopology.exe`.
+2. Salve a [coleta de demonstração em TXT](https://raw.githubusercontent.com/Dorflex-DD/NetTopology/main/docs/pares.txt). Clique em **Abrir** e selecione o arquivo.
+3. Em **Mapa**, selecione **Engenharia**, **Automático** e **L2 + L3**. O exemplo usa quatro switches fictícios e funciona sem acessar equipamentos de rede.
 
-1. Baixe o ZIP pelo link acima. O download dispensa login no GitHub.
-2. Confira se o Windows tem o .NET Runtime 11 x64 instalado. Extraia o ZIP inteiro em uma pasta nova e execute `NetTopology.exe`. Para atualizar, siga os mesmos passos.
-3. Salve a [coleta de demonstração](https://raw.githubusercontent.com/Dorflex-DD/NetTopology/main/docs/pares.txt) como TXT e use **Abrir**. No **Mapa**, escolha **Engenharia**, **Automático** e **L2 + L3**.
+[![Mapa de Engenharia com dois pares de switches, um grupo HSRP e um grupo VRRP](docs/pares.png)](docs/pares.png)
 
-No exemplo, as linhas contínuas mostram as ligações físicas. As tracejadas ligam os switches ao IP virtual de cada grupo. Os estados correspondem ao momento da coleta.
+Clique no mapa para ampliar. Neste exemplo, as linhas contínuas representam os enlaces físicos. As tracejadas ligam cada par ao seu IP virtual. A tabela mostra o papel e a prioridade de cada switch no momento da coleta.
 
 | Grupo | IP virtual | Principal | Reserva |
 | --- | --- | --- | --- |
 | HSRP 10 · VLAN 10 | `192.0.2.254` | SW-HSRP-1 · 110 | SW-HSRP-2 · 100 |
 | VRRP 20 · VLAN 20 | `198.51.100.254` | SW-VRRP-1 · 110 | SW-VRRP-2 · 100 |
+
+## Abrir coletas ou continuar um projeto
+
+| O que você quer fazer | Como fazer |
+| --- | --- |
+| Começar um mapa limpo | Em **Abrir**, selecione os TXT. O app usa os dados das coletas sem reaplicar salas coladas ou ajustes anteriores. |
+| Reabrir dois arquivos juntos | Em **Início**, clique em **Abrir as 2 coletas**. Para abrir só uma delas, clique no nome do arquivo. |
+| Preservar salas e posições | Pressione **Ctrl+S** e salve o projeto. Na próxima vez, abra o arquivo `.topologia`. |
+| Atualizar o aplicativo | Salve o projeto e extraia a versão nova em outra pasta. Abra o executável novo e carregue o projeto salvo. |
 
 ## Escolha os comandos de coleta
 
@@ -40,9 +49,9 @@ Guarde o log da sessão com o nome do equipamento e o comando antes de cada resp
 | Entregar o inventário | Em **Inventário**, selecione os equipamentos, os tipos e os saltos de vizinhança. Exporte em Excel ou PDF. |
 | Compartilhar o desenho | Exporte o mapa em PDF, PNG ou SVG. Para editar em outra ferramenta, use Visio ou draw.io. |
 
-### Localidades por texto
+## Organizar equipamentos por sala
 
-Clique na sala, mantenha **Ctrl** pressionado e arraste uma das oito alças. Para desfazer, use **Ctrl+Z**.
+Em **Mapa → Localidades dos equipamentos**, escolha **Colar texto** ou **TXT ou Excel**. Depois selecione **Localidades** em **Organização**.
 
 Use uma linha por equipamento. A localidade informada tem prioridade sobre a inferida pela coleta.
 
@@ -52,6 +61,8 @@ SW-HSRP-2  Prédio Central
 SW-VRRP-1  Sala Técnica
 SW-VRRP-2  Sala Técnica
 ```
+
+Para ajustar o tamanho de uma sala, clique nela, segure **Ctrl** e arraste uma das oito alças. Para desfazer, use **Ctrl+Z**.
 
 ## Acesso e uso
 
