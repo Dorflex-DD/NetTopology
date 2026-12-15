@@ -2,11 +2,11 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.44 para Windows x64 · ZIP portátil de 47,7 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.44/NetTopology_v3.0.44_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.44/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.44)
+**[Baixar v3.0.45 para Windows x64 · ZIP portátil de 47,7 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.45/NetTopology_v3.0.45_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.45/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.45)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Novidade na v3.0.44** · Em **Início → Projetos e coletas recentes**, use **×** para retirar um arquivo da lista ou **Limpar lista** para remover todos os atalhos. Os arquivos permanecem no disco e o mapa aberto continua na tela.
+> **Novidade na v3.0.45** · Agrupe coletas por localidade, acompanhe as ligações entre unidades e exporte um mapa por equipamento com os saltos escolhidos.
 
 ## Primeiro mapa
 
@@ -31,6 +31,28 @@ Clique no mapa para ampliar. Neste exemplo, as linhas contínuas representam os 
 | Reabrir dois arquivos juntos | Em **Início**, clique em **Abrir as 2 coletas**. Para abrir só uma delas, clique no nome do arquivo. |
 | Preservar salas e posições | Pressione **Ctrl+S** e salve o projeto. Na próxima vez, abra o arquivo `.topologia`. |
 | Atualizar o aplicativo | Salve o projeto e extraia a versão nova em outra pasta. Abra o executável novo e carregue o projeto salvo. |
+
+## Uma ou várias localidades
+
+1. Use **Abrir**, selecione os arquivos da primeira localidade e, se quiser, dê um nome a ela. Para uma única unidade, pode deixar o nome em branco.
+2. Para juntar outras unidades, clique em **+ Adicionar localidade** e selecione os arquivos de cada uma. Um mesmo equipamento coletado em dois grupos precisa ser conferido antes de montar a rede.
+3. Em **Hosts e salas**, carregue um TXT ou Excel ou cole uma lista única com os nomes dos equipamentos de todas as unidades. Clique em **Montar topologia**.
+4. Na barra do mapa, escolha **Geral** para comparar as unidades ou selecione uma delas para ver as salas. Em **Entre localidades**, escolha **Somente as pontas** ou inclua os vizinhos de cada lado. O filtro usa os enlaces identificados nas coletas e exclui ligações estimadas.
+
+Use **Ctrl+S** para guardar as unidades e salas em um projeto `.topologia`. Reabrir apenas os TXT começa uma nova sessão.
+
+## Mapas por equipamento
+
+Em **Mapa → Vizinhos**, marque switches, roteadores ou firewalls. Com **1 salto**, a vista inclui os vizinhos diretos. Com **2 saltos**, inclui também os vizinhos deles. Escolha L1, L2 ou L2 + L3. Use as setas para revisar as origens antes de exportar.
+
+Escolha **Rede completa**, **Uma vista por origem** ou **Rede completa + origens**. Com duas origens e a rede completa, o arquivo conjunto terá três páginas ou abas.
+
+| Formato | Resultado |
+| --- | --- |
+| Excel | Uma aba por vista, com mapa e tabela de portas de origem e destino. |
+| PDF ou TIFF | Uma página por vista. Use TIFF para reunir várias imagens em um arquivo. |
+| Visio ou draw.io | Uma página por vista. L1 usa formas editáveis. L2 e L2 + L3 usam imagens para preservar o desenho. |
+| PNG ou SVG | Um arquivo por vista. |
 
 ## Escolha os comandos de coleta
 

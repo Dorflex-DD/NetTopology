@@ -1,3 +1,10 @@
+## v3.0.45 — 2026-12-15
+- Em Abrir, separe as coletas por localidade. O nome é opcional. Carregue uma única lista de hosts e salas por TXT, Excel ou texto colado. Salve o projeto para preservar a organização.
+- No mapa, escolha Geral, uma localidade ou Entre localidades. Mostre só as pontas ou inclua os saltos de cada lado.
+- Em Vizinhos, selecione as origens e escolha L1, L2 ou L2 + L3. Exporte a rede completa, uma vista por origem ou ambas.
+- PDF, Excel, Visio, draw.io e TIFF aceitam várias páginas ou abas. PNG e SVG geram arquivos separados por vista. Em Visio e draw.io, as páginas de L2 e L2 + L3 usam imagens para preservar o desenho.
+- A tela Início usa a mesma fonte e altura de linha para as coletas carregadas e os arquivos recentes.
+
 ## v3.0.44 — 2026-12-15
 - Em Início, cada arquivo recente tem um × para retirar apenas seu atalho. Limpar lista remove todo o histórico, sem apagar arquivos nem fechar o mapa aberto.
 - Coletas abertas juntas podem ser reabertas em conjunto ou individualmente. A lista da bandeja acompanha a limpeza.
