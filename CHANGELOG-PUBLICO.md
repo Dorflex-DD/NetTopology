@@ -1,3 +1,10 @@
+## v3.0.51 — 2026-12-16
+- Em Mapa → Cabeçalho, edite o nome no rodapé do mapa e nos PDFs. Deixe o campo vazio para ocultar o nome e manter os totais. O projeto guarda sua escolha.
+- Clique em Vizinhos e escolha um switch pelo nome ou IP. O mapa mostra o equipamento e suas conexões diretas. Aumente os saltos para ampliar a vista ou marque Todos os tipos para escolher outra origem.
+- Em Camadas, os equipamentos ficam centralizados e os quadros de IP ocupam o espaço da própria faixa. As posições ajustadas manualmente são preservadas.
+- As opções L1 + L2, L3 e L1 + L2 + L3 identificam o conteúdo do mapa e da exportação. Abra Detalhes das camadas para escolher quais informações exibir.
+- Corrigimos o ícone da janela na barra de tarefas e um pequeno desvio nas dobras dos cabos.
+
 ## v3.0.50 — 2026-12-16
 - Em Mapa, escolha Engenharia e depois Barramentos em Organização. Cada barra identifica as portas de um equipamento. Os enlaces mantêm as portas de origem e destino quando a coleta as informa.
 - Confira os pares HSRP e VRRP lado a lado, com IP virtual, função e prioridade conforme a coleta. As etiquetas de rede usam o espaço disponível dentro da localidade.

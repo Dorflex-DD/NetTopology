@@ -2,17 +2,17 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.50 para Windows x64 · ZIP portátil de 47,7 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.50/NetTopology_v3.0.50_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.50/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.50)
+**[Baixar v3.0.51 para Windows x64 · ZIP portátil de 47,8 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.51/NetTopology_v3.0.51_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.51/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.51)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.50** · [Conheça o desenho com barramentos](#mapa-de-engenharia-com-barramentos). Confira os nomes das salas antes de montar a rede e exporte todas as portas em uma página de PDF por equipamento.
+> **Na v3.0.51** · [Escolha as camadas e personalize o nome](#camadas-e-identificação-do-mapa). [Selecione um switch](#mapas-por-equipamento) para consultar as portas e os vizinhos.
 
 ## Primeiro mapa
 
 1. Confira se o **.NET Runtime 11 x64** está instalado. Extraia o ZIP inteiro em uma pasta nova e execute `NetTopology.exe`.
 2. Salve a [coleta de demonstração em TXT](https://raw.githubusercontent.com/Dorflex-DD/NetTopology/main/docs/pares.txt). Clique em **Abrir**, depois em **Selecionar arquivos**. Escolha o TXT e clique em **Montar topologia**.
-3. Em **Mapa**, selecione **Engenharia**, **Automático** e **L2 + L3**. O exemplo usa quatro switches fictícios e funciona sem acessar equipamentos de rede.
+3. Em **Mapa**, selecione **Engenharia**, **Automático** e **L1 + L2 + L3**. O exemplo usa quatro switches fictícios e funciona sem acessar equipamentos de rede.
 
 [![Mapa de Engenharia com dois pares de switches, um grupo HSRP e um grupo VRRP](docs/pares.png)](docs/pares.png)
 
@@ -22,6 +22,20 @@ Clique no mapa para ampliar. Neste exemplo, as linhas contínuas representam os 
 | --- | --- | --- | --- |
 | HSRP 10 · VLAN 10 | `192.0.2.254` | SW-HSRP-1 · 110 | SW-HSRP-2 · 100 |
 | VRRP 20 · VLAN 20 | `198.51.100.254` | SW-VRRP-1 · 110 | SW-VRRP-2 · 100 |
+
+## Camadas e identificação do mapa
+
+Em **Mapa → Camadas da rede**, escolha a vista e abra **Detalhes das camadas**.
+
+| Vista | Informações exibidas, conforme a coleta |
+| --- | --- |
+| **L1 + L2** | Cabos, portas e velocidades, VLANs, trunks, STP e EtherChannel. |
+| **L3** | Endereços IP, sub-redes, gateways e vizinhos de roteamento. |
+| **L1 + L2 + L3** | A rede física com as informações lógicas na mesma vista. |
+
+[![Seleção das três camadas em uma rede de demonstração com HSRP e VRRP](docs/camadas.png)](docs/camadas.png)
+
+Em **Mapa → Cabeçalho**, altere **Nome no rodapé do mapa e nos PDFs** e clique em **Aplicar no mapa**. Se apagar o nome, as contagens permanecem. Use **Restaurar padrão** para voltar a exibir NetTopology. Salve o projeto com **Ctrl+S** para manter a escolha.
 
 ## Mapa de Engenharia com barramentos
 
@@ -53,7 +67,11 @@ Use **Ctrl+S** para guardar as unidades e salas em um projeto `.topologia`. Reab
 
 ## Mapas por equipamento
 
-Em **Mapa → Vizinhos**, procure um equipamento por nome ou IP na barra inferior. Selecione **1 salto** para ver a ligação direta ou **2 saltos** para incluir os vizinhos dos vizinhos. Uma ponta pode ser a origem. O percurso continua por switches, roteadores e firewalls. Clique em **Voltar ao mapa geral** para encerrar a consulta.
+Clique em **Vizinhos** na barra inferior. Escolha um switch na lista ou use a busca por nome ou IP. O mapa exibe a origem e seus vizinhos diretos. Selecione **2 saltos** para incluir os vizinhos dos vizinhos. Para escolher uma origem de outra categoria, marque **Todos os tipos**. O percurso continua por switches, roteadores e firewalls.
+
+[![Lista de switches de demonstração com nomes e endereços IP](docs/vizinhos.png)](docs/vizinhos.png)
+
+Clique no nome da origem para trocar de equipamento. Use **Voltar ao mapa geral** para encerrar a consulta.
 
 Em **Exportar**, escolha **Somente o desenho atual**, **Mapa geral**, **Uma página por localidade**, **Uma página por equipamento** ou **Geral + uma página por equipamento**. Confira a prévia com as setas antes de salvar.
 
@@ -61,7 +79,7 @@ Em **Exportar**, escolha **Somente o desenho atual**, **Mapa geral**, **Uma pág
 | --- | --- |
 | Excel | Uma aba por vista, com mapa e tabela de portas de origem e destino. |
 | PDF ou TIFF | Uma página por vista. Use TIFF para reunir várias imagens em um arquivo. |
-| Visio ou draw.io | Uma página por vista. L1 usa formas editáveis. L2 e L2 + L3 usam imagens para preservar o desenho. |
+| Visio ou draw.io | Uma página por vista. Em lotes, L1 + L2 usa formas editáveis. L3 e L1 + L2 + L3 usam imagens para preservar o desenho. |
 | PNG ou SVG | Um arquivo por vista. |
 
 **Exemplo com duas origens.** Ao combinar o mapa geral com SW-02 e SW-03 em um arquivo, o Excel cria três abas e o Visio cria três páginas. A primeira mostra o mapa geral e as demais mostram os vizinhos de cada switch. Para agrupar os desenhos por unidade, escolha a saída por localidade.
@@ -79,7 +97,7 @@ Guarde o log da sessão com o nome do equipamento e o comando antes de cada resp
 | --- | --- |
 | Organizar por prédio ou sala | Em **Mapa**, carregue um TXT ou Excel ou cole o texto das localidades. Em seguida, escolha **Localidades**. |
 | Conferir as conexões | Em **Enlaces**, consulte origem, destino e portas. No mapa, abra **Detalhes das camadas** para escolher o que exibir. |
-| Revisar a redundância | Em **L2 + L3**, confira o grupo, a VLAN, o IP virtual e a prioridade. Use **SPOF** para destacar pontos únicos de falha. |
+| Revisar a redundância | Em **L1 + L2 + L3**, confira o grupo, a VLAN, o IP virtual e a prioridade. Use **SPOF** para destacar pontos únicos de falha. |
 | Entregar o inventário | Em **Inventário**, selecione os equipamentos, os tipos e os saltos de vizinhança. Exporte em Excel ou PDF. |
 | Compartilhar o desenho | Exporte o mapa em PDF, PNG ou SVG. Para editar em outra ferramenta, use Visio ou draw.io. |
 
