@@ -2,16 +2,16 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.46 para Windows x64 · ZIP portátil de 47,7 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.46/NetTopology_v3.0.46_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.46/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.46)
+**[Baixar v3.0.47 para Windows x64 · ZIP portátil de 47,7 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.47/NetTopology_v3.0.47_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.47/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.47)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Novidade na v3.0.46** · Exporte o inventário geral e o de cada localidade de uma vez. No mapa, as pontas que ligam duas unidades ficam frente a frente quando há espaço.
+> **Novidade na v3.0.47** · Ao clicar em **Abrir**, você já pode organizar as coletas por localidade. Arraste o canto inferior direito para ampliar a lista.
 
 ## Primeiro mapa
 
 1. Confira se o **.NET Runtime 11 x64** está instalado. Extraia o ZIP inteiro em uma pasta nova e execute `NetTopology.exe`.
-2. Salve a [coleta de demonstração em TXT](https://raw.githubusercontent.com/Dorflex-DD/NetTopology/main/docs/pares.txt). Clique em **Abrir** e selecione o arquivo.
+2. Salve a [coleta de demonstração em TXT](https://raw.githubusercontent.com/Dorflex-DD/NetTopology/main/docs/pares.txt). Clique em **Abrir**, depois em **Selecionar arquivos**. Escolha o TXT e clique em **Montar topologia**.
 3. Em **Mapa**, selecione **Engenharia**, **Automático** e **L2 + L3**. O exemplo usa quatro switches fictícios e funciona sem acessar equipamentos de rede.
 
 [![Mapa de Engenharia com dois pares de switches, um grupo HSRP e um grupo VRRP](docs/pares.png)](docs/pares.png)
@@ -27,14 +27,14 @@ Clique no mapa para ampliar. Neste exemplo, as linhas contínuas representam os 
 
 | O que você quer fazer | Como fazer |
 | --- | --- |
-| Começar um mapa limpo | Em **Abrir**, selecione os TXT. O app usa os dados das coletas sem reaplicar salas coladas ou ajustes anteriores. |
+| Começar um mapa limpo | Em **Abrir**, clique em **Selecionar arquivos**, escolha os TXT e clique em **Montar topologia**. O app usa os dados das coletas sem reaplicar salas coladas ou ajustes anteriores. |
 | Reabrir dois arquivos juntos | Em **Início**, clique em **Abrir as 2 coletas**. Para abrir só uma delas, clique no nome do arquivo. |
-| Preservar salas e posições | Pressione **Ctrl+S** e salve o projeto. Na próxima vez, abra o arquivo `.topologia`. |
+| Preservar salas e posições | Pressione **Ctrl+S** e salve o projeto. Na próxima vez, use **Abrir → Selecionar arquivos** e escolha apenas o arquivo `.topologia`. |
 | Atualizar o aplicativo | Salve o projeto e extraia a versão nova em outra pasta. Abra o executável novo e carregue o projeto salvo. |
 
 ## Uma ou várias localidades
 
-1. Use **Abrir**, selecione os arquivos da primeira localidade e, se quiser, dê um nome a ela. Para uma única unidade, pode deixar o nome em branco.
+1. Clique em **Abrir** ou pressione **Ctrl+O**. Em **Localidade 1**, clique em **Selecionar arquivos** e escolha as coletas. Para uma única unidade, pode deixar o nome em branco.
 2. Para juntar outras unidades, clique em **+ Adicionar localidade** e selecione os arquivos de cada uma. Um mesmo equipamento coletado em dois grupos precisa ser conferido antes de montar a rede.
 3. Em **Hosts e salas**, carregue um TXT ou Excel ou cole uma lista única com os nomes dos equipamentos de todas as unidades. Clique em **Montar topologia**.
 4. Na barra do mapa, escolha **Geral** para comparar as unidades ou selecione uma delas para ver as salas. Em **Entre localidades**, escolha **Somente as pontas** ou inclua os vizinhos de cada lado. O filtro usa os enlaces identificados nas coletas e exclui ligações estimadas.

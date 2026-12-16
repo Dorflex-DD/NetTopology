@@ -1,3 +1,8 @@
+## v3.0.47 — 2026-12-15
+- Abrir e Ctrl+O mostram primeiro a janela de localidades. Clique em Selecionar arquivos para escolher coletas ou abrir um projeto .topologia.
+- A janela abre maior e pode ser redimensionada pelo canto inferior direito. A lista acompanha o tamanho disponível e mantém espaço para remover localidades.
+- Os campos de nome e os botões têm a mesma altura. É possível colar os hosts e as salas antes de selecionar as coletas.
+
 ## v3.0.46 — 2026-12-15
 - No Inventário, selecione uma ou mais localidades e exporte um arquivo único, arquivos por localidade ou por sala, ou o consolidado junto com os arquivos por localidade.
 - No Excel, escolha abas por localidade para manter a visão geral e as fichas dos equipamentos no mesmo arquivo. Salas com o mesmo nome em unidades diferentes ficam separadas.
