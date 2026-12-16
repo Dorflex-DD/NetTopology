@@ -2,13 +2,17 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.53 para Windows x64 · ZIP portátil de 47,8 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.53/NetTopology_v3.0.53_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.53/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.53)
+**[Baixar v3.0.54 para Windows x64 · ZIP portátil de 47,8 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.54/NetTopology_v3.0.54_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.54/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.54)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.53** · [Edite os blocos do mapa com dois cliques](#cabeçalho-e-rodapé).
+> **Na v3.0.54** · [Alinhe objetos e escolha os quadros do rodapé](#cabeçalho-e-rodapé).
 
 ## Cabeçalho e rodapé
+
+Arraste com **Ctrl** para alinhar centros e bordas pelas guias temporárias. Use **Ctrl + Alt** para mover livremente. As guias desaparecem ao soltar e ficam fora da exportação.
+
+Para ocultar as contagens, abra **Mapa → Cabeçalho**, desmarque **Mostrar totais no barramento** e clique em **Aplicar no mapa**. Em **Informações adicionais no rodapé**, escolha a legenda, a identificação e os demais quadros.
 
 Dê dois cliques no nome do resumo para renomeá-lo ou na legenda para mudar nomes e cores dos cabos. No cabeçalho, na identificação e nos quadros do rodapé, o duplo clique abre a seção correspondente. Use **Ctrl + arrastar** para mover o cabeçalho ou a legenda. As contagens são calculadas pelo aplicativo.
 

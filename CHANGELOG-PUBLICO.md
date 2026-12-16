@@ -1,3 +1,9 @@
+## v3.0.54 — 2026-12-16
+
+- Ao mover objetos com Ctrl, guias temporárias alinham centros e bordas. Mantenha Alt junto com Ctrl para mover livremente.
+- O barramento respeita a seleção de VLANs e redes e exibe uma única legenda. A identificação e a revisão também são opcionais.
+- Para ocultar as contagens de equipamentos, enlaces e portas identificadas, dê dois cliques nos totais e desmarque Mostrar totais no barramento. O nome e a legenda são independentes.
+
 ## v3.0.53 — 2026-12-16
 
 - Dê dois cliques no nome do resumo, na legenda ou no cabeçalho do mapa para editar, sem segurar Ctrl.
