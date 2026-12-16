@@ -2,13 +2,15 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.52 para Windows x64 · ZIP portátil de 47,8 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.52/NetTopology_v3.0.52_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.52/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.52)
+**[Baixar v3.0.53 para Windows x64 · ZIP portátil de 47,8 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.53/NetTopology_v3.0.53_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.53/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.53)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.52** · [Confira o tamanho do cabeçalho e escolha os quadros do mapa](#cabeçalho-e-rodapé).
+> **Na v3.0.53** · [Edite os blocos do mapa com dois cliques](#cabeçalho-e-rodapé).
 
 ## Cabeçalho e rodapé
+
+Dê dois cliques no nome do resumo para renomeá-lo ou na legenda para mudar nomes e cores dos cabos. No cabeçalho, na identificação e nos quadros do rodapé, o duplo clique abre a seção correspondente. Use **Ctrl + arrastar** para mover o cabeçalho ou a legenda. As contagens são calculadas pelo aplicativo.
 
 Em **Mapa → Cabeçalho**, preencha o título e os dados de identificação. A prévia mostra as medidas em pixels antes de aplicar.
 

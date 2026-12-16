@@ -1,3 +1,9 @@
+## v3.0.53 — 2026-12-16
+
+- Dê dois cliques no nome do resumo, na legenda ou no cabeçalho do mapa para editar, sem segurar Ctrl.
+- Dois cliques na identificação ou nos quadros adicionais do rodapé abrem a seção correspondente no topo da janela.
+- As contagens de equipamentos, enlaces e portas continuam automáticas. Para mover os elementos, mantenha Ctrl pressionado.
+
 ## v3.0.52 — 2026-12-16
 
 - O cabeçalho ganhou prévia com régua, alinhamento e tamanhos independentes para título e informações.
