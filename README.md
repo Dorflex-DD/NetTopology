@@ -2,11 +2,11 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.47 para Windows x64 · ZIP portátil de 47,7 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.47/NetTopology_v3.0.47_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.47/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.47)
+**[Baixar v3.0.48 para Windows x64 · ZIP portátil de 47,7 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.48/NetTopology_v3.0.48_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.48/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.48)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Novidade na v3.0.47** · Ao clicar em **Abrir**, você já pode organizar as coletas por localidade. Arraste o canto inferior direito para ampliar a lista.
+> **Novidade na v3.0.48** · Escolha a origem e os saltos na barra do mapa. Exporte só o desenho atual ou combine o mapa geral com as páginas de cada equipamento.
 
 ## Primeiro mapa
 
@@ -43,9 +43,9 @@ Use **Ctrl+S** para guardar as unidades e salas em um projeto `.topologia`. Reab
 
 ## Mapas por equipamento
 
-Em **Mapa → Vizinhos**, marque switches, roteadores ou firewalls. Com **1 salto**, a vista inclui os vizinhos diretos. Com **2 saltos**, inclui também os vizinhos deles. Escolha L1, L2 ou L2 + L3. Use as setas para revisar as origens antes de exportar.
+Em **Mapa → Vizinhos**, procure um equipamento por nome ou IP na barra inferior. Selecione **1 salto** para ver a ligação direta ou **2 saltos** para incluir os vizinhos dos vizinhos. Uma ponta pode ser a origem. O percurso continua por switches, roteadores e firewalls. Clique em **Voltar ao mapa geral** para encerrar a consulta.
 
-Escolha **Rede completa**, **Uma vista por origem** ou **Rede completa + origens**. Com duas origens e a rede completa, o arquivo conjunto terá três páginas ou abas.
+Em **Exportar**, escolha **Somente o desenho atual**, **Mapa geral**, **Uma página por localidade**, **Uma página por equipamento** ou **Geral + uma página por equipamento**. Com duas origens e o mapa geral, o arquivo conjunto terá três páginas ou abas. Confira a prévia com as setas antes de salvar.
 
 | Formato | Resultado |
 | --- | --- |

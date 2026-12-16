@@ -1,3 +1,8 @@
+## v3.0.48 — 2026-12-15
+- No Mapa, clique em Vizinhos e escolha a origem por nome ou IP e o número de saltos na barra inferior. Volte à rede completa sem perder as posições originais.
+- Na Central de Exportação, confira o desenho atual, o mapa geral ou uma página por localidade ou por equipamento. Também é possível juntar o geral aos desenhos individuais.
+- Use o seletor de formato e o botão Exportar para gerar páginas, abas ou arquivos separados. O inventário aceita uma ponta como origem ao consultar os vizinhos por salto.
+
 ## v3.0.47 — 2026-12-15
 - Abrir e Ctrl+O mostram primeiro a janela de localidades. Clique em Selecionar arquivos para escolher coletas ou abrir um projeto .topologia.
 - A janela abre maior e pode ser redimensionada pelo canto inferior direito. A lista acompanha o tamanho disponível e mantém espaço para remover localidades.
