@@ -2,11 +2,11 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.48 para Windows x64 · ZIP portátil de 47,7 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.48/NetTopology_v3.0.48_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.48/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.48)
+**[Baixar v3.0.49 para Windows x64 · ZIP portátil de 47,7 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.49/NetTopology_v3.0.49_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.49/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.49)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Novidade na v3.0.48** · Escolha a origem e os saltos na barra do mapa. Exporte só o desenho atual ou combine o mapa geral com as páginas de cada equipamento.
+> **Novidade na v3.0.49** · Confira a seleção e as conexões antes de exportar o inventário. O painel físico volta a mostrar as portas ao alternar abas e membros da pilha.
 
 ## Primeiro mapa
 
@@ -45,7 +45,7 @@ Use **Ctrl+S** para guardar as unidades e salas em um projeto `.topologia`. Reab
 
 Em **Mapa → Vizinhos**, procure um equipamento por nome ou IP na barra inferior. Selecione **1 salto** para ver a ligação direta ou **2 saltos** para incluir os vizinhos dos vizinhos. Uma ponta pode ser a origem. O percurso continua por switches, roteadores e firewalls. Clique em **Voltar ao mapa geral** para encerrar a consulta.
 
-Em **Exportar**, escolha **Somente o desenho atual**, **Mapa geral**, **Uma página por localidade**, **Uma página por equipamento** ou **Geral + uma página por equipamento**. Com duas origens e o mapa geral, o arquivo conjunto terá três páginas ou abas. Confira a prévia com as setas antes de salvar.
+Em **Exportar**, escolha **Somente o desenho atual**, **Mapa geral**, **Uma página por localidade**, **Uma página por equipamento** ou **Geral + uma página por equipamento**. Confira a prévia com as setas antes de salvar.
 
 | Formato | Resultado |
 | --- | --- |
@@ -53,6 +53,8 @@ Em **Exportar**, escolha **Somente o desenho atual**, **Mapa geral**, **Uma pág
 | PDF ou TIFF | Uma página por vista. Use TIFF para reunir várias imagens em um arquivo. |
 | Visio ou draw.io | Uma página por vista. L1 usa formas editáveis. L2 e L2 + L3 usam imagens para preservar o desenho. |
 | PNG ou SVG | Um arquivo por vista. |
+
+**Exemplo com duas origens.** Ao combinar o mapa geral com SW-02 e SW-03 em um arquivo, o Excel cria três abas e o Visio cria três páginas. A primeira mostra o mapa geral e as demais mostram os vizinhos de cada switch. Para agrupar os desenhos por unidade, escolha a saída por localidade.
 
 ## Escolha os comandos de coleta
 
@@ -71,19 +73,26 @@ Guarde o log da sessão com o nome do equipamento e o comando antes de cada resp
 | Entregar o inventário | Em **Inventário**, selecione os equipamentos, os tipos e os saltos de vizinhança. Exporte em Excel ou PDF. |
 | Compartilhar o desenho | Exporte o mapa em PDF, PNG ou SVG. Para editar em outra ferramenta, use Visio ou draw.io. |
 
-## Inventário por localidade e sala
+## Inventário e portas
 
-Em **Inventário**, abra **Localidades** e marque as unidades desejadas. Confira a quantidade de equipamentos antes de exportar. Os filtros de tipos e equipamentos também valem para o consolidado.
+1. Marque os equipamentos na tabela. **Mostrar também os sem inventário** acrescenta à lista os dispositivos identificados pelos vizinhos. Eles podem ter dados incompletos.
+2. Em **Equipamentos**, confira se está selecionado **Só os marcados**. Em **Conexões na ficha**, escolha **Sem conexões**, **Vizinhos diretos (1 salto)** ou mais saltos. Para ver os cabos do switch selecionado, basta escolher um salto e manter o filtro acima da tabela desmarcado.
+3. Escolha **PDF** ou **Excel** para acompanhar mais de um salto. **CSV** e **JSON** aceitam até um salto.
+4. Em **Organização**, escolha como dividir a entrega. Em **Mais opções**, ajuste localidades, tipos, portas, hardware, IP de gerência, capa e análise. Confira o resumo e clique em **Exportar**.
+
+Para conferir uma pilha, abra o equipamento e selecione **Painel físico**. Alterne entre **Membro / Slot 1** e **Membro / Slot 2** para ver as portas e a legenda de cada membro.
+
+### Inventário por localidade e sala
 
 | Saída | O que você recebe |
 | --- | --- |
-| Arquivo único | Um inventário da seleção inteira. |
+| Arquivo único | Um inventário da seleção inteira. Em CSV, vários equipamentos geram também um resumo separado. |
 | Por localidade | Um arquivo para cada unidade selecionada. |
 | Por sala | Cada sala em seu próprio arquivo, com o nome da unidade. Dois CPDs de unidades diferentes ficam separados. |
 | Geral + por localidade | O consolidado e um arquivo por unidade na mesma pasta. |
 | Excel · abas por localidade | Uma pasta de trabalho com resumo, abas das unidades e fichas dos equipamentos. |
 
-A ficha em PDF identifica a localidade e a sala. Para incluir o desenho e as portas, escolha a quantidade de saltos em **Vizinhos**. No relatório Word ou PDF, a página do mapa indica as localidades exibidas.
+A ficha em PDF identifica a localidade e a sala. Para incluir o desenho e as portas, escolha a quantidade de saltos em **Conexões na ficha**. No relatório Word ou PDF, a página do mapa indica as localidades exibidas.
 
 ## Organizar equipamentos por sala
 

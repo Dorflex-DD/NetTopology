@@ -1,3 +1,8 @@
+## v3.0.49 — 2026-12-15
+- No Inventário, marque os equipamentos, escolha as conexões, o formato e a organização. Confira o resumo antes de exportar. Os filtros de tipo e localidade ficam em Mais opções.
+- O filtro acima da tabela mostra equipamentos sem inventário próprio. As conexões na ficha permitem escolher vizinhos diretos ou mais saltos no PDF e no Excel. CSV e JSON aceitam até um salto.
+- A tabela usa a mesma fonte do menu. O painel físico continua visível ao voltar de outra aba, clicar novamente ou alternar os membros da pilha.
+
 ## v3.0.48 — 2026-12-15
 - No Mapa, clique em Vizinhos e escolha a origem por nome ou IP e o número de saltos na barra inferior. Volte à rede completa sem perder as posições originais.
 - Na Central de Exportação, confira o desenho atual, o mapa geral ou uma página por localidade ou por equipamento. Também é possível juntar o geral aos desenhos individuais.
