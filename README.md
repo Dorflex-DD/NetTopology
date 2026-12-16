@@ -2,11 +2,19 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.51 para Windows x64 · ZIP portátil de 47,8 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.51/NetTopology_v3.0.51_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.51/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.51)
+**[Baixar v3.0.52 para Windows x64 · ZIP portátil de 47,8 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.52/NetTopology_v3.0.52_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.52/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.52)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.51** · [Escolha as camadas e personalize o nome](#camadas-e-identificação-do-mapa). [Selecione um switch](#mapas-por-equipamento) para consultar as portas e os vizinhos.
+> **Na v3.0.52** · [Confira o tamanho do cabeçalho e escolha os quadros do mapa](#cabeçalho-e-rodapé).
+
+## Cabeçalho e rodapé
+
+Em **Mapa → Cabeçalho**, preencha o título e os dados de identificação. A prévia mostra as medidas em pixels antes de aplicar.
+
+- Em **Aparência e posição**, escolha o tamanho do título, o das informações e o alinhamento. Nas novas coletas, a escala acompanha o mapa. Para ajustar à mão, desmarque **Ajustar ao tamanho do mapa** ou arraste a alça do cabeçalho.
+- Em **Informações adicionais no rodapé**, marque os quadros desejados. Para conferir as conexões, selecione **Enlaces e portas** e mantenha os nomes das portas visíveis no mapa.
+- O quadro de pontos únicos de falha lista os equipamentos visíveis que a análise da rede completa identificou como críticos.
 
 ## Primeiro mapa
 

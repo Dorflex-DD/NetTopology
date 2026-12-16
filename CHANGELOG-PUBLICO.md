@@ -1,3 +1,9 @@
+## v3.0.52 — 2026-12-16
+
+- O cabeçalho ganhou prévia com régua, alinhamento e tamanhos independentes para título e informações.
+- Novas coletas começam com escala automática. Para escolher o tamanho, desative o ajuste automático ou arraste a alça do cabeçalho.
+- Em Cabeçalho, escolha os quadros de resumo, equipamentos, enlaces e portas, VLANs e redes e pontos únicos de falha em todos os estilos do mapa.
+
 ## v3.0.51 — 2026-12-16
 - Em Mapa → Cabeçalho, edite o nome no rodapé do mapa e nos PDFs. Deixe o campo vazio para ocultar o nome e manter os totais. O projeto guarda sua escolha.
 - Clique em Vizinhos e escolha um switch pelo nome ou IP. O mapa mostra o equipamento e suas conexões diretas. Aumente os saltos para ampliar a vista ou marque Todos os tipos para escolher outra origem.
