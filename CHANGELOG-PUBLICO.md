@@ -1,3 +1,11 @@
+## v3.0.50 — 2026-12-16
+- Em Mapa, escolha Engenharia e depois Barramentos em Organização. Cada barra identifica as portas de um equipamento. Os enlaces mantêm as portas de origem e destino quando a coleta as informa.
+- Confira os pares HSRP e VRRP lado a lado, com IP virtual, função e prioridade conforme a coleta. As etiquetas de rede usam o espaço disponível dentro da localidade.
+- Em Abrir, o campo Hosts e salas aproveita a altura da janela. Use Conferir lista para revisar o texto colado. As salas e os ajustes manuais ficam separados por localidade.
+- Ao mover um equipamento, os cabos dos demais mantêm o traçado. Os mapas em Camadas e Por tipo reservam mais espaço para os nomes e as portas.
+- Em Interfaces, o PDF de Todas as portas reúne cada equipamento em uma única página e respeita o filtro aplicado. A exportação do desenho atual preserva o recorte e o SVG mantém o cabeçalho.
+- O aplicativo pode buscar atualizações em dois canais de distribuição e verifica o pacote antes da instalação.
+
 ## v3.0.49 — 2026-12-15
 - No Inventário, marque os equipamentos, escolha as conexões, o formato e a organização. Confira o resumo antes de exportar. Os filtros de tipo e localidade ficam em Mais opções.
 - O filtro acima da tabela mostra equipamentos sem inventário próprio. As conexões na ficha permitem escolher vizinhos diretos ou mais saltos no PDF e no Excel. CSV e JSON aceitam até um salto.

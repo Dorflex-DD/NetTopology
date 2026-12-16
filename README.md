@@ -2,11 +2,11 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.49 para Windows x64 · ZIP portátil de 47,7 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.49/NetTopology_v3.0.49_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.49/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.49)
+**[Baixar v3.0.50 para Windows x64 · ZIP portátil de 47,7 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.50/NetTopology_v3.0.50_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.50/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.50)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Novidade na v3.0.49** · Confira a seleção e as conexões antes de exportar o inventário. O painel físico volta a mostrar as portas ao alternar abas e membros da pilha.
+> **Na v3.0.50** · [Conheça o desenho com barramentos](#mapa-de-engenharia-com-barramentos). Confira os nomes das salas antes de montar a rede e exporte todas as portas em uma página de PDF por equipamento.
 
 ## Primeiro mapa
 
@@ -23,6 +23,16 @@ Clique no mapa para ampliar. Neste exemplo, as linhas contínuas representam os 
 | HSRP 10 · VLAN 10 | `192.0.2.254` | SW-HSRP-1 · 110 | SW-HSRP-2 · 100 |
 | VRRP 20 · VLAN 20 | `198.51.100.254` | SW-VRRP-1 · 110 | SW-VRRP-2 · 100 |
 
+## Mapa de Engenharia com barramentos
+
+1. Abra as coletas e entre em **Mapa**. Escolha **Engenharia** em **Estilo do mapa**.
+2. Em **Organização**, selecione **Barramentos**. A barra reúne as portas de um mesmo equipamento. Leia o nome na extremidade da barra e siga o cabo até a porta do vizinho.
+3. Para identificar o circuito, clique com o botão direito no roteador WAN e escolha **Anotação…**. Uma linha como `WAN: Operadora A | LAB-A-01 | 200 Mbps` identifica a operadora, o circuito e a velocidade.
+
+[![Mapa fictício com duas operadoras, CORE-01, firewalls e switches de acesso](docs/barramentos.png)](docs/barramentos.png)
+
+No exemplo, siga o cabo de **Gi1/1/1** na barra de acesso do **CORE-01** até **Gi1/0/25** no **SW-05**. As 16 ligações têm as duas portas identificadas. Em uma coleta real, o mapa exibe as portas que os equipamentos informaram.
+
 ## Abrir coletas ou continuar um projeto
 
 | O que você quer fazer | Como fazer |
@@ -30,13 +40,13 @@ Clique no mapa para ampliar. Neste exemplo, as linhas contínuas representam os 
 | Começar um mapa limpo | Em **Abrir**, clique em **Selecionar arquivos**, escolha os TXT e clique em **Montar topologia**. O app usa os dados das coletas sem reaplicar salas coladas ou ajustes anteriores. |
 | Reabrir dois arquivos juntos | Em **Início**, clique em **Abrir as 2 coletas**. Para abrir só uma delas, clique no nome do arquivo. |
 | Preservar salas e posições | Pressione **Ctrl+S** e salve o projeto. Na próxima vez, use **Abrir → Selecionar arquivos** e escolha apenas o arquivo `.topologia`. |
-| Atualizar o aplicativo | Salve o projeto e extraia a versão nova em outra pasta. Abra o executável novo e carregue o projeto salvo. |
+| Atualizar o aplicativo | Salve o projeto e acesse **Configurações → Atualizações e Retorno → Procurar atualizações agora**. Se preferir, extraia a versão nova em outra pasta e abra o projeto salvo. |
 
 ## Uma ou várias localidades
 
 1. Clique em **Abrir** ou pressione **Ctrl+O**. Em **Localidade 1**, clique em **Selecionar arquivos** e escolha as coletas. Para uma única unidade, pode deixar o nome em branco.
 2. Para juntar outras unidades, clique em **+ Adicionar localidade** e selecione os arquivos de cada uma. Um mesmo equipamento coletado em dois grupos precisa ser conferido antes de montar a rede.
-3. Em **Hosts e salas**, carregue um TXT ou Excel ou cole uma lista única com os nomes dos equipamentos de todas as unidades. Clique em **Montar topologia**.
+3. Em **Hosts e salas**, carregue um TXT ou Excel ou cole uma lista única com os nomes dos equipamentos de todas as unidades. Para revisar o texto colado, use **Conferir lista**. Clique em **Montar topologia**.
 4. Na barra do mapa, escolha **Geral** para comparar as unidades ou selecione uma delas para ver as salas. Em **Entre localidades**, escolha **Somente as pontas** ou inclua os vizinhos de cada lado. O filtro usa os enlaces identificados nas coletas e exclui ligações estimadas.
 
 Use **Ctrl+S** para guardar as unidades e salas em um projeto `.topologia`. Reabrir apenas os TXT começa uma nova sessão.
@@ -79,6 +89,8 @@ Guarde o log da sessão com o nome do equipamento e o comando antes de cada resp
 2. Em **Equipamentos**, confira se está selecionado **Só os marcados**. Em **Conexões na ficha**, escolha **Sem conexões**, **Vizinhos diretos (1 salto)** ou mais saltos. Para ver os cabos do switch selecionado, basta escolher um salto e manter o filtro acima da tabela desmarcado.
 3. Escolha **PDF** ou **Excel** para acompanhar mais de um salto. **CSV** e **JSON** aceitam até um salto.
 4. Em **Organização**, escolha como dividir a entrega. Em **Mais opções**, ajuste localidades, tipos, portas, hardware, IP de gerência, capa e análise. Confira o resumo e clique em **Exportar**.
+
+Em **Interfaces → Todas as portas**, aplique o filtro desejado e clique em **PDF**. Cada equipamento ocupa uma página com as portas que passaram pelo filtro.
 
 Para conferir uma pilha, abra o equipamento e selecione **Painel físico**. Alterne entre **Membro / Slot 1** e **Membro / Slot 2** para ver as portas e a legenda de cada membro.
 
