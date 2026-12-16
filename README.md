@@ -2,11 +2,11 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.45 para Windows x64 · ZIP portátil de 47,7 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.45/NetTopology_v3.0.45_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.45/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.45)
+**[Baixar v3.0.46 para Windows x64 · ZIP portátil de 47,7 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.46/NetTopology_v3.0.46_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.46/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.46)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Novidade na v3.0.45** · Agrupe coletas por localidade, acompanhe as ligações entre unidades e exporte um mapa por equipamento com os saltos escolhidos.
+> **Novidade na v3.0.46** · Exporte o inventário geral e o de cada localidade de uma vez. No mapa, as pontas que ligam duas unidades ficam frente a frente quando há espaço.
 
 ## Primeiro mapa
 
@@ -70,6 +70,20 @@ Guarde o log da sessão com o nome do equipamento e o comando antes de cada resp
 | Revisar a redundância | Em **L2 + L3**, confira o grupo, a VLAN, o IP virtual e a prioridade. Use **SPOF** para destacar pontos únicos de falha. |
 | Entregar o inventário | Em **Inventário**, selecione os equipamentos, os tipos e os saltos de vizinhança. Exporte em Excel ou PDF. |
 | Compartilhar o desenho | Exporte o mapa em PDF, PNG ou SVG. Para editar em outra ferramenta, use Visio ou draw.io. |
+
+## Inventário por localidade e sala
+
+Em **Inventário**, abra **Localidades** e marque as unidades desejadas. Confira a quantidade de equipamentos antes de exportar. Os filtros de tipos e equipamentos também valem para o consolidado.
+
+| Saída | O que você recebe |
+| --- | --- |
+| Arquivo único | Um inventário da seleção inteira. |
+| Por localidade | Um arquivo para cada unidade selecionada. |
+| Por sala | Cada sala em seu próprio arquivo, com o nome da unidade. Dois CPDs de unidades diferentes ficam separados. |
+| Geral + por localidade | O consolidado e um arquivo por unidade na mesma pasta. |
+| Excel · abas por localidade | Uma pasta de trabalho com resumo, abas das unidades e fichas dos equipamentos. |
+
+A ficha em PDF identifica a localidade e a sala. Para incluir o desenho e as portas, escolha a quantidade de saltos em **Vizinhos**. No relatório Word ou PDF, a página do mapa indica as localidades exibidas.
 
 ## Organizar equipamentos por sala
 

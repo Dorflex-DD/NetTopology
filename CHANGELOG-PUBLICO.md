@@ -1,3 +1,9 @@
+## v3.0.46 — 2026-12-15
+- No Inventário, selecione uma ou mais localidades e exporte um arquivo único, arquivos por localidade ou por sala, ou o consolidado junto com os arquivos por localidade.
+- No Excel, escolha abas por localidade para manter a visão geral e as fichas dos equipamentos no mesmo arquivo. Salas com o mesmo nome em unidades diferentes ficam separadas.
+- As fichas do inventário em PDF identificam localidade e sala. A página do mapa no relatório Word e PDF identifica as localidades exibidas.
+- O mapa aproxima as pontas dos enlaces entre localidades para reduzir curvas quando há espaço. As portas de origem e destino e as posições manuais são preservadas.
+
 ## v3.0.45 — 2026-12-15
 - Em Abrir, separe as coletas por localidade. O nome é opcional. Carregue uma única lista de hosts e salas por TXT, Excel ou texto colado. Salve o projeto para preservar a organização.
 - No mapa, escolha Geral, uma localidade ou Entre localidades. Mostre só as pontas ou inclua os saltos de cada lado.
