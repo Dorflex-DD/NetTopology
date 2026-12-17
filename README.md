@@ -2,11 +2,61 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.57 para Windows x64 · ZIP portátil de 47,8 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.57/NetTopology_v3.0.57_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.57/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.57)
+**[Baixar v3.0.58 para Windows x64 · ZIP portátil de 47,8 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.58/NetTopology_v3.0.58_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.58/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.58)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.57** · [Confira as portas, o diagnóstico e as salas](#portas-e-diagnóstico).
+> **Na v3.0.58** · [VPN, WAN e roteamento](#vpn--wan).
+
+## VPN & WAN
+
+Abra a [coleta fictícia](docs/vpn-wan.txt) e entre em **VPN & WAN**. Alterne entre desenho e inventário. Clique na linha para ver os dados completos. Pesquise por parceiro, túnel, endereço ou rede. Agrupe por localidade, firewall, parceiro ou cluster. A contagem é por observação em cada firewall. Uma VPN coletada nas duas pontas pode gerar dois registros.
+
+- **UP, DOWN, Parcial e Divergente** refletem a coleta. Sem estado indica ausência de evidência suficiente. Zero usuários conectados não indica indisponibilidade.
+- [Como coletar](docs/Comandos-VPN-WAN.txt) lista os comandos por plataforma. A cobertura varia conforme a saída e versão. FortiGate inclui seletores, HA, SSL VPN e SD-WAN. Palo Alto inclui VPN, HA e GlobalProtect. Para redes locais e remotas, importe [show vpn flow seguido de show vpn flow tunnel-id por ID](https://knowledgebase.paloaltonetworks.com/articles/en_US/Knowledge/CLI-Commands-to-Status-44-Clea-55917). No Cisco, a consulta [show crypto ipsec sa](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.pdf#page=86) permite distinguir as redes por peer. Há leitura parcial para Cisco, Juniper, Huawei, Comware e MikroTik. Para Check Point Gaia, selecione o perfil Clish para roteamento. A consulta de VPN do Check Point e as saídas do Sophos são manuais. Preserve o nome do equipamento antes de cada comando e separe equipamentos com linhas como `===== 192.0.2.11 =====`.
+- Para identificar um parceiro, inclua uma linha por túnel no TXT da coleta. Use o nome completo, incluindo o contexto se houver. Após a função, os campos são opcionais. Mantenha os separadores dos campos vazios.
+
+```text
+VPN;Firewall;Túnel;Parceiro;Função;Local remoto;Local de origem;Sala;Peer público;Vizinho BGP
+VPN;FW-01;VPN-A;Parceiro A;Primário;Lisboa;Matriz;Sala TI;203.0.113.1;10.0.0.2
+```
+
+**Redes do túnel** são os seletores local e remoto. Para ver rotas BGP IPv4, informe o vizinho interno na linha acima e importe as duas consultas específicas para esse vizinho. Consulte [a referência Fortinet](https://community.fortinet.com/fortigate-3/technical-tip-how-to-check-bgp-advertised-and-received-routes-on-a-fortigate-98156). No Cisco IOS, use o prefixo `show ip bgp neighbors` no lugar de `get router info bgp neighbors`.
+
+```text
+FW-01 # get router info bgp neighbors 10.0.0.2 advertised-routes
+FW-01 # get router info bgp neighbors 10.0.0.2 received-routes
+```
+
+Recebidas podem sofrer filtros. Anunciadas não comprovam aceitação pelo parceiro. O app não distribui a tabela geral pelos túneis. Um vizinho vinculado a mais de um túnel no mesmo contexto fica sem atribuição. O desenho resume listas extensas. Confira os prefixos no inventário e Excel. Visio e draw.io recebem uma imagem por página. Remova segredos antes de importar, pois o projeto preserva os textos originais.
+
+### Roteamento
+
+Na página VPN & WAN, selecione **Roteamento** para ver as sessões e os próximos saltos ou **Tudo junto** para incluir os túneis. Experimente os exemplos de [roteamento IPv4](docs/roteamento.txt) e de [parceiros BGP](docs/parceiros-bgp.txt) separadamente.
+
+O desenho prioriza **Anunciadas** e **Recebidas**. Os seletores ficam no inventário e no Excel. O estado do BGP independe do túnel. O resumo BGP indica a contagem recebida e as consultas por vizinho detalham prefixos. A leitura de AS, VRF e Router ID depende do formato do resumo. O app omite os prefixos sem vínculo inequívoco com a sessão.
+
+- FortiGate inclui o resumo BGP, zonas de interfaces, membros de SD-WAN e caminhos selecionados de ADVPN quando presentes. A seleção de um caminho por si só não comprova disponibilidade.
+- Cisco IOS e IOS-XE incluem DMVPN e, em plataformas compatíveis, pares OMP do Catalyst SD-WAN. O app aproveita as adjacências OSPF e EIGRP identificadas na camada 3.
+- Tabelas IPv4 completas são opcionais e manuais pelo volume potencial de dados. Para as linhas reconhecidas de IOS e FortiGate, o app agrupa prefixos por protocolo, VRF, próximo salto e interface. A presença na tabela não indica anúncio a um parceiro.
+
+### Vizinhos de roteamento
+
+Abra a [coleta de laboratório](docs/vizinhos-wan.txt) em VPN & WAN → Roteamento. O exemplo reúne uma matriz FortiGate e quatro vizinhos, com observações de cada ponta. As páginas mantêm a origem inteira quando ela cabe no limite de seis registros.
+
+| Plataforma | Vizinhos ou sessões reconhecidos em formatos IPv4 específicos |
+|---|---|
+| FortiGate | BGP, OSPF, caminhos de ADVPN e membros de SD-WAN |
+| Cisco IOS e IOS-XE | BGP, OSPF, EIGRP, DMVPN e OMP conforme o equipamento |
+| Cisco ASA e CLI compatível | BGP e OSPF |
+| Palo Alto PAN-OS | BGP por virtual router e vizinhos OSPF |
+| Juniper Junos e SRX | BGP em resumo e detalhe, OSPF |
+| Check Point Gaia | BGP por Clish. OSPF depende do formato da tabela |
+| Huawei e Comware | Tabela de peers BGP compatível |
+| MikroTik RouterOS | Sessões BGP IPv4 |
+| Sophos | Importação manual de resumos BGP e OSPF em formato compatível com IOS |
+
+Um resumo de vizinhos não fornece a lista dos anúncios. A importação dos prefixos por vizinho aceita as consultas indicadas de FortiGate e Cisco IOS. A correlação de um peer com o nome de um equipamento depende de um endereço único. A indicação de duas pontas BGP requer pares recíprocos e AS compatíveis. O mapa físico continua a usar as evidências próprias de CDP e LLDP.
 
 ## Portas e diagnóstico
 
@@ -29,7 +79,7 @@ O botão no canto superior direito do mapa abre o **Inspetor de Rede**. Selecion
 
 ## Cabeçalho e rodapé
 
-O rodapé mostra o nome preenchido, inclusive o padrão. Apague o texto para ocultá-lo. No primeiro preenchimento, confira o autor sugerido e a revisão inicial **1.0**. Use **Usar nome do PC** para substituir o autor pelo nome do computador.
+O rodapé mostra o nome preenchido, inclusive o padrão. Apague o texto para ocultá-lo. No primeiro preenchimento, confira o autor sugerido e a revisão inicial **1.0**. O botão **Usar nome do usuário** preenche o autor com o nome de exibição do Windows ou, quando indisponível, o login da conta. A legenda começa ligada em novos mapas. Projetos salvos mantêm a escolha de exibição.
 
 Em **Abrir coletas**, confira os nomes sob cada localidade. Use **Adicionar arquivos** para manter os anteriores. O × de cada arquivo retira apenas aquele item da seleção.
 

@@ -1,0 +1,61 @@
+===== 192.0.2.1 =====
+Site: Matriz
+FG-01 # get system status
+Version: FortiGate-100F v7.4.5,build0001
+Hostname: FG-01
+FG-01 # get router info bgp summary
+VRF 0 BGP router identifier 192.0.2.1, local AS number 65001
+192.0.2.2 4 65002 100 100 5 0 0 02:45:10 2
+192.0.2.3 4 65003 100 100 5 0 0 01:02:10 1
+192.0.2.4 4 65004 0 0 0 0 0 never Idle
+192.0.2.5 4 65005 100 100 5 0 0 00:25:10 1
+FG-01 # get router info bgp neighbors 192.0.2.2 advertised-routes
+*> 10.1.0.0/24 192.0.2.1 0 i
+FG-01 # get router info bgp neighbors 192.0.2.2 received-routes
+*> 10.2.0.0/24 192.0.2.2 0 i
+*> 10.2.1.0/24 192.0.2.2 0 i
+===== 192.0.2.2 =====
+Site: Filial Norte
+admin@PA-02> show system info
+hostname: PA-02
+model: PA-440
+sw-version: 11.1.0
+admin@PA-02> show routing protocol bgp summary
+router id: 192.0.2.2
+virtual router: default
+Local AS: 65002
+admin@PA-02> show routing protocol bgp peer
+Peer: Sede (id 1)
+virtual router: default
+Remote AS: 65001
+Peer status: Established, for 1000 seconds
+Remote Address: 192.0.2.1:179
+Local Address: 192.0.2.2:14140
+===== 192.0.2.3 =====
+Site: Filial Sul
+user@SRX-03> show version
+Hostname: SRX-03
+Model: srx300
+Junos: 22.4R1
+user@SRX-03> show bgp summary
+192.0.2.1 65001 15 18 0 0 00:20:55 Establ
+user@SRX-03> show bgp neighbor
+Peer: 192.0.2.1+179 AS 65001 Local: 192.0.2.3+16001 AS 65003
+Group: SEDE Routing-Instance: master
+Type: External State: Established Flags: <Sync>
+===== 192.0.2.4 =====
+Site: Filial Leste
+CP-04> show version all
+Product version Check Point Gaia R81.20
+CP-04> show as
+AS 65004
+CP-04> show bgp peers
+PeerID AS Routes ActRts State InUpds OutUpds Uptime
+192.0.2.1 65001 0 0 Active 0 0 00:00:00
+===== 192.0.2.5 =====
+Site: Filial Oeste
+ASA-05# show version
+Cisco Adaptive Security Appliance Software Version 9.18
+ASA-05# show bgp summary
+BGP router identifier 192.0.2.5, local AS number 65005
+192.0.2.1 4 65001 100 100 5 0 0 00:25:10 1

@@ -1,0 +1,60 @@
+===== 192.0.2.11 =====
+Site: São Paulo
+Room: CPD Norte
+FW-MATRIZ # get system status
+Version: FortiGate-100F v7.4.5,build0001
+Hostname: FW-MATRIZ
+FW-MATRIZ # get system ha status
+Group Name: Cluster A
+Primary : FW-MATRIZ, SERIAL01, HA cluster index = 0
+Secondary : FW-02, SERIAL02, HA cluster index = 1
+SERIAL02: in-sync
+FW-MATRIZ # show system zone
+config system zone
+    edit "Parceiros"
+        set interface "Lisboa-A" "Lisboa-B" "Porto"
+    next
+end
+FW-MATRIZ # get router info bgp summary
+VRF 0 BGP router identifier 192.0.2.11, local AS number 65001
+10.255.1.2 4 65002 48 52 9 0 0 03:25:11 2
+10.255.2.2 4 65003 45 58 9 0 0 01:26:59 1
+FW-MATRIZ # get vpn ipsec tunnel summary
+'Lisboa-A' 203.0.113.1:4500 selectors(total,up): 2/2
+'Porto' 203.0.113.3:4500 selectors(total,up): 1/1
+'Lisboa-B' 203.0.113.2:4500 selectors(total,up): 1/0
+FW-MATRIZ # get vpn ipsec tunnel details
+gateway
+name: 'Lisboa-A'
+local-gateway: 198.51.100.1:0 (static)
+remote-gateway: 203.0.113.1:0 (static)
+interface: 'wan1' (5) vrf:0
+selectors
+name: 'rede-interna'
+src: 0:10.1.0.0/255.255.255.0:0
+dst: 0:10.2.0.0/255.255.255.0:0
+gateway
+name: 'Lisboa-B'
+local-gateway: 198.51.100.2:0 (static)
+remote-gateway: 203.0.113.2:0 (static)
+interface: 'wan2' (6) vrf:0
+gateway
+name: 'Porto'
+local-gateway: 198.51.100.1:0 (static)
+remote-gateway: 203.0.113.3:4500 (static)
+interface: 'wan1'
+selectors
+src: 0:10.1.0.0/24:0
+dst: 0:10.3.0.0/24:0
+FW-MATRIZ # get router info bgp neighbors 10.255.1.2 received-routes
+*> 10.2.0.0/24 10.255.1.2 0 65002 i
+*> 10.2.1.0/24 10.255.1.2 0 65002 i
+FW-MATRIZ # get router info bgp neighbors 10.255.1.2 advertised-routes
+*> 10.1.0.0/24 10.255.1.1 0 i
+FW-MATRIZ # get router info bgp neighbors 10.255.2.2 received-routes
+*> 10.3.0.0/24 10.255.2.2 0 65003 i
+FW-MATRIZ # get router info bgp neighbors 10.255.2.2 advertised-routes
+*> 10.1.0.0/24 10.255.2.1 0 i
+VPN;FW-MATRIZ;Lisboa-A;Unidade Lisboa;Primário;Lisboa;São Paulo;CPD Norte;203.0.113.1;10.255.1.2
+VPN;FW-MATRIZ;Lisboa-B;Unidade Lisboa;Backup;Lisboa;São Paulo;CPD Norte
+VPN;FW-MATRIZ;Porto;Parceiro Porto;Primário;Porto;São Paulo;CPD Norte;203.0.113.3;10.255.2.2

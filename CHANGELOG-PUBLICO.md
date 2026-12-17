@@ -1,3 +1,11 @@
+## v3.0.58 — 2026-12-17
+
+- VPN e WAN com topologia e inventário por parceiro, localidade ou firewall. Confira túneis IPsec, membros de alta disponibilidade e verificações de SD-WAN.
+- Roteamento com vizinhos, AS e rotas. Anúncios e redes recebidas aparecem quando a coleta traz os dados por vizinho.
+- Exportação das vistas filtradas em PDF, Excel, Visio, draw.io, PNG e SVG.
+- Correções na identificação de unidades, nos comandos FortiGate e na leitura dos pares HA por número de série.
+- Legenda habilitada por padrão, nome do usuário no cabeçalho e cores por equipamento nas interfaces.
+
 ## v3.0.57 — 2026-12-16
 
 - Clique em uma linha de Interfaces, Equipamentos ou Enlaces para destacá-la. Em Todas as portas, as cores acompanham o estado e o texto continua visível.

@@ -42,6 +42,10 @@ show vtp status
 show power inline
 show spanning-tree
 show spanning-tree detail
+show crypto session
+show dmvpn
+show sdwan omp peers
+show crypto ipsec sa
 
 # NX-OS (Nexus)
 terminal length 0
@@ -89,6 +93,12 @@ show failover
 show interface ip brief
 show arp
 show route summary
+show crypto ikev2 sa
+show bgp summary
+show ospf neighbor
+show crypto isakmp sa
+show crypto ipsec sa
+show vpn-sessiondb summary
 
 # IOS XR (ASR 9000, NCS, 8000)
 terminal length 0
@@ -233,8 +243,6 @@ get system status
 get system performance status
 diagnose sys ntp status
 get system ha status
-diagnose lldprx neighbor summary
-diagnose lldprx neighbor details
 get system interface physical
 diagnose netlink aggregate list
 diagnose switch-controller switch-info lldp neighbors-detail
@@ -247,6 +255,13 @@ get router info protocols
 get router info routing-table connected
 get router info ospf neighbor
 get router info bgp summary
+get vpn ipsec tunnel summary
+get vpn ipsec tunnel details | grep "^ *gateway\|^ *selectors\|^ *name:\|^ *local-gateway:\|^ *remote-gateway:\|^ *interface:\|^ *src:\|^ *dst:"
+get vpn ssl monitor
+diagnose sys sdwan health-check
+diagnose sys sdwan member
+diagnose sys sdwan advpn-session
+show system zone
 diagnose lldp rx neighbor summary
 diagnose lldp rx neighbor details
 
@@ -299,6 +314,7 @@ display bgp peer
 display ip routing-table statistics
 display stp
 display stp brief
+display ike sa
 
 ## H3C / HPE
 # Comware
@@ -327,6 +343,7 @@ display vrrp brief
 display ip routing-table statistics
 display stp
 display stp brief
+display ike sa
 display lldp neighbor-information
 display bridge mac-address
 
@@ -406,6 +423,8 @@ show ospf neighbor
 show bgp summary
 show spanning-tree bridge
 show spanning-tree interface
+show security ipsec security-associations
+show bgp neighbor
 
 ## Extreme
 # EXOS
@@ -435,6 +454,11 @@ show interface all
 show arp all
 show mac all
 show routing summary
+show routing protocol bgp summary
+show routing protocol bgp peer
+show routing protocol ospf neighbor
+show vpn flow
+show global-protect-gateway statistics
 
 ## MikroTik
 # RouterOS
@@ -451,3 +475,12 @@ show routing summary
 /interface vrrp print without-paging
 /routing ospf instance print without-paging
 /routing bgp connection print without-paging
+/routing bgp session print detail without-paging
+/ip ipsec active-peers print detail without-paging
+
+## Check Point
+# Gaia (Clish)
+show version all
+show as
+show bgp peers
+show ospf neighbors
