@@ -2,13 +2,26 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.55 para Windows x64 · ZIP portátil de 47,8 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.55/NetTopology_v3.0.55_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.55/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.55)
+**[Baixar v3.0.56 para Windows x64 · ZIP portátil de 47,8 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.56/NetTopology_v3.0.56_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.56/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.56)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.55** · [Confira as coletas por localidade e personalize o mapa](#cabeçalho-e-rodapé).
+> **Na v3.0.56** · [Selecione equipamentos e confira os MACs dos enlaces](#equipamentos-e-enlaces).
+
+## Equipamentos e enlaces
+
+Em **Equipamentos**, marque as linhas desejadas ou use **Marcar visíveis**. A seleção continua ativa ao trocar de filtro. Sem marcações, a exportação usa as linhas visíveis.
+
+- **Lista única** reúne as linhas em uma tabela. CSV e JSON sempre usam esse formato.
+- **Excel e PDF · Por equipamento** gera uma aba ou uma página para cada equipamento escolhido.
+
+Em **Enlaces**, clique na linha para destacá-la. A tabela agrupa por nome e ordena as portas. Quando só uma ponta foi coletada, ela aparece à esquerda. As colunas **MAC A** e **MAC B** ficam vazias quando a coleta não identifica o endereço da interface.
+
+O botão no canto superior direito do mapa abre o **Inspetor de Rede**. Selecionar um equipamento mantém o painel como você deixou.
 
 ## Cabeçalho e rodapé
+
+O rodapé mostra o nome preenchido, inclusive o padrão. Apague o texto para ocultá-lo. No primeiro preenchimento, confira o autor sugerido e a revisão inicial **1.0**. Use **Usar nome do PC** para substituir o autor pelo nome do computador.
 
 Em **Abrir coletas**, confira os nomes sob cada localidade. Use **Adicionar arquivos** para manter os anteriores. O × de cada arquivo retira apenas aquele item da seleção.
 

@@ -1,3 +1,10 @@
+## v3.0.56 — 2026-12-16
+
+- Equipamentos mantém a seleção entre filtros. Exporte a lista ou uma ficha por equipamento em abas do Excel e páginas do PDF.
+- Enlaces agrupa por nome e porta, destaca a linha selecionada e mostra os MACs identificados nas duas pontas.
+- O Inspetor de Rede só abre pelo botão lateral. O rodapé exibe qualquer nome preenchido, inclusive o padrão.
+- O cabeçalho sugere o usuário do Windows e a revisão inicial 1.0 quando faltam esses dados. O botão Usar nome do PC permite trocar o autor.
+
 ## v3.0.55 — 2026-12-16
 
 - Abrir coletas mostra os arquivos de cada localidade e permite adicionar ou retirar um arquivo por vez.
