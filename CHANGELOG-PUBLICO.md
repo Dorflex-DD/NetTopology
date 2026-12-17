@@ -1,3 +1,10 @@
+## v3.0.57 — 2026-12-16
+
+- Clique em uma linha de Interfaces, Equipamentos ou Enlaces para destacá-la. Em Todas as portas, as cores acompanham o estado e o texto continua visível.
+- O Diagnóstico distribui os indicadores conforme a largura da janela e compacta a lista de avisos STP.
+- A leitura de salas reconhece campos em inglês como Room, Physical Location e Site. A sala informada manualmente ou importada tem prioridade.
+- Os 19 perfis de coleta incluem novas consultas de leitura conforme a plataforma. Preserve os banners ao registrar as sessões.
+
 ## v3.0.56 — 2026-12-16
 
 - Equipamentos mantém a seleção entre filtros. Exporte a lista ou uma ficha por equipamento em abas do Excel e páginas do PDF.

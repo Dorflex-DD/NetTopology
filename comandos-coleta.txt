@@ -2,6 +2,8 @@
 # IOS / IOS-XE (Catalyst, ISR, ASR com IOS-XE)
 terminal length 0
 show version
+show clock
+show interfaces transceiver detail
 show inventory
 show switch
 show interfaces transceiver
@@ -44,6 +46,8 @@ show spanning-tree detail
 # NX-OS (Nexus)
 terminal length 0
 show version
+show clock
+show interface
 show inventory
 show interface transceiver
 show cdp neighbors detail
@@ -78,6 +82,8 @@ show spanning-tree detail | include ieee|occurr|from|is exec
 # ASA / Firepower (FTD)
 terminal pager 0
 show version
+show clock
+show interface
 show inventory
 show failover
 show interface ip brief
@@ -87,6 +93,8 @@ show route summary
 # IOS XR (ASR 9000, NCS, 8000)
 terminal length 0
 show version
+show clock
+show interfaces
 show inventory
 show platform
 show interfaces brief
@@ -105,6 +113,7 @@ show route summary
 # Business (CBS, SG com CLI)
 terminal datadump
 show version
+show clock
 show system
 show inventory
 show interfaces status
@@ -124,6 +133,8 @@ show power inline
 # EOS
 terminal length 0
 show version
+show clock
+show interfaces
 show inventory
 show interfaces transceiver
 show lldp neighbors detail
@@ -154,6 +165,8 @@ show spanning-tree detail | include occurr|from
 # OS10 (SmartFabric)
 terminal length 0
 show version
+show clock
+show interface
 show inventory
 show inventory media
 show lldp neighbors
@@ -176,6 +189,8 @@ show spanning-tree
 # OS9 (Force10, FTOS)
 terminal length 0
 show version
+show clock
+show interfaces
 show inventory
 show interfaces status
 show interfaces description
@@ -195,6 +210,7 @@ show spanning-tree
 # OS6 (N-Series, N1524)
 terminal length 0
 show version
+show clock
 show system
 show switch
 show inventory
@@ -215,6 +231,7 @@ show power inline
 config global
 get system status
 get system performance status
+diagnose sys ntp status
 get system ha status
 diagnose lldprx neighbor summary
 diagnose lldprx neighbor details
@@ -235,6 +252,7 @@ diagnose lldp rx neighbor details
 
 # FortiSwitch
 get system status
+get switch lldp settings
 get switch lldp neighbors-summary
 get switch lldp neighbors-detail
 diagnose switch physical-ports summary
@@ -248,6 +266,8 @@ diagnose switch mac-address list
 # VRP e YunShan OS V600 (CloudEngine S6730-H48X6C-V2)
 screen-length 0 temporary
 display version
+display clock
+display lldp local
 display device
 display elabel brief
 display elabel
@@ -284,6 +304,8 @@ display stp brief
 # Comware
 screen-length disable
 display version
+display clock
+display lldp local-information
 display device manuinfo
 display transceiver interface
 display lldp neighbor-information list
@@ -312,6 +334,8 @@ display bridge mac-address
 # AOS-CX
 no paging
 show version
+show clock
+show lldp local-device
 show system
 show interface transceiver
 show vsf
@@ -336,6 +360,7 @@ show lldp neighbor-info
 # ProCurve (AOS-S)
 no page
 show system information
+show time
 show modules
 show interface transceiver
 show interfaces transceivers
@@ -361,6 +386,7 @@ show lldp info remote-device
 # Junos
 set cli screen-length 0
 show version
+show lldp local-information
 show system uptime
 show chassis hardware
 show lldp neighbors
@@ -386,6 +412,7 @@ show spanning-tree interface
 disable clipaging
 show switch
 show version
+show ports statistics no-refresh
 show stacking
 show lldp neighbors detailed
 show ports no-refresh
@@ -401,6 +428,7 @@ show iproute summary
 # PAN-OS
 set cli pager off
 show system info
+show clock
 show high-availability state
 show lldp neighbors all
 show interface all
@@ -411,6 +439,7 @@ show routing summary
 ## MikroTik
 # RouterOS
 /system resource print
+/system clock print
 /system routerboard print
 /ip neighbor print detail without-paging
 /interface ethernet print without-paging

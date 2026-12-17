@@ -2,11 +2,19 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.56 para Windows x64 · ZIP portátil de 47,8 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.56/NetTopology_v3.0.56_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.56/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.56)
+**[Baixar v3.0.57 para Windows x64 · ZIP portátil de 47,8 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.57/NetTopology_v3.0.57_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.57/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.57)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.56** · [Selecione equipamentos e confira os MACs dos enlaces](#equipamentos-e-enlaces).
+> **Na v3.0.57** · [Confira as portas, o diagnóstico e as salas](#portas-e-diagnóstico).
+
+## Portas e diagnóstico
+
+Clique na linha para destacá-la. Em **Todas as portas**, verde indica conexão ativa, azul indica porta livre, vermelho indica porta desativada e âmbar indica alerta. Em **Equipamentos**, use as caixas de seleção para escolher o que exportar.
+
+O **Diagnóstico** reorganiza os indicadores ao redimensionar a janela. Na importação, preserve o banner de cada aparelho. O app reconhece campos como `Site: London` e `Room: IDF 2`. A sala tem preferência sobre o site. A lista de salas importada continua prevalecendo sobre a coleta.
+
+Os 19 perfis de coleta ganharam consultas complementares conforme a plataforma. Confira a disponibilidade no modelo e na versão do sistema antes de coletar.
 
 ## Equipamentos e enlaces
 
