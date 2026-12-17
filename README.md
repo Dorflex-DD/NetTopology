@@ -2,11 +2,11 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.60 para Windows x64 · ZIP portátil de 47,8 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.60/NetTopology_v3.0.60_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.60/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.60)
+**[Baixar v3.0.61 para Windows x64 · ZIP portátil de 47,9 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.61/NetTopology_v3.0.61_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.61/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.61)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.60** · Compare **Origem** e **Destino** lado a lado no [Inventário VPN](#inventário-vpn). O Excel mantém as duas colunas fixas e separa os firewalls por aba. [Testar com dados fictícios](docs/inventario-vpn.txt).
+> **Na v3.0.61** · As abas ficam no topo e o mapa ocupa toda a largura. Abra [Pares IPsec](#pares-ipsec) para conferir qual IP de cada filial fecha túnel com cada WAN do HUB. [Testar com dados fictícios](docs/inventario-vpn.txt).
 
 ## VPN & WAN
 
@@ -16,9 +16,27 @@ Para reproduzir o desenho abaixo, abra a [coleta de demonstração do Inventári
 
 [![Exemplo fictício de três túneis do FG-01 com portas, IPs de origem e destino, BGP e AS](docs/vpn-ipsec-pontas.png)](docs/vpn-ipsec-pontas.png)
 
+### Mapa e navegação
+
+Na aba **Mapa**, marque o que deve aparecer no desenho. Há 12 controles para equipamentos, enlaces e elementos como salas, legenda e minimapa. Use **Só o essencial** para simplificar a leitura ou **Mostrar tudo** para revisar os detalhes.
+
+**Recolher** libera espaço vertical. **Opções** abre os ajustes avançados à direita. Em janelas estreitas, **Mais** reúne as abas que ficaram sem espaço.
+
+![Mapa com as opções de exibição na faixa superior](docs/mapa-topo.png)
+
+### Pares IPsec
+
+Abra a [coleta de demonstração](docs/inventario-vpn.txt) e clique em **VPN & WAN → Pares IPsec**. O seletor começa pelo equipamento com mais túneis IPsec ativos. Escolha outro HUB para mudar o ponto de vista.
+
+Leia uma linha por vez. À esquerda ficam o equipamento, a interface e o IP da filial. No topo de cada coluna ficam a WAN e o IP do HUB. O cruzamento mostra o nome do túnel e o estado observado na coleta.
+
+[![Exemplo de pares com duas WANs no HUB e três conexões](docs/pares-ipsec.png)](docs/pares-ipsec.png)
+
+Um traço indica que a coleta não confirmou aquele par. Se houver dúvida sobre a WAN, a conexão aparece em uma página separada. Use as setas para ver as próximas páginas. A exportação inclui todas as páginas filtradas. Em Excel, a coluna **Observado em** indica qual equipamento forneceu o nome e o estado do túnel.
+
 ### Inventário VPN
 
-Abra o [exemplo com 15 tipos de registro](docs/inventario-vpn.txt) e selecione **Inventário VPN** no menu lateral. A tabela abre em **Tudo junto**, com VPNs, acessos remotos, HA, SD-WAN, vizinhos de roteamento e rotas. O total conta registros de todos esses tipos. Escolha **IPsec** em **Todos os tipos** para contar só os túneis IPsec. O botão à direita de **Estado** amplia a tabela. Clique nele de novo ou dê dois cliques em uma linha para voltar à ficha.
+Abra o [exemplo com 15 tipos de registro](docs/inventario-vpn.txt) e selecione **Inventário VPN** na barra superior. A tabela abre em **Tudo junto**, com VPNs, acessos remotos, HA, SD-WAN, vizinhos de roteamento e rotas. O total conta registros de todos esses tipos. Escolha **IPsec** em **Todos os tipos** para contar só os túneis IPsec. O botão à direita de **Estado** amplia a tabela. Clique nele de novo ou dê dois cliques em uma linha para voltar à ficha.
 
 [![Inventário VPN com lista de conexões, as duas pontas de Lisboa-A e redes por origem](docs/inventario-vpn.png)](docs/inventario-vpn.png)
 

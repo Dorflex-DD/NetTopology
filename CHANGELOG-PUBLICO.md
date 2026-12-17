@@ -1,3 +1,13 @@
+## v3.0.61 — 2026-12-17
+
+- As abas ficam no topo e o mapa ocupa toda a largura. Marque os detalhes que deseja ver ou use Só o essencial, Mostrar tudo e Recolher.
+- O firewall com mais túneis ativos aparece primeiro também nas listas filtradas.
+- O Excel alinha os textos das planilhas de VPN e distingue os IPs de origem possíveis dos confirmados. Se faltar informação, indica Não coletado.
+- Em VPN & WAN, clique em Pares IPsec para ver a interface e o IP de cada filial ao lado dos endereços do HUB. Cada coluna mostra o túnel e o estado da conexão naquela WAN.
+- O primeiro HUB é o firewall com mais túneis IPsec ativos. Você pode escolher outro equipamento, buscar um peer e filtrar por estado.
+- Quando a coleta do HUB omite a WAN, o mapa compara os registros das filiais. Uma página separada reúne as conexões sem confirmação suficiente.
+- Exporte os pares em PDF, Excel, Visio, draw.io, PNG ou SVG. O Excel inclui a origem, o destino, as portas, o túnel e o equipamento que observou a conexão.
+
 ## v3.0.60 — 2026-12-17
 
 - O mapa VPN abre primeiro o firewall com mais túneis IPsec ativos. O desenho e a ficha mostram os equipamentos, as portas e os IPs de origem e destino disponíveis na coleta.
