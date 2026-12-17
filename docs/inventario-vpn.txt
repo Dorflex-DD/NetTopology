@@ -1,0 +1,176 @@
+===== 192.0.2.11 =====
+Site: São Paulo
+Room: CPD
+FG-01 # get system status
+Version: FortiGate-100F v7.4.5,build0001
+Hostname: FG-01
+FG-01 # get system ha status
+Group Name: Matriz
+Primary : FG-01, DEMO01, HA cluster index = 0
+Secondary : FG-02, DEMO02, HA cluster index = 1
+DEMO02: in-sync
+FG-01 # get system interface
+name: Lisboa-A ip: 10.255.1.1 255.255.255.252 status: up type: tunnel
+name: Lisboa-B ip: 10.255.2.1 255.255.255.252 status: down type: tunnel
+name: Porto ip: 10.255.3.1 255.255.255.252 status: up type: tunnel
+FG-01 # get vpn ipsec tunnel summary
+'Lisboa-A' 203.0.113.21:4500 selectors(total,up): 2/2
+'Lisboa-B' 203.0.113.22:4500 selectors(total,up): 2/0
+'Porto' 203.0.113.23:4500 selectors(total,up): 1/1
+FG-01 # get vpn ipsec tunnel details
+gateway
+name: 'Lisboa-A'
+local-gateway: 198.51.100.11:0
+remote-gateway: 203.0.113.21:0
+interface: 'wan1'
+selectors
+name: 'servicos'
+src: 0:10.10.0.0/16:0
+dst: 0:10.20.0.0/16:0
+name: 'filiais'
+src: 0:10.11.0.0/16:0
+dst: 0:10.21.0.0/16:0
+gateway
+name: 'Lisboa-B'
+local-gateway: 198.51.100.12:0
+remote-gateway: 203.0.113.22:0
+interface: 'wan2'
+selectors
+src: 0:10.10.0.0/16:0
+dst: 0:10.20.0.0/16:0
+src: 0:10.11.0.0/16:0
+dst: 0:10.21.0.0/16:0
+gateway
+name: 'Porto'
+local-gateway: 198.51.100.11:0
+remote-gateway: 203.0.113.23:0
+interface: 'wan1'
+selectors
+src: 0:10.12.0.0/24:0
+dst: 0:10.30.0.0/24:0
+FG-01 # get vpn ssl monitor
+SSL VPN Login Users:
+Index User Group Auth Type Timeout From HTTP in/out
+0 demo01 equipe 1(1) 296 192.0.2.41 123/456 0/0
+1 demo02 equipe 1(1) 292 192.0.2.42 123/456 0/0
+SSL VPN sessions:
+FG-01 # get router info bgp summary
+VRF 0 BGP router identifier 192.0.2.10, local AS number 65001
+10.255.1.2 4 65002 100 100 5 0 0 02:45:10 12
+10.255.2.2 4 65002 100 100 5 0 0 never Idle
+FG-01 # get router info bgp neighbors 10.255.1.2
+Local host: 10.255.1.1, Local port: 179
+FG-01 # get router info bgp neighbors 10.255.1.2 advertised-routes
+*> 10.10.1.0/24 10.255.1.1 0 i
+*> 10.10.2.0/24 10.255.1.1 0 i
+*> 10.10.3.0/24 10.255.1.1 0 i
+*> 10.10.4.0/24 10.255.1.1 0 i
+*> 10.10.5.0/24 10.255.1.1 0 i
+*> 10.10.6.0/24 10.255.1.1 0 i
+*> 10.10.7.0/24 10.255.1.1 0 i
+*> 10.10.8.0/24 10.255.1.1 0 i
+*> 10.10.9.0/24 10.255.1.1 0 i
+*> 10.10.10.0/24 10.255.1.1 0 i
+*> 10.10.11.0/24 10.255.1.1 0 i
+*> 10.10.12.0/24 10.255.1.1 0 i
+FG-01 # get router info bgp neighbors 10.255.1.2 received-routes
+*> 10.20.1.0/24 10.255.1.2 0 65002 i
+*> 10.20.2.0/24 10.255.1.2 0 65002 i
+*> 10.20.3.0/24 10.255.1.2 0 65002 i
+*> 10.20.4.0/24 10.255.1.2 0 65002 i
+*> 10.20.5.0/24 10.255.1.2 0 65002 i
+*> 10.20.6.0/24 10.255.1.2 0 65002 i
+*> 10.20.7.0/24 10.255.1.2 0 65002 i
+*> 10.20.8.0/24 10.255.1.2 0 65002 i
+*> 10.20.9.0/24 10.255.1.2 0 65002 i
+*> 10.20.10.0/24 10.255.1.2 0 65002 i
+*> 10.20.11.0/24 10.255.1.2 0 65002 i
+*> 10.20.12.0/24 10.255.1.2 0 65002 i
+FG-01 # get router info ospf neighbor
+10.254.1.2 1 Full/DR 00:00:30 10.255.1.2 Lisboa-A
+FG-01 # get router info routing-table all
+B 10.20.1.0/24 [20/0] via 10.255.1.2, Lisboa-A
+B 10.20.2.0/24 [20/0] via 10.255.1.2, Lisboa-A
+O 10.21.0.0/24 [110/5] via 10.255.1.2, Lisboa-A
+S 10.21.1.0/24 [10/0] via 10.255.1.2, Lisboa-A
+S 10.30.0.0/24 [10/0] via 10.255.3.2, Porto
+FG-01 # diagnose sys sdwan health-check
+Health Check(Internet)
+Seq(1 wan1): state(alive) loss(0%) latency(18ms) jitter(2ms)
+FG-01 # diagnose sys sdwan member
+Member(1): interface: wan1, gateway: 198.51.100.1, priority: 10
+FG-01 # diagnose sys sdwan advpn-session
+Session head(Filial-overlay:2)
+(1) Service ID(1), last access(80)
+Selected path: local(Filial, wan1) gw: 198.51.100.1 remote IP: 203.0.113.24(10.255.4.2)
+VPN;FG-01;Lisboa-A;FW-LIS;Primário;Lisboa;;;203.0.113.21;10.255.1.2;;10.255.1.2
+VPN;FG-01;Lisboa-B;FW-LIS;Backup;Lisboa;;;203.0.113.22;10.255.2.2;;10.255.2.2
+VPN;FG-01;Porto;FW-OPO;Primário;Porto;;;203.0.113.23;;;10.255.3.2
+===== 192.0.2.12 =====
+Site: Lisboa
+admin@PA-01> show system info
+hostname: PA-01
+model: PA-440
+sw-version: 11.1.0
+admin@PA-01> show interface all
+tunnel.1 261 1 vr:default 0 10.255.1.2/30
+admin@PA-01> show vpn flow
+1 SP-01 active up 203.0.113.21 198.51.100.11 tunnel.1 auto
+admin@PA-01> show vpn flow tunnel-id 1
+proxy-id:
+  local ip: 10.20.0.0/16
+  remote ip: 10.10.0.0/16
+proxy-id:
+  local ip: 10.21.0.0/16
+  remote ip: 10.11.0.0/16
+admin@PA-01> show global-protect-gateway statistics
+Current Users: 9
+===== 192.0.2.13 =====
+Site: Recife
+RTR-01#show version
+Cisco IOS XE Software, Version 17.09.04
+RTR-01#show ip interface brief
+Tunnel3 10.255.5.1 YES manual up up
+RTR-01#show crypto session
+Interface: Tunnel3
+Session status: UP-ACTIVE
+Peer: 203.0.113.25
+RTR-01#show crypto ipsec sa
+interface: Tunnel3
+local ident (addr/mask/prot/port): (10.50.0.0/255.255.0.0/0/0)
+remote ident (addr/mask/prot/port): (10.51.0.0/255.255.0.0/0/0)
+current_peer 203.0.113.25
+local crypto endpt.: 198.51.100.13
+RTR-01#show ip route
+D 10.51.1.0/24 [90/30] via 10.255.5.2, 00:00:02, Tunnel3
+S 10.51.2.0/24 [10/0] via 10.255.5.2, Tunnel3
+RTR-01#show ip eigrp neighbors
+IP-EIGRP neighbors for process 100 VRF default
+H   Address                 Interface       Hold  Uptime  SRTT   RTO  Q  Seq
+0   10.255.5.2              Tu3             14   3w2d    1      50   0  5
+RTR-01#show dmvpn
+Interface: Tunnel0, IPv4 NHRP Details
+1 203.0.113.26 10.255.6.2 UP 00:10:10 S
+RTR-01#show sdwan omp peers
+192.0.2.28 vsmart 1 102 up 2:00:00:05 6/7/3
+VPN;RTR-01;Tunnel3;Filial Norte;Primário;Natal;;;203.0.113.25;;;10.255.5.2
+===== 192.0.2.14 =====
+Site: Curitiba
+user@SRX-01> show interfaces terse
+st0.4 up up inet 10.255.7.1/30 --> 10.255.7.2
+user@SRX-01> show security ipsec security-associations detail
+ID: 4001, Virtual-system: root
+Local gateway: 198.51.100.14, Remote gateway: 203.0.113.27
+Bind-interface: st0.4
+user@SRX-01> show route
+inet.0: 1 destinations
+10.70.0.0/24 *[Static/5] 00:11:12
+> to 10.255.7.2 via st0.4
+===== 192.0.2.15 =====
+Site: Salvador
+VPN-ASA#show version
+Cisco Adaptive Security Appliance Software Version 9.18
+VPN-ASA#show crypto ikev2 sa
+Local: 198.51.100.15 Remote: 203.0.113.28
+VPN-ASA#show vpn-sessiondb summary
+AnyConnect Client: 14

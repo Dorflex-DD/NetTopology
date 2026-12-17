@@ -2,6 +2,7 @@
 
 ## Cisco
 # IOS / IOS-XE (Catalyst, ISR, ASR com IOS-XE)
+show ip interface brief
 show ip bgp summary
 show ip ospf neighbor
 show ip eigrp neighbors
@@ -9,6 +10,7 @@ show crypto session
 show dmvpn
 show sdwan omp peers
 # Manual por vizinho interno do túnel
+show ip bgp neighbors <IP>
 show ip bgp neighbors <IP> advertised-routes
 show ip bgp neighbors <IP> received-routes
 show crypto ipsec sa
@@ -23,11 +25,13 @@ show vpn-sessiondb summary
 
 ## Fortinet
 # FortiGate (config global e end somente com VDOM)
+get system interface
 get system ha status
 get router info ospf neighbor
 get router info bgp summary
 get vpn ipsec tunnel summary
 # Manual por vizinho interno do túnel
+get router info bgp neighbors <IP>
 get router info bgp neighbors <IP> advertised-routes
 get router info bgp neighbors <IP> received-routes
 get vpn ipsec tunnel details | grep "^ *gateway\|^ *selectors\|^ *name:\|^ *local-gateway:\|^ *remote-gateway:\|^ *interface:\|^ *src:\|^ *dst:"
@@ -53,9 +57,15 @@ show bgp summary
 show bgp neighbor
 show ospf neighbor
 show security ipsec security-associations
+show interfaces terse
+# Manual, somente campos de identificação, seguido das consultas de cada vizinho
+show security ipsec security-associations detail | match "ID:|Local [Gg]ateway|Remote [Gg]ateway|Bind-interface"
+show route advertising-protocol bgp <IP>
+show route receive-protocol bgp <IP>
 
 ## Palo Alto
 # PAN-OS
+show interface all
 show high-availability state
 show routing protocol bgp summary
 show routing protocol bgp peer
@@ -64,6 +74,9 @@ show vpn flow
 # Manual por ID listado acima
 show vpn flow tunnel-id <ID>
 show global-protect-gateway statistics
+# Manual, tabelas por vizinho. Preserve cabeçalho, nome do peer e roteador virtual.
+show routing protocol bgp rib-out
+show routing protocol bgp rib-in
 
 ## MikroTik
 # RouterOS
@@ -90,3 +103,7 @@ show ip ospf neighbor
 show ip route
 # FortiGate
 get router info routing-table all
+# PAN-OS
+show routing route
+# Junos
+show route table inet.0

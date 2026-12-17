@@ -31,8 +31,9 @@ diagnose lldp rx neighbor summary
 diagnose lldp rx neighbor details
 
 3. REPITA PARA CADA VIZINHO BGP
-Copie o IP da coluna Neighbor de get router info bgp summary e substitua <IP_DO_VIZINHO> nas duas linhas.
+Copie o IP da coluna Neighbor de get router info bgp summary e substitua <IP_DO_VIZINHO> nas três linhas. Preserve a linha Local host para identificar o endereço local do BGP.
 Se received-routes não estiver disponível, mantenha a mensagem de erro no log. Não mude a configuração.
+get router info bgp neighbors <IP_DO_VIZINHO>
 get router info bgp neighbors <IP_DO_VIZINHO> advertised-routes
 get router info bgp neighbors <IP_DO_VIZINHO> received-routes
 
@@ -43,6 +44,7 @@ get vpn ipsec tunnel details | grep "^ *gateway\|^ *selectors\|^ *name:\|^ *loca
 
 5. IDENTIFICAÇÃO OPCIONAL PARA O NETTOPOLOGY
 Acrescente no final do TXT, fora do terminal, uma linha por túnel para vincular o parceiro ao vizinho BGP. Inclua o VDOM como no prompt se existir.
-VPN;Firewall;Túnel;Parceiro;Função;Local remoto;Local de origem;Sala;Peer público;Vizinho BGP
+VPN;Firewall;Túnel;Parceiro;Função;Local remoto;Local de origem;Sala;Peer público;Vizinho BGP;IP interno local;IP interno remoto;Interface do túnel
 VPN;FG-01 (root);Tunel-A;Parceiro A;Primário;Lisboa;Matriz;CPD;203.0.113.1;10.0.0.2
+Os três últimos campos são opcionais. Preserve os separadores dos campos vazios. Use o menu Inventário VPN para conferir as redes de cada parceiro.
 Não deduza o vizinho interno pelo endereço público do túnel. Se não souber, deixe o campo vazio.

@@ -1,3 +1,10 @@
+## v3.0.59 — 2026-12-17
+
+- O Inventário VPN agora abre em Tudo junto. A tabela reúne túneis IPsec, acessos remotos, HA, SD-WAN, vizinhos de roteamento e rotas. Filtre por tipo ou amplie a lista para procurar uma conexão.
+- A ficha mostra o peer local e o remoto, os IPs internos do túnel, os vizinhos BGP e os números de AS quando disponíveis. O IP de gerência fica no inventário de equipamentos.
+- As redes anunciadas e recebidas aparecem separadas dos seletores IPsec, das rotas aprendidas e das estáticas. A ficha indica quando a coleta não trouxe essa informação.
+- Exporte uma ficha ou todos os registros filtrados. O PDF separa as conexões e o Excel organiza os dados nas abas Inventário VPN e Redes.
+
 ## v3.0.58 — 2026-12-17
 
 - VPN e WAN com topologia e inventário por parceiro, localidade ou firewall. Confira túneis IPsec, membros de alta disponibilidade e verificações de SD-WAN.
