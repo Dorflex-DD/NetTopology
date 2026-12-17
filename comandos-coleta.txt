@@ -237,8 +237,7 @@ show spanning-tree
 show power inline
 
 ## Fortinet
-# FortiGate (config global e end somente com VDOM)
-config global
+# FortiGate (execute no contexto autorizado do equipamento)
 get system status
 get system performance status
 diagnose sys ntp status
@@ -247,7 +246,6 @@ get system interface physical
 diagnose netlink aggregate list
 diagnose switch-controller switch-info lldp neighbors-detail
 diagnose switch-controller switch-info mac-table
-end
 get system interface
 get system arp
 diagnose ip arp list

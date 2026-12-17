@@ -1,3 +1,11 @@
+## v3.0.60 — 2026-12-17
+
+- O mapa VPN abre primeiro o firewall com mais túneis IPsec ativos. O desenho e a ficha mostram os equipamentos, as portas e os IPs de origem e destino disponíveis na coleta.
+- No Excel, as colunas Origem e Destino ficam fixas durante a rolagem. Azul identifica a origem e verde o destino. Com vários firewalls, há também uma aba para cada um.
+- A exportação completa do mapa inclui o Inventário VPN e as redes por conexão. Os endereços dos gateways, os IPs internos do túnel e os vizinhos BGP ficam em campos separados.
+- O NetTopology cruza informações das duas pontas para identificar o parceiro e a interface. Quando mais de uma WAN pode atender ao túnel, o app lista as alternativas sem atribuir uma delas à conexão.
+- O bloco de coleta do FortiGate pode ser copiado de uma vez. As consultas que exigem o IP de cada vizinho BGP ficam separadas no guia.
+
 ## v3.0.59 — 2026-12-17
 
 - O Inventário VPN agora abre em Tudo junto. A tabela reúne túneis IPsec, acessos remotos, HA, SD-WAN, vizinhos de roteamento e rotas. Filtre por tipo ou amplie a lista para procurar uma conexão.

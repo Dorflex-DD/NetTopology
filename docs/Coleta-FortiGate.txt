@@ -1,4 +1,5 @@
 FORTIGATE | VPN, SD-WAN E ROTEAMENTO
+Para copiar o bloco genérico de uma só vez, abra Comandos CLI por fabricante e escolha FortiGate. As consultas por vizinho ficam separadas.
 Guarde o log de texto com o prompt antes de cada comando. Não cole este guia inteiro no terminal.
 Use somente comandos disponíveis para o modelo, versão e perfil de leitura.
 Sem VDOM, execute 1 e 2 no mesmo contexto. Com VDOM, execute 1 no contexto global autorizado e 2 e 3 em cada VDOM de interesse.
@@ -45,6 +46,5 @@ get vpn ipsec tunnel details | grep "^ *gateway\|^ *selectors\|^ *name:\|^ *loca
 5. IDENTIFICAÇÃO OPCIONAL PARA O NETTOPOLOGY
 Acrescente no final do TXT, fora do terminal, uma linha por túnel para vincular o parceiro ao vizinho BGP. Inclua o VDOM como no prompt se existir.
 VPN;Firewall;Túnel;Parceiro;Função;Local remoto;Local de origem;Sala;Peer público;Vizinho BGP;IP interno local;IP interno remoto;Interface do túnel
-VPN;FG-01 (root);Tunel-A;Parceiro A;Primário;Lisboa;Matriz;CPD;203.0.113.1;10.0.0.2
 Os três últimos campos são opcionais. Preserve os separadores dos campos vazios. Use o menu Inventário VPN para conferir as redes de cada parceiro.
 Não deduza o vizinho interno pelo endereço público do túnel. Se não souber, deixe o campo vazio.

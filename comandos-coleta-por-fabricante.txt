@@ -16,7 +16,7 @@ COMO COLETAR
 - Um arquivo por equipamento ou todos juntos num arquivo só: os dois servem.
 - Escolha somente o perfil do sistema em uso. Confira o modelo e pule recursos ausentes.
 - A disponibilidade depende do modelo, da licença, da versão e das permissões de leitura.
-- No FortiGate, config global e end são apenas para a sessão manual com VDOM. O SSH automático usa o contexto do login.
+- No FortiGate com VDOM, consulte o estado e o HA no contexto global e as VPNs e rotas no VDOM de interesse. O SSH usa o contexto do login.
 - No Dell OS10, ajuste o domínio de show vlt 1 se usar outro número.
 - Para VTP, guarde a saída completa de show vtp status, incluindo as versões aceitas e a versão em uso.
 
@@ -277,9 +277,8 @@ show spanning-tree
 show power inline
 
 
-FortiGate (com VDOM: comece com "config global" e termine com "end")
+FortiGate (com VDOM, colete os dados globais e os de cada VDOM separadamente)
 --------------------------------------------------------------------
-config global
 get system status
 get system performance status
 diagnose sys ntp status
@@ -288,7 +287,6 @@ get system interface physical
 diagnose netlink aggregate list
 diagnose switch-controller switch-info lldp neighbors-detail
 diagnose switch-controller switch-info mac-table
-end
 get system interface
 get system arp
 diagnose ip arp list

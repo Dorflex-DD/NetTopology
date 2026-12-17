@@ -2,15 +2,19 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.59 para Windows x64 · ZIP portátil de 47,8 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.59/NetTopology_v3.0.59_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.59/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.59)
+**[Baixar v3.0.60 para Windows x64 · ZIP portátil de 47,8 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.60/NetTopology_v3.0.60_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.60/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.60)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.59** · [Inventário VPN](#inventário-vpn) com todos os tipos na mesma tabela, ficha por conexão e exportação das redes em PDF e Excel. [Testar com dados fictícios](docs/inventario-vpn.txt).
+> **Na v3.0.60** · Compare **Origem** e **Destino** lado a lado no [Inventário VPN](#inventário-vpn). O Excel mantém as duas colunas fixas e separa os firewalls por aba. [Testar com dados fictícios](docs/inventario-vpn.txt).
 
 ## VPN & WAN
 
 Abra a [coleta fictícia](docs/vpn-wan.txt) e entre em **VPN & WAN**. O desenho mostra gateways, IPs internos do túnel, vizinho BGP, AS e estados disponíveis. Para consultar o IP de gerência e o hardware, use o inventário de equipamentos.
+
+Para reproduzir o desenho abaixo, abra a [coleta de demonstração do Inventário VPN](docs/inventario-vpn.txt). Em **VPN & WAN**, selecione **IPsec** e **Por equipamento**. No primeiro desenho, o firewall FG-01 tem dois túneis ativos e um de backup inativo. Compare **Origem** e **Destino** nas duas pontas de cada conexão.
+
+[![Exemplo fictício de três túneis do FG-01 com portas, IPs de origem e destino, BGP e AS](docs/vpn-ipsec-pontas.png)](docs/vpn-ipsec-pontas.png)
 
 ### Inventário VPN
 
@@ -22,7 +26,15 @@ O exemplo tem **27 registros**. São seis túneis IPsec, três serviços de aces
 
 Selecione **Lisboa-A** para comparar os dois peers, os IPs internos do túnel, os vizinhos e os AS. As redes locais e remotas da VPN vêm dos seletores IPsec. Um seletor que cobre qualquer IPv4 não identifica os prefixos em uso. A ficha distingue anúncios e recebimentos BGP de rotas instaladas, aprendidas e estáticas. **Porto** mostra o caso sem BGP. Para consultar as sessões BGP, filtre por **BGP**. Para ver as rotas desse protocolo na tabela, escolha **Rota · BGP**.
 
-Escolha **Só esta ficha** para exportar a conexão selecionada ou **Todos os filtrados** para incluir a lista inteira após a busca. O PDF contém uma ficha por registro e continua em outra página se necessário. O Excel traz as abas **Inventário VPN** e **Redes**, com uma linha por prefixo na segunda aba. Pesquise por parceiro, túnel, endereço ou rede. Agrupe por tipo, localidade, firewall, parceiro ou cluster. A contagem é por observação em cada firewall. Uma VPN coletada nas duas pontas pode gerar dois registros.
+Escolha **Só esta ficha** para exportar a conexão selecionada ou **Todos os filtrados** para incluir o resultado da busca. O PDF apresenta uma ficha por registro, com continuação quando necessário. Uma VPN coletada nas duas pontas pode gerar dois registros, um por firewall.
+
+**Como ler a planilha**
+
+- Em **Inventário VPN**, as duas primeiras colunas ficam fixas. O azul identifica a origem e o verde identifica o destino. Compare os nomes, depois os IPs e as portas de cada ponta.
+- Em **Redes**, cada prefixo mantém a origem, o destino e a categoria da rede. Com vários firewalls na seleção, há também uma aba para cada equipamento.
+- Para reunir o mapa físico e as conexões VPN na mesma pasta de trabalho, escolha o formato Excel na **Central de Exportação** do mapa.
+
+No mapa **VPN & WAN**, a visão geral começa pelo equipamento com mais túneis IPsec ativos. Ao receber coletas das duas pontas, o app cruza os endereços para identificar o parceiro e sua interface. Quando há mais de uma WAN possível para a sessão, confira **WANs observadas na origem**. O traço indica um dado ausente ou sem confirmação.
 
 - **UP, DOWN, Parcial e Divergente** refletem a coleta. Sem estado indica ausência de evidência suficiente. Zero usuários conectados não indica indisponibilidade.
 - [Como coletar](docs/Comandos-VPN-WAN.txt) lista os comandos por plataforma. A cobertura varia conforme a saída e versão. FortiGate inclui seletores, HA, SSL VPN e SD-WAN. Palo Alto inclui VPN, HA e GlobalProtect. Para redes locais e remotas, importe [show vpn flow seguido de show vpn flow tunnel-id por ID](https://knowledgebase.paloaltonetworks.com/articles/en_US/Knowledge/CLI-Commands-to-Status-44-Clea-55917). No Cisco, a consulta [show crypto ipsec sa](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-troubleshooting-commands.pdf#page=86) permite distinguir as redes por peer. Há leitura parcial para Cisco, Juniper, Huawei, Comware e MikroTik. Para Check Point Gaia, selecione o perfil Clish para roteamento. A consulta de VPN do Check Point e as saídas do Sophos são manuais. Preserve o nome do equipamento antes de cada comando e separe equipamentos com linhas como `===== 192.0.2.11 =====`.
@@ -35,12 +47,12 @@ VPN;FW-01;VPN-A;Parceiro A;Primário;Lisboa;Matriz;Sala TI;203.0.113.1;10.0.0.2
 
 **Peer local** e **Peer remoto** são os endereços dos gateways IPsec. A linha **Túnel** mostra os endereços internos das interfaces. **BGP local** e **BGP remoto** identificam a sessão de roteamento. O endereço de gerência, o Router ID e o IP do túnel não substituem o endereço BGP ausente. No FortiGate e Cisco IOS, inclua a consulta de detalhes por vizinho com a linha `Local host`.
 
-**Redes do túnel** são os seletores local e remoto. Para ver rotas BGP IPv4, informe o vizinho interno na linha acima e importe as duas consultas específicas para esse vizinho. Consulte [a referência Fortinet](https://community.fortinet.com/fortigate-3/technical-tip-how-to-check-bgp-advertised-and-received-routes-on-a-fortigate-98156). No Cisco IOS, use o prefixo `show ip bgp neighbors` no lugar de `get router info bgp neighbors`.
+**Redes do túnel** são os seletores local e remoto. Para copiar o bloco genérico, selecione **Comandos CLI por fabricante → FortiGate**. As três consultas complementares abaixo são manuais. Substitua `<IP>` pelo endereço de cada vizinho listado em `get router info bgp summary` no equipamento correspondente. Consulte [a referência Fortinet](https://community.fortinet.com/fortigate-3/technical-tip-how-to-check-bgp-advertised-and-received-routes-on-a-fortigate-98156). No Cisco IOS, use o prefixo `show ip bgp neighbors` no lugar de `get router info bgp neighbors`.
 
 ```text
-FW-01 # get router info bgp neighbors 10.0.0.2
-FW-01 # get router info bgp neighbors 10.0.0.2 advertised-routes
-FW-01 # get router info bgp neighbors 10.0.0.2 received-routes
+get router info bgp neighbors <IP>
+get router info bgp neighbors <IP> advertised-routes
+get router info bgp neighbors <IP> received-routes
 ```
 
 Recebidas podem sofrer filtros. Anunciadas não comprovam aceitação pelo parceiro. O app não distribui a tabela geral pelos túneis. Um vizinho vinculado a mais de um túnel no mesmo contexto fica sem atribuição. Os três campos finais permitem complementar a coleta. O endereço interno da outra ponta só aparece se informado ou identificado pela coleta. O IP do vizinho BGP pode ser diferente. Confira as redes no Inventário VPN. Visio e draw.io recebem uma imagem por página. Remova segredos antes de importar, pois o projeto preserva os textos originais.
