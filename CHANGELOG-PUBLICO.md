@@ -1,3 +1,9 @@
+## v3.0.55 — 2026-12-16
+
+- Abrir coletas mostra os arquivos de cada localidade e permite adicionar ou retirar um arquivo por vez.
+- O cabeçalho compacto sugere dados editáveis da coleta e do projeto. O nome personalizado aparece no rodapé dos mapas e as tabelas de documentação ficam agrupadas.
+- Em Mapa → Exibir, escolha se deseja mostrar o minimapa. A análise de pontos únicos de falha continua no Diagnóstico e sai do desenho e das opções do mapa.
+
 ## v3.0.54 — 2026-12-16
 
 - Ao mover objetos com Ctrl, guias temporárias alinham centros e bordas. Mantenha Alt junto com Ctrl para mover livremente.

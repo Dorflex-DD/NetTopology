@@ -2,24 +2,30 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.54 para Windows x64 · ZIP portátil de 47,8 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.54/NetTopology_v3.0.54_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.54/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.54)
+**[Baixar v3.0.55 para Windows x64 · ZIP portátil de 47,8 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.55/NetTopology_v3.0.55_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.55/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.55)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.54** · [Alinhe objetos e escolha os quadros do rodapé](#cabeçalho-e-rodapé).
+> **Na v3.0.55** · [Confira as coletas por localidade e personalize o mapa](#cabeçalho-e-rodapé).
 
 ## Cabeçalho e rodapé
 
+Em **Abrir coletas**, confira os nomes sob cada localidade. Use **Adicionar arquivos** para manter os anteriores. O × de cada arquivo retira apenas aquele item da seleção.
+
+Em **Mapa → Exibir**, ligue ou desligue **Mostrar minimapa**. Os pontos únicos de falha podem ser consultados em **Diagnóstico** e ficaram fora dos desenhos.
+
+Em **Cabeçalho**, revise as sugestões da coleta e do projeto antes de aplicar. O nome personalizado aparece no rodapé em todos os estilos. Em **Rodapé do mapa → Tabelas de documentação**, escolha os quadros adicionais.
+
 Arraste com **Ctrl** para alinhar centros e bordas pelas guias temporárias. Use **Ctrl + Alt** para mover livremente. As guias desaparecem ao soltar e ficam fora da exportação.
 
-Para ocultar as contagens, abra **Mapa → Cabeçalho**, desmarque **Mostrar totais no barramento** e clique em **Aplicar no mapa**. Em **Informações adicionais no rodapé**, escolha a legenda, a identificação e os demais quadros.
+Para ocultar as contagens, abra **Mapa → Cabeçalho**, desmarque **Mostrar totais no barramento** e clique em **Aplicar no mapa**. Em **Rodapé do mapa**, escolha a legenda, a identificação e os demais quadros.
 
 Dê dois cliques no nome do resumo para renomeá-lo ou na legenda para mudar nomes e cores dos cabos. No cabeçalho, na identificação e nos quadros do rodapé, o duplo clique abre a seção correspondente. Use **Ctrl + arrastar** para mover o cabeçalho ou a legenda. As contagens são calculadas pelo aplicativo.
 
 Em **Mapa → Cabeçalho**, preencha o título e os dados de identificação. A prévia mostra as medidas em pixels antes de aplicar.
 
 - Em **Aparência e posição**, escolha o tamanho do título, o das informações e o alinhamento. Nas novas coletas, a escala acompanha o mapa. Para ajustar à mão, desmarque **Ajustar ao tamanho do mapa** ou arraste a alça do cabeçalho.
-- Em **Informações adicionais no rodapé**, marque os quadros desejados. Para conferir as conexões, selecione **Enlaces e portas** e mantenha os nomes das portas visíveis no mapa.
+- Em **Rodapé do mapa**, marque os quadros desejados. Para conferir as conexões, selecione **Enlaces e portas** e mantenha os nomes das portas visíveis no mapa.
 - O quadro de pontos únicos de falha lista os equipamentos visíveis que a análise da rede completa identificou como críticos.
 
 ## Primeiro mapa
@@ -111,7 +117,7 @@ Guarde o log da sessão com o nome do equipamento e o comando antes de cada resp
 | --- | --- |
 | Organizar por prédio ou sala | Em **Mapa**, carregue um TXT ou Excel ou cole o texto das localidades. Em seguida, escolha **Localidades**. |
 | Conferir as conexões | Em **Enlaces**, consulte origem, destino e portas. No mapa, abra **Detalhes das camadas** para escolher o que exibir. |
-| Revisar a redundância | Em **L1 + L2 + L3**, confira o grupo, a VLAN, o IP virtual e a prioridade. Use **SPOF** para destacar pontos únicos de falha. |
+| Revisar a redundância | Em **L1 + L2 + L3**, confira o grupo, a VLAN, o IP virtual e a prioridade. Consulte os pontos únicos de falha em **Diagnóstico**. |
 | Entregar o inventário | Em **Inventário**, selecione os equipamentos, os tipos e os saltos de vizinhança. Exporte em Excel ou PDF. |
 | Compartilhar o desenho | Exporte o mapa em PDF, PNG ou SVG. Para editar em outra ferramenta, use Visio ou draw.io. |
 
