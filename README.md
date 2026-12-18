@@ -2,11 +2,11 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.62 para Windows x64 · ZIP portátil de 47,9 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.62/NetTopology_v3.0.62_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.62/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.62)
+**[Baixar v3.0.63 para Windows x64 · ZIP portátil de 47,9 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.63/NetTopology_v3.0.63_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.63/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.63)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.62** · As nove abas agora têm botões agrupados no topo. No [desenho de roteamento](#roteamento), compare as redes enviadas e recebidas. Abra a ficha para consultar os detalhes de cada vizinho.
+> **Na v3.0.63** · Exporte o mapa de cada localidade seguido de uma página por equipamento. No Inventário, filtre a unidade e confira a seleção antes de salvar. Em VPN e roteamento, escolha a página atual ou todas as páginas.
 
 ## Faixa de comandos
 
@@ -27,7 +27,7 @@ Para reproduzir o desenho abaixo, abra a [coleta de demonstração do Inventári
 
 ### Mapa e navegação
 
-Na aba **Mapa**, marque o que deve aparecer no desenho. Há 12 controles para equipamentos, enlaces e elementos como salas, legenda e minimapa. Use **Só o essencial** para simplificar a leitura ou **Mostrar tudo** para revisar os detalhes.
+Na aba **Mapa**, marque o que deve aparecer no desenho. No grupo **Desenho**, desmarque **Minimapa** para ocultá-lo. Há 12 controles para equipamentos, enlaces e elementos como salas, legenda e minimapa. Use **Só o essencial** para simplificar a leitura ou **Mostrar tudo** para revisar os detalhes.
 
 **Opções** abre os ajustes avançados à direita. Em janelas estreitas, **Mais** reúne as abas que ficaram sem espaço.
 
@@ -41,7 +41,7 @@ Leia uma linha por vez. À esquerda ficam o equipamento, a interface e o IP da f
 
 [![Exemplo de pares com duas WANs no HUB e três conexões](docs/pares-ipsec.png)](docs/pares-ipsec.png)
 
-Um traço indica que a coleta não confirmou aquele par. Se houver dúvida sobre a WAN, a conexão aparece em uma página separada. Use as setas para ver as próximas páginas. A exportação inclui todas as páginas filtradas. Em Excel, a coluna **Observado em** indica qual equipamento forneceu o nome e o estado do túnel.
+Um traço indica que a coleta não confirmou aquele par. Se houver dúvida sobre a WAN, a conexão aparece em uma página separada. Use as setas para ver as próximas páginas. Na faixa de comandos, escolha **Esta página** ou **Todas as páginas** para exportar o resultado filtrado. Em Excel, a coluna **Observado em** indica qual equipamento forneceu o nome e o estado do túnel.
 
 ### Inventário VPN
 
@@ -225,13 +225,26 @@ Use **Ctrl+S** para guardar as unidades e salas em um projeto `.topologia`. Reab
 
 ## Mapas por equipamento
 
+### Um mapa da localidade e uma página por equipamento
+
+1. Abra **Mapa → Exportar** e escolha **Localidade + uma página por equipamento**. Na janela compacta, a opção aparece como **Localidade + 1 por equipamento**.
+2. Escolha uma ou todas as unidades. Em **Selecionar equipamentos**, marque as origens que devem ter uma página própria.
+3. Ajuste os saltos e as camadas. Marque **Incluir vizinhos de outras localidades** se quiser acompanhar os enlaces que saem da unidade.
+4. Confira a prévia. Uma unidade com três origens gera quatro páginas. Duas unidades com três origens cada geram oito, com o mapa de cada unidade antes de suas três origens.
+
+[![Central de Exportação com duas unidades e seis equipamentos de demonstração](docs/exportar-localidade.png)](docs/exportar-localidade.png)
+
+Para gerar só as fichas, abra **Inventário**, filtre a localidade e escolha **Página por equipamento** no PDF ou **Aba por equipamento** no Excel. **F6** alterna entre a busca e o formato de saída. Com equipamentos marcados, a seleção tem prioridade sobre a pesquisa. Para exportar apenas o resultado da busca, limpe as marcações e confira o total no rodapé.
+
+### Vizinhos de uma origem
+
 Clique em **Vizinhos** na barra inferior. Escolha um switch na lista ou use a busca por nome ou IP. O mapa exibe a origem e seus vizinhos diretos. Selecione **2 saltos** para incluir os vizinhos dos vizinhos. Para escolher uma origem de outra categoria, marque **Todos os tipos**. O percurso continua por switches, roteadores e firewalls.
 
 [![Lista de switches de demonstração com nomes e endereços IP](docs/vizinhos.png)](docs/vizinhos.png)
 
 Clique no nome da origem para trocar de equipamento. Use **Voltar ao mapa geral** para encerrar a consulta.
 
-Em **Exportar**, escolha **Somente o desenho atual**, **Mapa geral**, **Uma página por localidade**, **Uma página por equipamento** ou **Geral + uma página por equipamento**. Confira a prévia com as setas antes de salvar.
+Em **Exportar**, escolha **Somente o desenho atual**, **Mapa geral**, **Uma página por localidade**, **Uma página por equipamento**, **Geral + uma página por equipamento** ou **Localidade + uma página por equipamento**. Confira a prévia com as setas antes de salvar.
 
 | Formato | Resultado |
 | --- | --- |

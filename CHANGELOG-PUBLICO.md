@@ -1,3 +1,12 @@
+## v3.0.63 — 2026-12-18
+
+- Na Central de Exportação, escolha Localidade + 1 por equipamento para gerar o mapa de cada unidade seguido dos desenhos dos equipamentos selecionados. Você decide se inclui vizinhos de outras localidades.
+- No Inventário, filtre pela localidade e gere uma página por equipamento no PDF ou uma aba por equipamento no Excel. F6 alterna o foco entre a busca e o formato.
+- A exportação do inventário acompanha a busca quando não há marcações. Com equipamentos marcados, o rodapé informa a seleção que será exportada.
+- A barra de comandos, as tabelas e as janelas de coleta e configuração se adaptam melhor a espaços menores. Para ocultar o minimapa, desmarque Minimapa no grupo Desenho da aba Mapa.
+- Em VPN e roteamento, escolha entre a página atual e todas as páginas filtradas. Ao voltar da ficha, o desenho preserva a página e os filtros.
+- Atualizamos a leitura de arquivos para incorporar correções de segurança.
+
 ## v3.0.62 — 2026-12-17
 
 - As nove abas têm uma faixa de comandos no topo. Use Recolher para ganhar espaço e Expandir para voltar aos botões.
