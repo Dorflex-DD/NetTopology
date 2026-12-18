@@ -1,3 +1,8 @@
+## v3.0.64 — 2026-12-18
+
+- Em Explicar, o resumo abre localmente. Para solicitar uma análise externa, configure seu serviço, informe sua chave pessoal e confira o destino e o resumo antes de enviar. A chave é removida após cada envio.
+- Os atalhos do topo permanecem no mesmo lugar ao trocar de tela. Rede reúne Equipamentos, Enlaces e Interfaces. VPN & WAN reúne o mapa e o inventário de VPN.
+
 ## v3.0.63 — 2026-12-18
 
 - Na Central de Exportação, escolha Localidade + 1 por equipamento para gerar o mapa de cada unidade seguido dos desenhos dos equipamentos selecionados. Você decide se inclui vizinhos de outras localidades.

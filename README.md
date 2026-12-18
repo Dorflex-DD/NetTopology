@@ -2,20 +2,24 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.63 para Windows x64 · ZIP portátil de 47,9 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.63/NetTopology_v3.0.63_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.63/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.63)
+**[Baixar v3.0.64 para Windows x64 · ZIP portátil de 47,9 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.64/NetTopology_v3.0.64_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.64/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.64)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.63** · Exporte o mapa de cada localidade seguido de uma página por equipamento. No Inventário, filtre a unidade e confira a seleção antes de salvar. Em VPN e roteamento, escolha a página atual ou todas as páginas.
+> **Na v3.0.64** · Os atalhos do topo ficam no mesmo lugar ao trocar de tela. Em **Explicar**, consulte o resumo local ou configure sua própria API para uma análise opcional.
 
 ## Faixa de comandos
 
+- Em **VPN & WAN**, escolha o mapa ou o inventário VPN.
+
 - Em **Início**, use **Abrir** para importar a coleta. Para consultar os comandos de cada fabricante, escolha **Comandos CLI**.
-- Em **Equipamentos**, **Enlaces** e **Interfaces**, selecione uma linha e clique em **Copiar linha** para colá-la em uma planilha. Em Equipamentos, **Marcar visíveis** seleciona o resultado da busca. **Limpar filtros** mantém os equipamentos marcados.
+- No menu **Rede**, acesse **Equipamentos**, **Enlaces** e **Interfaces**, selecione uma linha e clique em **Copiar linha** para colá-la em uma planilha. Em Equipamentos, **Marcar visíveis** seleciona o resultado da busca. **Limpar filtros** mantém os equipamentos marcados.
 - Use **Recolher** para ampliar a área do desenho ou da tabela. Clique em **Expandir** ou na aba ativa para recuperar os botões. **Ctrl+K** abre a busca de comandos.
 - Em **VPN & WAN**, marque **Sessão** e **Redes** para escolher o que aparece no desenho de roteamento e na exportação. Quando a página for mais alta que a janela, use **Ajustar** para vê-la inteira e **Ampliar** para retornar.
 
-**Explicar** é opcional. O botão abre uma prévia do resumo sem os nomes e IPs originais. Revise o texto antes de usar **Enviar resumo**. Essa consulta usa uma API externa e pode gerar cobrança na sua conta. A chave só vale para a janela aberta. É possível trabalhar com mapas, inventário e exportações locais sem usar esse serviço.
+**Explicar** abre o resumo local. A consulta externa fica desligada por padrão. Para usar uma conta própria, marque **Usar minha API para analisar o resumo** e preencha o endereço HTTPS completo fornecido pelo serviço (terminado em `/chat/completions`), o identificador do modelo e a chave pessoal. O serviço precisa aceitar o formato Chat Completions com autenticação Bearer.
+
+Verifique o servidor e leia a prévia antes de clicar em **Enviar resumo**. O servidor escolhido recebe a chave no cabeçalho e o resumo com as orientações de análise. A consulta pode gerar cobrança na sua conta. O aplicativo limpa a chave ao enviar, trocar o endereço, desmarcar a opção ou fechar a janela. Os dados de acesso não são gravados no projeto.
 
 ## VPN & WAN
 
