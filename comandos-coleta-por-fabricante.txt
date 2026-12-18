@@ -3,7 +3,8 @@
 
 COMO COLETAR
 - PAN-OS, por ID listado em show vpn flow, consulte manualmente show vpn flow tunnel-id <ID> para as redes.
-- BGP por vizinho (manual), substitua <IP> pelo endereço interno de cada parceiro.
+- Para o Router ID remoto, preserve os detalhes dos vizinhos BGP e a linha Local host quando disponível.
+- Para as redes anunciadas e recebidas, substitua <IP> pelo endereço de cada vizinho no resumo BGP.
 - FortiGate, get router info bgp neighbors <IP> advertised-routes e get router info bgp neighbors <IP> received-routes.
 - Cisco IOS, show ip bgp neighbors <IP> advertised-routes e show ip bgp neighbors <IP> received-routes.
 - VPN e WAN são opcionais. Use apenas em gateways compatíveis. No FortiGate, execute no VDOM correto.
@@ -49,6 +50,7 @@ show ip interface
 show ip route connected
 show ip ospf neighbor
 show ip bgp summary
+show ip bgp neighbors
 show ip eigrp neighbors
 show mac address-table
 show ip arp
@@ -98,6 +100,7 @@ show ip interface
 show ip route direct
 show ip ospf neighbors
 show ip bgp summary
+show ip bgp neighbors
 show ip eigrp neighbors
 show mac address-table
 show ip arp vrf all
@@ -125,6 +128,7 @@ show arp
 show route summary
 show crypto ikev2 sa
 show bgp summary
+show bgp neighbors
 show ospf neighbor
 show crypto isakmp sa
 show crypto ipsec sa
@@ -150,6 +154,7 @@ show hsrp brief
 show vrrp brief
 show ospf neighbor
 show bgp summary
+show bgp neighbors
 show route summary
 
 
@@ -294,6 +299,7 @@ get router info protocols
 get router info routing-table connected
 get router info ospf neighbor
 get router info bgp summary
+get router info bgp neighbors
 get vpn ipsec tunnel summary
 get vpn ipsec tunnel details | grep "^ *gateway\|^ *selectors\|^ *name:\|^ *local-gateway:\|^ *remote-gateway:\|^ *interface:\|^ *src:\|^ *dst:"
 get vpn ssl monitor

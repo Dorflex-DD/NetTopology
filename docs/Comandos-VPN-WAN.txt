@@ -4,19 +4,26 @@
 # IOS / IOS-XE (Catalyst, ISR, ASR com IOS-XE)
 show ip interface brief
 show ip bgp summary
+show ip bgp neighbors
 show ip ospf neighbor
 show ip eigrp neighbors
 show crypto session
 show dmvpn
 show sdwan omp peers
+show crypto ipsec sa
 # Manual por vizinho interno do túnel
-show ip bgp neighbors <IP>
 show ip bgp neighbors <IP> advertised-routes
 show ip bgp neighbors <IP> received-routes
-show crypto ipsec sa
+# NX-OS (Nexus)
+show ip bgp summary
+show ip bgp neighbors
+# IOS XR (ASR 9000, NCS, 8000)
+show bgp summary
+show bgp neighbors
 # ASA / Firepower (FTD)
 show failover
 show bgp summary
+show bgp neighbors
 show ospf neighbor
 show crypto ikev2 sa
 show crypto isakmp sa
@@ -29,6 +36,7 @@ get system interface
 get system ha status
 get router info ospf neighbor
 get router info bgp summary
+get router info bgp neighbors
 get vpn ipsec tunnel summary
 get vpn ipsec tunnel details | grep "^ *gateway\|^ *selectors\|^ *name:\|^ *local-gateway:\|^ *remote-gateway:\|^ *interface:\|^ *src:\|^ *dst:"
 get vpn ssl monitor
@@ -37,7 +45,6 @@ diagnose sys sdwan member
 diagnose sys sdwan advpn-session
 show system zone
 # Manual por vizinho interno do túnel
-get router info bgp neighbors <IP>
 get router info bgp neighbors <IP> advertised-routes
 get router info bgp neighbors <IP> received-routes
 

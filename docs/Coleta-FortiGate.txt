@@ -1,5 +1,5 @@
 FORTIGATE | VPN, SD-WAN E ROTEAMENTO
-Para copiar o bloco genérico de uma só vez, abra Comandos CLI por fabricante e escolha FortiGate. As consultas por vizinho ficam separadas.
+Para copiar o bloco genérico de uma só vez, abra Comandos CLI por fabricante e escolha FortiGate. O bloco inclui os detalhes de todos os vizinhos BGP.
 Guarde o log de texto com o prompt antes de cada comando. Não cole este guia inteiro no terminal.
 Use somente comandos disponíveis para o modelo, versão e perfil de leitura.
 Sem VDOM, execute 1 e 2 no mesmo contexto. Com VDOM, execute 1 no contexto global autorizado e 2 e 3 em cada VDOM de interesse.
@@ -22,6 +22,7 @@ get router info protocols
 get router info routing-table connected
 get router info ospf neighbor
 get router info bgp summary
+get router info bgp neighbors
 get vpn ipsec tunnel summary
 get vpn ssl monitor
 diagnose sys sdwan health-check
@@ -31,10 +32,10 @@ show system zone
 diagnose lldp rx neighbor summary
 diagnose lldp rx neighbor details
 
-3. REPITA PARA CADA VIZINHO BGP
-Copie o IP da coluna Neighbor de get router info bgp summary e substitua <IP_DO_VIZINHO> nas três linhas. Preserve a linha Local host para identificar o endereço local do BGP.
+3. REDES ANUNCIADAS E RECEBIDAS POR VIZINHO BGP
+No bloco anterior, preserve o cabeçalho de cada vizinho, o Router ID remoto e a linha Local host quando disponíveis.
+Para consultar as redes, substitua <IP_DO_VIZINHO> nas duas linhas pelo IP da coluna Neighbor do resumo BGP. Repita para cada vizinho.
 Se received-routes não estiver disponível, mantenha a mensagem de erro no log. Não mude a configuração.
-get router info bgp neighbors <IP_DO_VIZINHO>
 get router info bgp neighbors <IP_DO_VIZINHO> advertised-routes
 get router info bgp neighbors <IP_DO_VIZINHO> received-routes
 

@@ -1,3 +1,12 @@
+## v3.0.62 — 2026-12-17
+
+- As nove abas têm uma faixa de comandos no topo. Use Recolher para ganhar espaço e Expandir para voltar aos botões.
+- No Mapa, marque os dados que quer ver. Em VPN & WAN, mostre ou oculte os detalhes da sessão e as redes no desenho e na exportação.
+- Nos vizinhos BGP, leia primeiro as redes enviadas e depois as recebidas. Ver ficha abre a lista completa e permite conferir quais rotas aparecem na tabela local. Voltar ao desenho recupera a página e os filtros.
+- Os desenhos distinguem IPs de sessão, números de AS e Router IDs de cada ponta. OSPF e EIGRP mostram a interface e as rotas aprendidas quando a coleta traz esses dados.
+- Equipamentos, Enlaces e Interfaces permitem copiar uma linha para a planilha. Os formatos de exportação ficam juntos na faixa.
+- Explicar permite revisar um resumo sem os nomes e IPs originais antes de decidir se quer enviá-lo. A chave informada vale somente para a janela aberta.
+
 ## v3.0.61 — 2026-12-17
 
 - As abas ficam no topo e o mapa ocupa toda a largura. Marque os detalhes que deseja ver ou use Só o essencial, Mostrar tudo e Recolher.

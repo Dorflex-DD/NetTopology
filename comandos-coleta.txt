@@ -23,6 +23,7 @@ show ip interface
 show ip route connected
 show ip ospf neighbor
 show ip bgp summary
+show ip bgp neighbors
 show ip eigrp neighbors
 show mac address-table
 show ip arp
@@ -70,6 +71,7 @@ show ip interface
 show ip route direct
 show ip ospf neighbors
 show ip bgp summary
+show ip bgp neighbors
 show ip eigrp neighbors
 show mac address-table
 show ip arp vrf all
@@ -95,6 +97,7 @@ show arp
 show route summary
 show crypto ikev2 sa
 show bgp summary
+show bgp neighbors
 show ospf neighbor
 show crypto isakmp sa
 show crypto ipsec sa
@@ -118,6 +121,7 @@ show hsrp brief
 show vrrp brief
 show ospf neighbor
 show bgp summary
+show bgp neighbors
 show route summary
 
 # Business (CBS, SG com CLI)
@@ -253,6 +257,7 @@ get router info protocols
 get router info routing-table connected
 get router info ospf neighbor
 get router info bgp summary
+get router info bgp neighbors
 get vpn ipsec tunnel summary
 get vpn ipsec tunnel details | grep "^ *gateway\|^ *selectors\|^ *name:\|^ *local-gateway:\|^ *remote-gateway:\|^ *interface:\|^ *src:\|^ *dst:"
 get vpn ssl monitor

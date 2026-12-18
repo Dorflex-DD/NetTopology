@@ -2,17 +2,26 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.61 para Windows x64 · ZIP portátil de 47,9 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.61/NetTopology_v3.0.61_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.61/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.61)
+**[Baixar v3.0.62 para Windows x64 · ZIP portátil de 47,9 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.62/NetTopology_v3.0.62_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.62/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.62)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.61** · As abas ficam no topo e o mapa ocupa toda a largura. Abra [Pares IPsec](#pares-ipsec) para conferir qual IP de cada filial fecha túnel com cada WAN do HUB. [Testar com dados fictícios](docs/inventario-vpn.txt).
+> **Na v3.0.62** · As nove abas agora têm botões agrupados no topo. No [desenho de roteamento](#roteamento), compare as redes enviadas e recebidas. Abra a ficha para consultar os detalhes de cada vizinho.
+
+## Faixa de comandos
+
+- Em **Início**, use **Abrir** para importar a coleta. Para consultar os comandos de cada fabricante, escolha **Comandos CLI**.
+- Em **Equipamentos**, **Enlaces** e **Interfaces**, selecione uma linha e clique em **Copiar linha** para colá-la em uma planilha. Em Equipamentos, **Marcar visíveis** seleciona o resultado da busca. **Limpar filtros** mantém os equipamentos marcados.
+- Use **Recolher** para ampliar a área do desenho ou da tabela. Clique em **Expandir** ou na aba ativa para recuperar os botões. **Ctrl+K** abre a busca de comandos.
+- Em **VPN & WAN**, marque **Sessão** e **Redes** para escolher o que aparece no desenho de roteamento e na exportação. Quando a página for mais alta que a janela, use **Ajustar** para vê-la inteira e **Ampliar** para retornar.
+
+**Explicar** é opcional. O botão abre uma prévia do resumo sem os nomes e IPs originais. Revise o texto antes de usar **Enviar resumo**. Essa consulta usa uma API externa e pode gerar cobrança na sua conta. A chave só vale para a janela aberta. É possível trabalhar com mapas, inventário e exportações locais sem usar esse serviço.
 
 ## VPN & WAN
 
 Abra a [coleta fictícia](docs/vpn-wan.txt) e entre em **VPN & WAN**. O desenho mostra gateways, IPs internos do túnel, vizinho BGP, AS e estados disponíveis. Para consultar o IP de gerência e o hardware, use o inventário de equipamentos.
 
-Para reproduzir o desenho abaixo, abra a [coleta de demonstração do Inventário VPN](docs/inventario-vpn.txt). Em **VPN & WAN**, selecione **IPsec** e **Por equipamento**. No primeiro desenho, o firewall FG-01 tem dois túneis ativos e um de backup inativo. Compare **Origem** e **Destino** nas duas pontas de cada conexão.
+Para reproduzir o desenho abaixo, abra a [coleta de demonstração do Inventário VPN](docs/inventario-vpn.txt). Em **VPN & WAN**, abra **Filtros**, escolha **IPsec** e selecione **Por equipamento** em **Organização**. No primeiro desenho, o firewall FG-01 tem dois túneis ativos e um de backup inativo. Compare **Origem** e **Destino** nas duas pontas de cada conexão.
 
 [![Exemplo fictício de três túneis do FG-01 com portas, IPs de origem e destino, BGP e AS](docs/vpn-ipsec-pontas.png)](docs/vpn-ipsec-pontas.png)
 
@@ -20,13 +29,13 @@ Para reproduzir o desenho abaixo, abra a [coleta de demonstração do Inventári
 
 Na aba **Mapa**, marque o que deve aparecer no desenho. Há 12 controles para equipamentos, enlaces e elementos como salas, legenda e minimapa. Use **Só o essencial** para simplificar a leitura ou **Mostrar tudo** para revisar os detalhes.
 
-**Recolher** libera espaço vertical. **Opções** abre os ajustes avançados à direita. Em janelas estreitas, **Mais** reúne as abas que ficaram sem espaço.
+**Opções** abre os ajustes avançados à direita. Em janelas estreitas, **Mais** reúne as abas que ficaram sem espaço.
 
 ![Mapa com as opções de exibição na faixa superior](docs/mapa-topo.png)
 
 ### Pares IPsec
 
-Abra a [coleta de demonstração](docs/inventario-vpn.txt) e clique em **VPN & WAN → Pares IPsec**. O seletor começa pelo equipamento com mais túneis IPsec ativos. Escolha outro HUB para mudar o ponto de vista.
+Abra a [coleta de demonstração](docs/inventario-vpn.txt) e clique em **VPN & WAN → Mais → Pares IPsec**. O seletor começa pelo equipamento com mais túneis IPsec ativos. Escolha outro HUB para mudar o ponto de vista.
 
 Leia uma linha por vez. À esquerda ficam o equipamento, a interface e o IP da filial. No topo de cada coluna ficam a WAN e o IP do HUB. O cruzamento mostra o nome do túnel e o estado observado na coleta.
 
@@ -36,7 +45,7 @@ Um traço indica que a coleta não confirmou aquele par. Se houver dúvida sobre
 
 ### Inventário VPN
 
-Abra o [exemplo com 15 tipos de registro](docs/inventario-vpn.txt) e selecione **Inventário VPN** na barra superior. A tabela abre em **Tudo junto**, com VPNs, acessos remotos, HA, SD-WAN, vizinhos de roteamento e rotas. O total conta registros de todos esses tipos. Escolha **IPsec** em **Todos os tipos** para contar só os túneis IPsec. O botão à direita de **Estado** amplia a tabela. Clique nele de novo ou dê dois cliques em uma linha para voltar à ficha.
+Abra o [exemplo com 15 tipos de registro](docs/inventario-vpn.txt) e selecione **Inventário VPN** na barra superior. A tabela abre em **Tudo junto**, com VPNs, acessos remotos, HA, SD-WAN, vizinhos de roteamento e rotas. O total conta registros de todos esses tipos. Em **Filtros → Tipo**, escolha **IPsec** para contar só os túneis IPsec. O botão à direita de **Estado** amplia a tabela. Clique nele de novo ou dê dois cliques em uma linha para voltar à ficha.
 
 [![Inventário VPN com lista de conexões, as duas pontas de Lisboa-A e redes por origem](docs/inventario-vpn.png)](docs/inventario-vpn.png)
 
@@ -65,7 +74,7 @@ VPN;FW-01;VPN-A;Parceiro A;Primário;Lisboa;Matriz;Sala TI;203.0.113.1;10.0.0.2
 
 **Peer local** e **Peer remoto** são os endereços dos gateways IPsec. A linha **Túnel** mostra os endereços internos das interfaces. **BGP local** e **BGP remoto** identificam a sessão de roteamento. O endereço de gerência, o Router ID e o IP do túnel não substituem o endereço BGP ausente. No FortiGate e Cisco IOS, inclua a consulta de detalhes por vizinho com a linha `Local host`.
 
-**Redes do túnel** são os seletores local e remoto. Para copiar o bloco genérico, selecione **Comandos CLI por fabricante → FortiGate**. As três consultas complementares abaixo são manuais. Substitua `<IP>` pelo endereço de cada vizinho listado em `get router info bgp summary` no equipamento correspondente. Consulte [a referência Fortinet](https://community.fortinet.com/fortigate-3/technical-tip-how-to-check-bgp-advertised-and-received-routes-on-a-fortigate-98156). No Cisco IOS, use o prefixo `show ip bgp neighbors` no lugar de `get router info bgp neighbors`.
+**Redes do túnel** são os seletores local e remoto. Para copiar o bloco genérico, selecione **Início → Comandos CLI → FortiGate**. As três consultas complementares abaixo são manuais. Substitua `<IP>` pelo endereço de cada vizinho listado em `get router info bgp summary` no equipamento correspondente. Consulte [a referência Fortinet](https://community.fortinet.com/fortigate-3/technical-tip-how-to-check-bgp-advertised-and-received-routes-on-a-fortigate-98156). No Cisco IOS, use o prefixo `show ip bgp neighbors` no lugar de `get router info bgp neighbors`.
 
 ```text
 get router info bgp neighbors <IP>
@@ -77,9 +86,22 @@ Recebidas podem sofrer filtros. Anunciadas não comprovam aceitação pelo parce
 
 ### Roteamento
 
-Na página VPN & WAN, selecione **Roteamento** para ver as sessões e os próximos saltos ou **Tudo junto** para incluir os túneis. Experimente os exemplos de [roteamento IPv4](docs/roteamento.txt) e de [parceiros BGP](docs/parceiros-bgp.txt) separadamente.
+Abra a [coleta fictícia com duas sessões BGP](docs/bgp-id.txt) em **VPN & WAN**. O app mostra o roteamento diretamente quando há somente dados de roteamento. Em coletas mistas, selecione **Roteamento** em **Organização** ou **Tudo junto** para incluir os túneis.
 
-A ficha separa **Anunciadas**, **Recebidas**, rotas na tabela, rotas estáticas e seletores. O vínculo automático exige evidência única por equipamento e túnel. Para sessões fora da VRF padrão ou com identificação ambígua, consulte **Roteamento** separadamente. O estado do BGP independe do túnel. O resumo BGP indica a contagem recebida e as consultas por vizinho detalham prefixos. A leitura de AS, VRF e Router ID depende do formato do resumo. O app omite os prefixos sem vínculo inequívoco com a sessão.
+[![Duas sessões BGP com IP, AS e Router ID. A primeira está ativa e mostra 12 redes enviadas e 12 recebidas.](docs/roteamento-bgp.png)](docs/roteamento-bgp.png)
+
+Neste exemplo, o FG-01 enviou 12 redes e recebeu 12 do primeiro vizinho. A tabela local confirma duas redes com esse próximo salto. Para conferir quais são, abra **Ver ficha** e depois **Ver tabela local**. Na segunda sessão, o estado é **DOWN** e a coleta não trouxe as listas de redes.
+
+Experimente também os exemplos de [roteamento IPv4](docs/roteamento.txt) e de [parceiros BGP](docs/parceiros-bgp.txt).
+
+**Como ler uma sessão BGP**
+
+1. Confira a origem à esquerda e o vizinho à direita. Cada ponta reúne o IP da sessão, o AS e o Router ID, quando disponíveis. O centro mostra o estado observado na coleta.
+2. Leia **Enviadas** da origem para o vizinho e **Recebidas** do vizinho para a origem. Se a coleta só trouxer a quantidade do resumo BGP, o desenho indica que a lista de redes falta. Uma lista ausente é diferente de uma consulta com zero redes.
+3. Use **Ver ficha** para consultar todas as redes e exportar **Só esta ficha**. Quando houver vários vizinhos, escolha o par de IPs ou equipamentos e confira a VRF. **Ver tabela local** mostra as rotas encontradas na origem com aquele próximo salto. Um prefixo recebido pode ser filtrado antes de entrar nessa tabela.
+4. Use **Voltar ao desenho** para retomar a página e os filtros. Em **Mais**, você pode copiar os dados da página, localizar uma origem no mapa e consultar os comandos de coleta.
+
+O desenho mostra até 30 redes por sentido. Quando há mais redes, a última posição indica quantas ficaram para consulta no inventário. A cópia inclui a lista completa. O estado BGP independe do túnel. A associação de rotas exige evidência única por equipamento, contexto e próximo salto. O inventário mantém rotas estáticas e seletores separados dos anúncios.
 
 - FortiGate inclui o resumo BGP, zonas de interfaces, membros de SD-WAN e caminhos selecionados de ADVPN quando presentes. A seleção de um caminho por si só não comprova disponibilidade.
 - Cisco IOS e IOS-XE incluem DMVPN e, em plataformas compatíveis, pares OMP do Catalyst SD-WAN. O app aproveita as adjacências OSPF e EIGRP identificadas na camada 3.

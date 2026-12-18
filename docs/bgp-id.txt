@@ -1,0 +1,53 @@
+===== 192.0.2.11 =====
+Site: São Paulo
+Room: CPD
+FG-01 # get system status
+Version: FortiGate-100F v7.4.5,build0001
+Hostname: FG-01
+FG-01 # get system ha status
+Group Name: Matriz
+Primary : FG-01, DEMO01, HA cluster index = 0
+Secondary : FG-02, DEMO02, HA cluster index = 1
+DEMO02: in-sync
+FG-01 # get system interface
+name: Lisboa-A ip: 10.255.1.1 255.255.255.252 status: up type: tunnel
+name: Lisboa-B ip: 10.255.2.1 255.255.255.252 status: down type: tunnel
+name: Porto ip: 10.255.3.1 255.255.255.252 status: up type: tunnel
+FG-01 # get router info bgp summary
+VRF 0 BGP router identifier 192.0.2.10, local AS number 65001
+10.255.1.2 4 65002 100 100 5 0 0 02:45:10 12
+10.255.2.2 4 65002 100 100 5 0 0 never Idle
+FG-01 # get router info bgp neighbors
+VRF 0 neighbor table:
+BGP neighbor is 10.255.1.2, remote AS 65002, external link
+BGP version 4, remote router ID 192.0.2.20
+Local host: 10.255.1.1, Local port: 179
+FG-01 # get router info bgp neighbors 10.255.1.2 advertised-routes
+*> 10.10.1.0/24 10.255.1.1 0 i
+*> 10.10.2.0/24 10.255.1.1 0 i
+*> 10.10.3.0/24 10.255.1.1 0 i
+*> 10.10.4.0/24 10.255.1.1 0 i
+*> 10.10.5.0/24 10.255.1.1 0 i
+*> 10.10.6.0/24 10.255.1.1 0 i
+*> 10.10.7.0/24 10.255.1.1 0 i
+*> 10.10.8.0/24 10.255.1.1 0 i
+*> 10.10.9.0/24 10.255.1.1 0 i
+*> 10.10.10.0/24 10.255.1.1 0 i
+*> 10.10.11.0/24 10.255.1.1 0 i
+*> 10.10.12.0/24 10.255.1.1 0 i
+FG-01 # get router info bgp neighbors 10.255.1.2 received-routes
+*> 10.20.1.0/24 10.255.1.2 0 65002 i
+*> 10.20.2.0/24 10.255.1.2 0 65002 i
+*> 10.20.3.0/24 10.255.1.2 0 65002 i
+*> 10.20.4.0/24 10.255.1.2 0 65002 i
+*> 10.20.5.0/24 10.255.1.2 0 65002 i
+*> 10.20.6.0/24 10.255.1.2 0 65002 i
+*> 10.20.7.0/24 10.255.1.2 0 65002 i
+*> 10.20.8.0/24 10.255.1.2 0 65002 i
+*> 10.20.9.0/24 10.255.1.2 0 65002 i
+*> 10.20.10.0/24 10.255.1.2 0 65002 i
+*> 10.20.11.0/24 10.255.1.2 0 65002 i
+*> 10.20.12.0/24 10.255.1.2 0 65002 i
+FG-01 # get router info routing-table all
+B 10.20.1.0/24 [20/0] via 10.255.1.2, Lisboa-A
+B 10.20.2.0/24 [20/0] via 10.255.1.2, Lisboa-A
