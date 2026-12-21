@@ -1,3 +1,11 @@
+## v3.0.67 — 2026-12-21
+
+- Em vPC, a vista Cabos desenha cada ligação entre as portas físicas. Passe o mouse para acompanhar um cabo e clique para conferir as duas pontas. Portas físicas e Resumo continuam disponíveis.
+- VPN & WAN abre o mapa diretamente. Clique no túnel, serviço ou vizinho de roteamento para ver a ficha. Voltar ao desenho mantém a página e os filtros.
+- O menu Rede e a seta de VPN & WAN dão acesso ao mapa de roteamento.
+- O mapa geral, a tabela Enlaces e o diagnóstico abrem a mesma ficha do enlace. Compare as portas lado a lado, confira o port-channel e abra o equipamento no mapa ou no inventário.
+- Nas tabelas de rede, clique no nome destacado ou use Ver ficha. O inventário e o diagnóstico também permitem navegar até o mapa e os pares vPC.
+
 ## v3.0.66 — 2026-12-21
 
 - A aba vPC abre um mapa dos domínios Cisco Nexus interligados. Veja as portas físicas dos peer-links e dos enlaces entre domínios. Clique na ligação para consultar cada cabo ou no domínio para comparar os estados e as VLANs. O mapa tem zoom e pode ser salvo em PNG.

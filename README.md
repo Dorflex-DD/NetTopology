@@ -2,11 +2,11 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.66 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.66/NetTopology_v3.0.66_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.66/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.66)
+**[Baixar v3.0.67 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.67/NetTopology_v3.0.67_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.67/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.67)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.66** · Abra **vPC → Mapa vPC** para ver os domínios interligados. Clique no domínio para conferir os dois Nexus ou use **Salvar PNG** para guardar o mapa completo. Com **Portas físicas** ativo, o mapa mostra as interfaces dos peer-links e das ligações entre domínios. Clique na ligação roxa para comparar e copiar cada cabo com o switch, a porta física e o port-channel de cada ponta. Um domínio sem ligação identificada permanece separado. Em **Início → Comandos CLI → Cisco NX-OS**, use **Copiar só vPC** em cada switch do par e abra os dois logs com os prompts. A confirmação do par usa o peer-link visto dos dois lados. O mapa e o diagnóstico geral continuam mostrando os domínios.
+> **Na v3.0.67** · Abra **vPC → Cabos** para seguir uma ligação de porta a porta. Clique no cabo para ver a ficha e no centro de um domínio para conferir o peer-link. Use **Portas físicas** para comparar listas e **Resumo** para ver os pares. Em **VPN & WAN**, clique na ligação para abrir os detalhes do túnel ou serviço. **Rede → Mapa de roteamento** abre a vista dos vizinhos. No mapa geral, clique em um cabo para comparar as pontas. Nas tabelas de rede, clique no nome destacado ou use **Ver ficha**.
 
 Em **Exportar**, escolha **Documentação da rede** para gerar HTML pesquisável, PDF ou Word do projeto completo. Use **Ctrl+Shift+F** para procurar nos logs e **Tab** para completar palavras. Confira os [objetos e comandos por plataforma](docs/Objetos-por-plataforma.md).
 
