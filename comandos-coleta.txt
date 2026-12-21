@@ -61,6 +61,7 @@ show interface
 show inventory
 show interface transceiver
 show cdp neighbors detail
+show lldp neighbors
 show lldp neighbors detail
 show interface status
 show interface description
@@ -70,6 +71,9 @@ show interface counters errors
 show interface | include "is up|is down|address:"
 show port-channel summary
 show vpc
+show vpc role
+show vpc peer-keepalive
+show vpc consistency-parameters global
 show vlan brief
 show ip interface brief
 show ip interface
@@ -90,7 +94,7 @@ show spanning-tree root
 show spanning-tree mst
 show vtp status
 show spanning-tree
-show spanning-tree detail | include ieee|occurr|from|is exec
+show spanning-tree detail
 show ip access-lists
 
 # ASA / Firepower (FTD)

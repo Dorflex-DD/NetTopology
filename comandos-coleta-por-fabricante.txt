@@ -2,6 +2,8 @@
 ===========================================================
 
 COMO COLETAR
+- Use um único perfil por equipamento. No Nexus, colete os dois switches do domínio com o perfil Cisco NX-OS.
+- No Nexus, os comandos de vPC e EIGRP dependem do recurso disponível em cada switch.
 - PAN-OS, por ID listado em show vpn flow, consulte manualmente show vpn flow tunnel-id <ID> para as redes.
 - Para o Router ID remoto, preserve os detalhes dos vizinhos BGP e a linha Local host quando disponível.
 - Para as redes anunciadas e recebidas, substitua <IP> pelo endereço de cada vizinho no resumo BGP.
@@ -90,6 +92,7 @@ show interface
 show inventory
 show interface transceiver
 show cdp neighbors detail
+show lldp neighbors
 show lldp neighbors detail
 show interface status
 show interface description
@@ -99,6 +102,9 @@ show interface counters errors
 show interface | include "is up|is down|address:"
 show port-channel summary
 show vpc
+show vpc role
+show vpc peer-keepalive
+show vpc consistency-parameters global
 show vlan brief
 show ip interface brief
 show ip interface
@@ -119,7 +125,7 @@ show spanning-tree root
 show spanning-tree mst
 show vtp status
 show spanning-tree
-show spanning-tree detail | include ieee|occurr|from|is exec
+show spanning-tree detail
 show ip access-lists
 
 

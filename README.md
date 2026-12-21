@@ -2,11 +2,13 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.65 para Windows x64 · ZIP portátil de 48,0 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.65/NetTopology_v3.0.65_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.65/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.65)
+**[Baixar v3.0.66 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.66/NetTopology_v3.0.66_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.66/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.66)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.65** · Em **Exportar**, escolha **Documentação da rede** para gerar HTML pesquisável, PDF ou Word do projeto completo. Use **Ctrl+Shift+F** para procurar nos logs e **Tab** para completar palavras. Confira os [objetos e comandos por plataforma](docs/Objetos-por-plataforma.md).
+> **Na v3.0.66** · Abra **vPC** para comparar os Nexus de cada domínio. Em **Início → Comandos CLI → Cisco NX-OS**, use **Copiar só vPC** em cada switch do par e abra os dois logs com os prompts. A confirmação do par usa o peer-link visto dos dois lados. O mapa e o diagnóstico geral continuam mostrando os domínios.
+
+Em **Exportar**, escolha **Documentação da rede** para gerar HTML pesquisável, PDF ou Word do projeto completo. Use **Ctrl+Shift+F** para procurar nos logs e **Tab** para completar palavras. Confira os [objetos e comandos por plataforma](docs/Objetos-por-plataforma.md).
 
 ## Faixa de comandos
 
@@ -262,7 +264,7 @@ Em **Exportar**, escolha **Somente o desenho atual**, **Mapa geral**, **Uma pág
 ## Escolha os comandos de coleta
 
 - **[19 perfis separados](comandos-coleta-por-fabricante.txt)** · Selecione o sistema do equipamento. Para o Dell N1524, use **Dell OS6**. Para o CloudEngine S6730-H48X6C-V2 com YunShan OS V600, use **Huawei**.
-- **[Todos juntos](comandos-coleta.txt)** · Localize o fabricante por `##` e o modelo ou sistema por `#`. Copie apenas os comandos compatíveis com o equipamento, sem os títulos.
+- **[Catálogo geral](comandos-coleta.txt)** · Localize o fabricante por `##` e o modelo ou sistema por `#`. Copie apenas os comandos compatíveis com o equipamento, sem os títulos.
 
 Guarde o log da sessão com o nome do equipamento e o comando antes de cada resposta. Um exemplo de linha é `<LAB-CORE>display version`. Abra os logs dos dois lados do enlace para conferir as portas. Os campos disponíveis dependem do modelo e das saídas coletadas.
 

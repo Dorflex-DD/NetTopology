@@ -1,3 +1,11 @@
+## v3.0.66 — 2026-12-21
+
+- A aba vPC reúne os domínios do Cisco Nexus. Selecione um par para comparar o estado dos vPCs, as portas e as VLANs nas duas pontas.
+- No mapa geral, veja o nome do port-channel dentro do contorno. No estilo Padrão, os enlaces agregados mostram o ID do vPC e o peer-link indica o domínio.
+- O diagnóstico e a documentação incluem o papel de cada switch, a consistência do par, o keepalive e os port-channels sem membros.
+- Em Comandos CLI, selecione o perfil do equipamento ou use Copiar só vPC nos dois Nexus. A coleta do NX-OS também recebeu uma correção no comando de Spanning Tree.
+- A leitura de LLDP distingue vizinhos com o mesmo nome de placa. O aplicativo preserva as VLANs do Spanning Tree e evita confundir contadores de rotas com localidades.
+
 ## v3.0.65 — 2026-12-21
 
 - Exporte a documentação do projeto completo em HTML pesquisável, PDF ou Word. Consulte conexões, redes, túneis, regras e referências entre objetos. O documento inclui endereços internos.
