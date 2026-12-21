@@ -2,11 +2,11 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.64 para Windows x64 · ZIP portátil de 47,9 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.64/NetTopology_v3.0.64_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.64/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.64)
+**[Baixar v3.0.65 para Windows x64 · ZIP portátil de 48,0 MB](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.65/NetTopology_v3.0.65_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.65/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.65)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.64** · Os atalhos do topo ficam no mesmo lugar ao trocar de tela. Em **Explicar**, consulte o resumo local ou configure sua própria API para uma análise opcional.
+> **Na v3.0.65** · Em **Exportar**, escolha **Documentação da rede** para gerar HTML pesquisável, PDF ou Word do projeto completo. Use **Ctrl+Shift+F** para procurar nos logs e **Tab** para completar palavras. Confira os [objetos e comandos por plataforma](docs/Objetos-por-plataforma.md).
 
 ## Faixa de comandos
 

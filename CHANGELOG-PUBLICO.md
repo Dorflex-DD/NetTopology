@@ -1,3 +1,11 @@
+## v3.0.65 — 2026-12-21
+
+- Exporte a documentação do projeto completo em HTML pesquisável, PDF ou Word. Consulte conexões, redes, túneis, regras e referências entre objetos. O documento inclui endereços internos.
+- Use Ctrl+Shift+F para procurar nos logs abertos. Tab completa palavras e a barra lateral marca as linhas encontradas.
+- Os perfis de coleta incluem consultas de objetos, listas, vínculos ou políticas conforme a plataforma. A disponibilidade varia por modelo, versão e permissão.
+- O mapa VPN agrupa destinos e organiza seletores, redes e hosts. No FortiGate, distingue perfis de acesso remoto e sessões observadas.
+- Os ícones da faixa de comandos têm traços mais finos.
+
 ## v3.0.64 — 2026-12-18
 
 - Em Explicar, o resumo abre localmente. Para solicitar uma análise externa, configure seu serviço, informe sua chave pessoal e confira o destino e o resumo antes de enviar. A chave é removida após cada envio.

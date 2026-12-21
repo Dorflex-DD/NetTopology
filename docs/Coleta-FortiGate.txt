@@ -24,6 +24,24 @@ get router info ospf neighbor
 get router info bgp summary
 get router info bgp neighbors
 get vpn ipsec tunnel summary
+show vpn ipsec phase1-interface | grep "^    edit \|^        set type \|^        set interface \|^        set mode-cfg \|^        set wizard-type \|^        set ipv4-split-include "
+show vpn ipsec phase2-interface | grep "^    edit \|^        set phase1name "
+show router bgp | grep "^ *edit \|^ *config \|^ *next\|^ *set remote-as \|^ *set route-map-in \|^ *set route-map-out \|^ *set prefix-list-in \|^ *set prefix-list-out \|^ *set filter-list-in \|^ *set filter-list-out \|^ *set distribute-list-in \|^ *set distribute-list-out \|^ *set neighbor-group \|^ *set update-source \|^ *set route-map "
+show router ospf | grep "^ *edit \|^ *config \|^ *next\|^ *set router-id \|^ *set area \|^ *set interface \|^ *set routemap \|^ *set distribute-list-in "
+show router route-map | grep "^ *edit \|^ *config \|^ *next\|^ *set action \|^ *set match-ip-address \|^ *set match-as-path \|^ *set match-community \|^ *set match-interface \|^ *set set-local-preference \|^ *set set-metric \|^ *set set-community \|^ *set set-aspath "
+show router prefix-list | grep "^ *edit \|^ *config \|^ *next\|^ *set action \|^ *set prefix \|^ *set ge \|^ *set le "
+show router aspath-list | grep "^ *edit \|^ *config \|^ *next\|^ *set action \|^ *set regexp "
+show router community-list | grep "^ *edit \|^ *config \|^ *next\|^ *set action \|^ *set match "
+show firewall policy | grep "^ *edit \|^ *set name \|^ *set status \|^ *set srcintf \|^ *set dstintf \|^ *set srcaddr \|^ *set dstaddr \|^ *set service \|^ *set action \|^ *set schedule \|^ *set nat \|^ *set ippool \|^ *set poolname "
+show firewall service group | grep "^ *edit \|^ *set member "
+show firewall service custom | grep "^ *edit \|^ *set protocol \|^ *set tcp-portrange \|^ *set udp-portrange "
+show firewall vip | grep "^ *edit \|^ *set extip \|^ *set extintf \|^ *set mappedip \|^ *set portforward \|^ *set extport \|^ *set mappedport "
+show firewall ippool | grep "^ *edit \|^ *set type \|^ *set startip \|^ *set endip "
+show system sdwan | grep "^ *edit \|^ *config \|^ *next\|^ *set name \|^ *set interface \|^ *set zone \|^ *set gateway \|^ *set src \|^ *set dst \|^ *set priority-members \|^ *set priority-zone \|^ *set health-check "
+show firewall addrgrp | grep "^    edit \|^        set member "
+show firewall address | grep "^    edit \|^        set subnet \|^        set start-ip \|^        set end-ip \|^        set type "
+diagnose vpn ike gateway list | grep "^ *name:\|^ *version:\|^ *interface:\|^ *addr:\|^ *assigned IPv4 address:\|^ *assigned IPv6 address:\|^ *status:"
+diagnose vpn ssl statistics
 get vpn ssl monitor
 diagnose sys sdwan health-check
 diagnose sys sdwan member
