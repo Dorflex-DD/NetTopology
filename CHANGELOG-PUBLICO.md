@@ -1,6 +1,6 @@
 ## v3.0.66 — 2026-12-21
 
-- A aba vPC reúne os domínios do Cisco Nexus. Selecione um par para comparar o estado dos vPCs, as portas e as VLANs nas duas pontas.
+- A aba vPC abre um mapa dos domínios Cisco Nexus interligados. Use o zoom, salve o desenho em PNG ou clique em um par para comparar as portas, os estados e as VLANs.
 - No mapa geral, veja o nome do port-channel dentro do contorno. No estilo Padrão, os enlaces agregados mostram o ID do vPC e o peer-link indica o domínio.
 - O diagnóstico e a documentação incluem o papel de cada switch, a consistência do par, o keepalive e os port-channels sem membros.
 - Em Comandos CLI, selecione o perfil do equipamento ou use Copiar só vPC nos dois Nexus. A coleta do NX-OS também recebeu uma correção no comando de Spanning Tree.
