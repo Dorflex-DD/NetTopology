@@ -290,7 +290,9 @@ get router info bgp summary
 get router info bgp neighbors
 get vpn ipsec tunnel summary
 get vpn ipsec tunnel details | grep "^ *gateway\|^ *selectors\|^ *name:\|^ *local-gateway:\|^ *remote-gateway:\|^ *interface:\|^ *src:\|^ *dst:"
-show vpn ipsec phase1-interface | grep "^    edit \|^        set type \|^        set interface \|^        set mode-cfg \|^        set wizard-type \|^        set ipv4-split-include "
+show system interface | grep "^    edit \|^        set interface \|^        set vlanid \|^        set remote-ip "
+show vpn ssl web portal | grep "^    edit \|^        set tunnel-mode \|^        set ip-pools \|^        set split-tunneling \|^        set split-tunneling-routing-address \|^        set split-tunneling-routing-negate "
+show vpn ipsec phase1-interface | grep "^    edit \|^        set type \|^        set interface \|^        set mode-cfg \|^        set wizard-type \|^        set assign-ip \|^        set assign-ip-from \|^        set ipv4-split-include \|^        set ipv4-start-ip \|^        set ipv4-end-ip \|^        set ipv4-name "
 show vpn ipsec phase2-interface | grep "^    edit \|^        set phase1name "
 show router bgp | grep "^ *edit \|^ *config \|^ *next\|^ *set remote-as \|^ *set route-map-in \|^ *set route-map-out \|^ *set prefix-list-in \|^ *set prefix-list-out \|^ *set filter-list-in \|^ *set filter-list-out \|^ *set distribute-list-in \|^ *set distribute-list-out \|^ *set neighbor-group \|^ *set update-source \|^ *set route-map "
 show router ospf | grep "^ *edit \|^ *config \|^ *next\|^ *set router-id \|^ *set area \|^ *set interface \|^ *set routemap \|^ *set distribute-list-in "

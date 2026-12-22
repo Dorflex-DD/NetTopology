@@ -1,3 +1,11 @@
+## v3.0.68 — 2026-12-22
+
+- No mapa físico, as opções ficam à esquerda. Switches, portas e cabos ficam alinhados por camada e localidade. Os cartões mostram a VLAN do IP quando identificada. As lombadas destacam os cruzamentos dos cabos vPC e das linhas pontilhadas de sub-rede no mapa físico.
+- No mapa de VPN, escolha RA, IPsec ou Roteamento, ou combine as categorias. Os túneis aparecem por WAN, com peers, IPs internos e redes de origem e destino lado a lado.
+- Acesso remoto mostra o pool configurado, as redes do split e os IPs atribuídos que a coleta de sessões IPsec do FortiGate identificar. O inventário mantém os detalhes dos objetos.
+- Roteamento separa redes anunciadas, recebidas e presentes na tabela local. A leitura inclui as redes conectadas coletadas com show ip route connected e show ip route direct. O inventário associa caminhos, seletores e objetos à coleta.
+- Comandos por fabricante e assunto com filtros para coletar perfis, grupos e endereços. O mapa vPC e a documentação aproveitam as informações disponíveis em cada equipamento.
+
 ## v3.0.67 — 2026-12-21
 
 - Em vPC, a vista Cabos desenha cada ligação entre as portas físicas. Passe o mouse para acompanhar um cabo e clique para conferir as duas pontas. Portas físicas e Resumo continuam disponíveis.

@@ -2,11 +2,15 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.67 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.67/NetTopology_v3.0.67_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.67/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.67)
+**[Baixar v3.0.68 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.68/NetTopology_v3.0.68_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.68/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.68)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.67** · Abra **vPC → Cabos** para seguir uma ligação de porta a porta. Clique no cabo para ver a ficha e no centro de um domínio para conferir o peer-link. Use **Portas físicas** para comparar listas e **Resumo** para ver os pares. Em **VPN & WAN**, clique na ligação para abrir os detalhes do túnel ou serviço. **Rede → Mapa de roteamento** abre a vista dos vizinhos. No mapa geral, clique em um cabo para comparar as pontas. Nas tabelas de rede, clique no nome destacado ou use **Ver ficha**.
+> **Na v3.0.68** · No mapa físico e em **vPC → Cabos**, as lombadas indicam onde duas linhas se cruzam sem conexão. No vPC, clique no arco para selecionar o cabo de cima ou no centro para selecionar o de baixo.
+
+Em **VPN & WAN**, filtre por **RA**, **IPsec** ou **Roteamento**. O acesso remoto separa o pool configurado, os IPs atribuídos às sessões identificadas e as redes do split. Para o FortiGate, consulte os [comandos de coleta](docs/Coleta-FortiGate.txt) e colete com sessões ativas. A tabela de rotas reconhece também as redes conectadas de IOS e NX-OS.
+
+Abra **vPC → Cabos** para seguir uma ligação de porta a porta. Clique no cabo para ver a ficha e no centro de um domínio para conferir o peer-link. Use **Portas físicas** para comparar listas e **Resumo** para ver os pares. Em **VPN & WAN**, clique na ligação para abrir os detalhes do túnel ou serviço. **Rede → Mapa de roteamento** abre a vista dos vizinhos. No mapa geral, clique em um cabo para comparar as pontas. Nas tabelas de rede, clique no nome destacado ou use **Ver ficha**.
 
 Em **Exportar**, escolha **Documentação da rede** para gerar HTML pesquisável, PDF ou Word do projeto completo. Use **Ctrl+Shift+F** para procurar nos logs e **Tab** para completar palavras. Confira os [objetos e comandos por plataforma](docs/Objetos-por-plataforma.md).
 
