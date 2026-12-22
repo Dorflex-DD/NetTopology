@@ -1,3 +1,10 @@
+## v3.0.69 — 2026-12-22
+
+- O FortiGate passa a mostrar as redes conectadas no mapa e no inventário de roteamento. A tabela agrupa os prefixos por interface e VRF e preserva os IPs dos túneis.
+- A coleta por SSH consulta o modelo e a versão do FortiOS. Quando o equipamento não oferece suporte a SSL VPN, o perfil reconhecido omite as três consultas incompatíveis.
+- Comandos CLI, ajuda de VPN e diagnóstico usam os dados da coleta. Sem identificação suficiente ou em seleções com suporte diferente, a lista para copiar permanece genérica.
+- A conferência dos comandos preserva os espaços nos filtros grep e reconhece as consultas das fases 1 e 2 do IPsec.
+
 ## v3.0.68 — 2026-12-22
 
 - No mapa físico, as opções ficam à esquerda. Switches, portas e cabos ficam alinhados por camada e localidade. Os cartões mostram a VLAN do IP quando identificada. As lombadas destacam os cruzamentos dos cabos vPC e das linhas pontilhadas de sub-rede no mapa físico.
