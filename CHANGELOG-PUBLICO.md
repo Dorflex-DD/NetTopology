@@ -1,3 +1,8 @@
+## v3.0.72 — 2026-12-22
+
+- Ao passar o mouse sobre um cabo ou selecioná-lo, o destaque preserva os nomes das portas nas duas pontas. A correção vale para etiquetas verticais e horizontais.
+- Durante o ajuste do traçado, a prévia também mantém visíveis os identificadores das portas que o cabo cruza.
+
 ## v3.0.71 — 2026-12-22
 
 - Ao fechar o aplicativo ou abrir outro projeto com alterações pendentes, escolha Salvar, Não salvar ou Cancelar. O aviso mostra o nome do arquivo.
