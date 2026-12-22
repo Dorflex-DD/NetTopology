@@ -1,3 +1,9 @@
+## v3.0.71 — 2026-12-22
+
+- Ao fechar o aplicativo ou abrir outro projeto com alterações pendentes, escolha Salvar, Não salvar ou Cancelar. O aviso mostra o nome do arquivo.
+- Salvar grava no .topologia aberto. Na primeira gravação, escolha onde guardar o projeto. Se você cancelar a escolha ou o arquivo estiver bloqueado, o mapa permanece aberto com suas alterações.
+- Se você desfizer todas as mudanças ou já tiver salvado o projeto, a troca de mapa é direta. Quando o X envia o aplicativo para a bandeja, o aviso informa que o mapa continua aberto.
+
 ## v3.0.70 — 2026-12-22
 
 - Salvar e Ctrl+S atualizam o projeto .topologia aberto. Na primeira gravação, escolha a pasta e o nome do arquivo. Para criar uma cópia, use Arquivo → Salvar como ou Ctrl+Shift+S.

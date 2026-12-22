@@ -2,11 +2,13 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.70 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.70/NetTopology_v3.0.70_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.70/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.70)
+**[Baixar v3.0.71 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.71/NetTopology_v3.0.71_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.71/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.71)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.70** · Em **Mapa → Organização → Por sala**, os equipamentos ficam agrupados por ambiente. Em **Formato dos cabos**, a opção **Cores por equipamento** ajuda a seguir as conexões. Desmarque a opção para ver as cores por tipo de conexão.
+> **Na v3.0.71** · Ao fechar o aplicativo ou abrir outro mapa, escolha **Salvar**, **Não salvar** ou **Cancelar** se houver alterações pendentes. Se você cancelar a escolha do arquivo ou a gravação falhar, o projeto continua aberto com as edições.
+
+Em **Mapa → Organização → Por sala**, os equipamentos ficam agrupados por ambiente. Em **Formato dos cabos**, a opção **Cores por equipamento** ajuda a seguir as conexões. Desmarque a opção para ver as cores por tipo de conexão.
 
 Use **Salvar** ou **Ctrl+S** para atualizar o arquivo aberto. Para gravar uma cópia, escolha **Arquivo → Salvar como** ou **Ctrl+Shift+S**.
 
