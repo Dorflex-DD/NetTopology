@@ -1,3 +1,10 @@
+## v3.0.70 — 2026-12-22
+
+- Em Mapa, a opção Por sala aproxima os equipamentos interligados e separa os ambientes em quadros. O desenho preserva as portas físicas e as pontes nos cruzamentos dos cabos.
+- Cores por equipamento vem ativada e fica salva no projeto. Para voltar às cores por tipo de conexão, desmarque a opção em Formato dos cabos.
+- Em Exportar, escolha Uma página por sala para gerar um PDF em A4 horizontal. Cada folha mostra apenas os equipamentos visíveis da sala e suas ligações internas, com as cores do mapa geral. Salas de mesmo nome em unidades diferentes ficam separadas.
+- O desenho deixa de exibir o selo automático do aplicativo e mantém os títulos personalizados.
+
 ## v3.0.69 — 2026-12-22
 
 - O FortiGate passa a mostrar as redes conectadas no mapa e no inventário de roteamento. A tabela agrupa os prefixos por interface e VRF e preserva os IPs dos túneis.

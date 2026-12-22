@@ -2,11 +2,15 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.69 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.69/NetTopology_v3.0.69_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.69/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.69)
+**[Baixar v3.0.70 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.70/NetTopology_v3.0.70_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.70/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.70)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.69** · A coleta por SSH usa o modelo e a versão do FortiOS para omitir consultas SSL VPN incompatíveis. Para copiar a lista adaptada, abra o log com o retorno de `get system status`, selecione o equipamento e escolha **Comandos CLI → FortiGate**. Se o perfil for desconhecido ou a seleção misturar níveis de suporte, a lista permanece genérica.
+> **Na v3.0.70** · Em **Mapa → Organização → Por sala**, os equipamentos ficam agrupados por ambiente. Em **Formato dos cabos**, a opção **Cores por equipamento** ajuda a seguir as conexões. Desmarque a opção para ver as cores por tipo de conexão.
+
+Para imprimir apenas os equipamentos e cabos de cada sala, use **Exportar → Uma página por sala → PDF**. Cada sala ocupa uma folha A4 horizontal. Para ver as ligações entre salas, escolha **Mapa geral**.
+
+A coleta por SSH usa o modelo e a versão do FortiOS para omitir consultas SSL VPN incompatíveis. Para copiar a lista adaptada, abra o log com o retorno de `get system status`, selecione o equipamento e escolha **Comandos CLI → FortiGate**. Se o perfil for desconhecido ou a seleção misturar níveis de suporte, a lista permanece genérica.
 
 Em **Roteamento**, a saída de `get router info routing-table connected` mostra os prefixos conectados por interface e VRF. A conferência da coleta preserva os espaços dos filtros `grep` das fases 1 e 2 do IPsec.
 
