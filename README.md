@@ -8,6 +8,8 @@
 
 > **Na v3.0.70** · Em **Mapa → Organização → Por sala**, os equipamentos ficam agrupados por ambiente. Em **Formato dos cabos**, a opção **Cores por equipamento** ajuda a seguir as conexões. Desmarque a opção para ver as cores por tipo de conexão.
 
+Use **Salvar** ou **Ctrl+S** para atualizar o arquivo aberto. Para gravar uma cópia, escolha **Arquivo → Salvar como** ou **Ctrl+Shift+S**.
+
 Para imprimir apenas os equipamentos e cabos de cada sala, use **Exportar → Uma página por sala → PDF**. Cada sala ocupa uma folha A4 horizontal. Para ver as ligações entre salas, escolha **Mapa geral**.
 
 A coleta por SSH usa o modelo e a versão do FortiOS para omitir consultas SSL VPN incompatíveis. Para copiar a lista adaptada, abra o log com o retorno de `get system status`, selecione o equipamento e escolha **Comandos CLI → FortiGate**. Se o perfil for desconhecido ou a seleção misturar níveis de suporte, a lista permanece genérica.

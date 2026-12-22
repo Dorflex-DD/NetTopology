@@ -1,5 +1,6 @@
 ## v3.0.70 — 2026-12-22
 
+- Salvar e Ctrl+S atualizam o projeto .topologia aberto. Na primeira gravação, escolha a pasta e o nome do arquivo. Para criar uma cópia, use Arquivo → Salvar como ou Ctrl+Shift+S.
 - Em Mapa, a opção Por sala aproxima os equipamentos interligados e separa os ambientes em quadros. O desenho preserva as portas físicas e as pontes nos cruzamentos dos cabos.
 - Cores por equipamento vem ativada e fica salva no projeto. Para voltar às cores por tipo de conexão, desmarque a opção em Formato dos cabos.
 - Em Exportar, escolha Uma página por sala para gerar um PDF em A4 horizontal. Cada folha mostra apenas os equipamentos visíveis da sala e suas ligações internas, com as cores do mapa geral. Salas de mesmo nome em unidades diferentes ficam separadas.
