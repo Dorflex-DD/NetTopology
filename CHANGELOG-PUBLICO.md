@@ -1,3 +1,9 @@
+## v3.0.77 — 2026-12-24
+
+- Os menus da barra abrem para baixo, dentro da janela, com fundo sólido para facilitar a leitura.
+- Em Arquivo, abra Configurações logo acima de Sair. A engrenagem e o acesso pelo menu Exibir continuam disponíveis.
+- Em Abrir coletas, use Comandos CLI para consultar e copiar comandos por fabricante. Feche o catálogo para voltar aos arquivos, às localidades e às salas que você já preencheu.
+
 ## v3.0.76 — 2026-12-24
 
 - A barra de comandos agora segue o mesmo padrão nas abas do visual moderno. Os ícones ficam agrupados por função e a aba ativa aparece sublinhada.
