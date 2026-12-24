@@ -1,3 +1,8 @@
+## v3.0.74 — 2026-12-24
+
+- Os mapas de VPN agora agrupam os equipamentos, os túneis e os usuários remotos em balões com contornos finos.
+- Os dois membros do HA aparecem lado a lado. A visão IPsec mantém o estado dos seletores junto aos respectivos pares de redes.
+
 ## v3.0.73 — 2026-12-24
 
 - A nova aba Painel resume a rede por localidade. Clique em uma conexão ou em um alerta para conferir as portas, o domínio vPC ou a ficha do túnel.

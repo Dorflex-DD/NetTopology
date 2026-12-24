@@ -2,11 +2,11 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.73 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.73/NetTopology_v3.0.73_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.73/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.73)
+**[Baixar v3.0.74 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.74/NetTopology_v3.0.74_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.74/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.74)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.73** · No mapa IPsec, confira o estado de cada par de redes quando a coleta trouxer essa informação. Na ajuda, selecione o fabricante para copiar as consultas. Agora também é possível ampliar os mapas de VPN, roteamento e vPC e exportar o mapa geral em HTML interativo.
+> **Na v3.0.74** · Os mapas de acesso remoto e IPsec agora usam balões com contornos finos. Confira os membros do HA lado a lado e o estado dos seletores junto às redes do túnel.
 
 Ao fechar o aplicativo ou abrir outro mapa, escolha **Salvar**, **Não salvar** ou **Cancelar** se houver alterações pendentes. Se você cancelar a escolha do arquivo ou a gravação falhar, o projeto continua aberto com as edições.
 
