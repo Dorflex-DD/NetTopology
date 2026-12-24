@@ -176,6 +176,7 @@ show bgp neighbors
 show route summary
 show rpl active route-policy detail
 show rpl active prefix-set
+show crypto ipsec sa
 
 
 Cisco Business (CBS, SG com CLI)
@@ -217,6 +218,7 @@ show interfaces counters errors
 show interfaces | include line protocol|address is
 show port-channel summary
 show mlag
+show crypto ipsec sa
 show lldp neighbors
 show vlan brief
 show ip interface brief
@@ -334,6 +336,7 @@ get router info bgp summary
 get router info bgp neighbors
 get vpn ipsec tunnel summary
 get vpn ipsec tunnel details | grep "^ *gateway\|^ *selectors\|^ *name:\|^ *local-gateway:\|^ *remote-gateway:\|^ *interface:\|^ *src:\|^ *dst:"
+diagnose vpn tunnel list | grep "^ *name=\|^ *proxyid=\|^ *src:\|^ *dst:"
 show system interface | grep "^    edit \|^        set interface \|^        set vlanid \|^        set remote-ip "
 show vpn ssl web portal | grep "^    edit \|^        set tunnel-mode \|^        set ip-pools \|^        set split-tunneling \|^        set split-tunneling-routing-address \|^        set split-tunneling-routing-negate "
 show vpn ipsec phase1-interface | grep "^    edit \|^        set type \|^        set interface \|^        set mode-cfg \|^        set wizard-type \|^        set assign-ip \|^        set assign-ip-from \|^        set ipv4-split-include \|^        set ipv4-start-ip \|^        set ipv4-end-ip \|^        set ipv4-name "
@@ -415,6 +418,7 @@ display ip routing-table statistics
 display stp
 display stp brief
 display ike sa
+display ipsec sa | include Interface|Tunnel|tunnel|Flow|flow|address/port|sour addr|dest addr|Inbound|Outbound|SPI:
 display route-policy
 display ip ip-prefix
 display acl all
@@ -448,6 +452,7 @@ display ip routing-table statistics
 display stp
 display stp brief
 display ike sa
+display ipsec sa | include Interface|Tunnel|tunnel|Flow|flow|address/port|sour addr|dest addr|Inbound|Outbound|SPI:
 display route-policy
 display ip ip-prefix
 display acl all
@@ -536,6 +541,7 @@ show bgp summary
 show spanning-tree bridge
 show spanning-tree interface
 show security ipsec security-associations
+show security ipsec security-associations detail | match "ID:|Local [Gg]ateway|Remote [Gg]ateway|Bind-interface|Traffic Selector Name:|Local Identity:|Remote Identity:|State:"
 show bgp neighbor
 show policy
 show route instance
@@ -597,6 +603,7 @@ MikroTik (RouterOS)
 /routing bgp connection print without-paging
 /routing bgp session print detail without-paging
 /ip ipsec active-peers print detail without-paging
+/ip ipsec policy print detail without-paging
 /ip firewall address-list print detail without-paging
 /ip firewall filter print detail without-paging
 /ip firewall nat print detail without-paging

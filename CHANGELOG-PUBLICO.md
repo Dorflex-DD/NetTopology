@@ -1,3 +1,15 @@
+## v3.0.73 — 2026-12-24
+
+- A nova aba Painel resume a rede por localidade. Clique em uma conexão ou em um alerta para conferir as portas, o domínio vPC ou a ficha do túnel.
+- Mapa, equipamentos, enlaces, interfaces e inventário ganharam indicadores da coleta. A faixa de comandos está mais compacta e o resumo se recolhe em janelas baixas.
+- Roteamento tem acesso direto. O resumo muda ao selecionar IPsec, acesso remoto ou roteamento. As pontas IPsec da coleta ficam separadas dos túneis da página e os IPs atribuídos aos usuários ficam separados dos pools.
+- Atualizamos os temas claro e escuro, o diagnóstico, a busca nos logs e as janelas de coleta, comparação, ajuda e exportação.
+- Amplie ou reduza os mapas de VPN, roteamento e vPC com a roda ou os botões. Arraste para navegar e use Ajustar para voltar à página inteira.
+- Em VPN & WAN, pare o mouse sobre uma conexão para ver os detalhes. No acesso remoto, consulte os IPs atribuídos, o pool e as redes do split tunnel.
+- Exporte o mapa em HTML para navegar sem internet e destacar os cabos e as portas ao passar o mouse.
+- Copie o catálogo geral de comandos de uma vez. A ajuda também oferece instruções com o caminho do aplicativo para criar e abrir uma topologia pela linha de comando.
+- O mapa IPsec mostra quantos seletores da fase 2 estão ativos e, quando a coleta permite, o estado de cada par de redes. Consulte os comandos e as orientações por fabricante na ajuda.
+
 ## v3.0.72 — 2026-12-22
 
 - Ao passar o mouse sobre um cabo ou selecioná-lo, o destaque preserva os nomes das portas nas duas pontas. A correção vale para etiquetas verticais e horizontais.
