@@ -50,6 +50,7 @@ show vlan brief
 show ip interface brief
 show ip interface
 show ip route connected
+show ip route
 show ip ospf neighbor
 show ip bgp summary
 show ip bgp neighbors
@@ -111,6 +112,7 @@ show ip interface
 show route-map
 show ip prefix-list
 show ip route direct
+show ip route
 show ip ospf neighbors
 show ip bgp summary
 show ip bgp neighbors

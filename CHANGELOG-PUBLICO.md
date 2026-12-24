@@ -1,3 +1,11 @@
+## v3.0.75 — 2026-12-24
+
+- O mapa abre com os filtros de equipamento à esquerda. O filtro Switch deixa de incluir placas de rede que anunciam apenas a função de estação por LLDP.
+- A visão Vizinhos distribui grupos grandes ao redor da origem e preserva o estilo do mapa. O resumo de portas agora abre pelo menu do switch.
+- Equipamentos e inventário estão na mesma lista, com filtros por tipo, acesso à ficha e exportação na parte superior.
+- Em Roteamento, use o zoom e alterne entre vizinhos e tabela de rotas. A coleta Cisco inclui a tabela de rotas IPv4.
+- Ao salvar pela primeira vez ou usar Salvar como, o nome sugerido combina cliente, projeto ou título, local e revisão do cabeçalho.
+
 ## v3.0.74 — 2026-12-24
 
 - Os mapas de VPN agora agrupam os equipamentos, os túneis e os usuários remotos em balões com contornos finos.
