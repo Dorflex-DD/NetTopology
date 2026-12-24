@@ -1,3 +1,9 @@
+## v3.0.76 — 2026-12-24
+
+- A barra de comandos agora segue o mesmo padrão nas abas do visual moderno. Os ícones ficam agrupados por função e a aba ativa aparece sublinhada.
+- No Painel, escolha a localidade e abra o mapa ou o diagnóstico pela barra. No vPC, alterne entre mapa e detalhes para salvar o desenho ou copiar a tabela.
+- Em janelas estreitas, o Início fica compacto. No mapa de roteamento, os atalhos de vizinhos e da tabela de rotas ficam ao lado do zoom quando falta espaço na linha de categorias.
+
 ## v3.0.75 — 2026-12-24
 
 - O mapa abre com os filtros de equipamento à esquerda. O filtro Switch deixa de incluir placas de rede que anunciam apenas a função de estação por LLDP.

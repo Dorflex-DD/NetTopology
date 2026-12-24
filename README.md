@@ -2,15 +2,13 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.75 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.75/NetTopology_v3.0.75_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.75/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.75)
+**[Baixar v3.0.76 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.76/NetTopology_v3.0.76_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.76/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.76)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.75** · Filtre os equipamentos na barra esquerda do mapa. Em **Vizinhos**, escolha a origem e os saltos para inspecionar as ligações. Use o menu do switch para abrir o resumo de portas e a aba **Inventário** para consultar a lista de equipamentos.
+> **Na v3.0.76** · A barra de comandos reúne os atalhos por função. No **Painel**, escolha a localidade e abra o mapa ou o diagnóstico. No **vPC**, use **Mapa vPC** para salvar o desenho em PNG e **Detalhes** para copiar a tabela.
 
-Em **Roteamento**, alterne entre os vizinhos e a tabela de rotas. Inclua `show ip route` na coleta de Cisco IOS, IOS-XE e NX-OS para consultar os prefixos presentes na tabela IPv4.
-
-Ao usar **Salvar como**, confira o nome sugerido a partir do cliente, projeto ou título, local e revisão do cabeçalho. Você pode editar o nome antes de gravar.
+Em **Roteamento**, alterne entre **Vizinhos** e **Tabela de rotas**. Em janelas estreitas, esses atalhos aparecem ao lado do zoom, abaixo das categorias.
 
 Ao fechar o aplicativo ou abrir outro mapa, escolha **Salvar**, **Não salvar** ou **Cancelar** se houver alterações pendentes. Se você cancelar a escolha do arquivo ou a gravação falhar, o projeto continua aberto com as edições.
 
