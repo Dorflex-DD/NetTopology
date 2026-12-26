@@ -2,11 +2,13 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.77 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.77/NetTopology_v3.0.77_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.77/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.77)
+**[Baixar v3.0.86 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.86/NetTopology_v3.0.86_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.86/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.86)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.77** · Em **Abrir coletas**, use **Comandos CLI** para escolher o fabricante e copiar os comandos. Feche a janela com **Esc** para voltar às localidades, aos arquivos e às salas que você já preencheu.
+> **Na v3.0.86** · O mapa identifica a porta física de cada ponta quando a coleta traz essa informação. Se várias portas formam um agregado, o equipamento mostra os membros conhecidos. Os IPs ficam próximos das respectivas pontas e os cabos paralelos ocupam menos espaço.
+
+Em **Abrir coletas**, use **Comandos CLI** para escolher o fabricante e copiar os comandos. Feche a janela com **Esc** para voltar às localidades, aos arquivos e às salas que você já preencheu.
 
 Os menus abrem abaixo da barra, com fundo sólido. Você também pode abrir **Configurações** pelo menu **Arquivo**, acima de **Sair**.
 
@@ -26,7 +28,11 @@ No mapa físico e em **vPC → Cabos**, as lombadas indicam onde duas linhas se 
 
 Em **VPN & WAN**, filtre por **RA**, **IPsec** ou **Roteamento**. O acesso remoto separa o pool configurado, os IPs atribuídos às sessões identificadas e as redes do split. Para o FortiGate, consulte os [comandos de coleta](docs/Coleta-FortiGate.txt) e colete com sessões ativas. A tabela de rotas reconhece também as redes conectadas de IOS e NX-OS.
 
-Abra **vPC → Cabos** para seguir uma ligação de porta a porta. Clique no cabo para ver a ficha e no centro de um domínio para conferir o peer-link. Use **Portas físicas** para comparar listas e **Resumo** para ver os pares. Em **VPN & WAN**, clique na ligação para abrir os detalhes do túnel ou serviço. **Rede → Mapa de roteamento** abre a vista dos vizinhos. No mapa geral, clique em um cabo para comparar as pontas. Nas tabelas de rede, clique no nome destacado ou use **Ver ficha**.
+Em **Roteamento → Mapa**, o tracejado representa uma relação lógica. Quando os dois equipamentos observam as mesmas adjacências, compare os IPs nas linhas correspondentes dos balões L3. Clique em uma linha para abrir a ficha daquela ponta. A tabela e a planilha preservam cada observação.
+
+Para EIGRP, colete `show ip eigrp neighbors`, as interfaces com endereço IP e `show ip route` em cada equipamento compatível. A coluna **Na tabela** distingue zero rotas confirmado pelo resumo do AS de uma coleta sem detalhe por vizinho. Em **Inventário**, a ficha de um equipamento com HSRP, VRRP ou GLBP inclui a seção **Gateways**.
+
+Abra **vPC → Cabos** para seguir uma ligação de porta a porta. Clique no cabo para ver a ficha e no centro de um domínio para conferir as portas do peer-link e do keepalive. A ficha indica quando a identificação do keepalive vem das descrições das portas. Use **Portas físicas** para comparar listas e **Resumo** para ver os pares. Em **VPN & WAN**, clique na ligação para abrir os detalhes do túnel ou serviço. Em **Roteamento**, alterne entre **Tabela** e **Mapa** para consultar as sessões e as rotas. No mapa geral, clique em um cabo para destacá-lo ou dê dois cliques para comparar as pontas. Nas tabelas de rede, clique no nome destacado ou use **Ver ficha**.
 
 Em **Exportar**, escolha **Documentação da rede** para gerar HTML pesquisável, PDF ou Word do projeto completo. Use **Ctrl+Shift+F** para procurar nos logs e **Tab** para completar palavras. Confira os [objetos e comandos por plataforma](docs/Objetos-por-plataforma.md).
 

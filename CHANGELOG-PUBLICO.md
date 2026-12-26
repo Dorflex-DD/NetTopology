@@ -1,3 +1,72 @@
+## v3.0.86 — 2026-12-26
+
+- A abertura de coletas grandes e a navegação entre mapa, inventário e roteamento ficaram mais rápidas. O desenho reaproveita os trajetos durante o zoom e a navegação.
+- Em Roteamento, os equipamentos com sessões confirmadas nas duas pontas compartilham uma ligação lógica. Os balões alinham as interfaces e os IPs. Cada linha abre a medição daquele equipamento.
+- O EIGRP separa as observações por AS e distingue uma tabela com zero rotas de uma coleta sem prefixos por vizinho. Nas redes conectadas, o aplicativo identifica o IP da interface pelo prefixo e pela VRF quando a associação é única.
+- HSRP, VRRP e GLBP passam a usar os mesmos dados de grupo, IP virtual, origem e função no desenho e no inventário do equipamento.
+- No mapa vPC, cada par mostra os cabos do peer-link e do keepalive em linhas separadas. O keepalive aparece quando a coleta identifica a ligação direta nas duas pontas.
+- Nos mapas de VPN, WAN e roteamento, cada ponta mostra a porta física quando a coleta permite identificá-la. Se as saídas usam o mesmo agregado, o equipamento mostra os membros conhecidos do grupo.
+- O mapa indica quando falta a porta física do vizinho. As interfaces lógicas e os nomes dos túneis ficam nos balões e nas fichas.
+- Os rótulos nos cabos mostram interfaces e endereços IP. Cada IP fica perto da ponta correspondente, inclusive ao inverter a origem do mapa.
+- Cabos paralelos ocupam menos espaço nos mapas de rede, VPN, roteamento e vPC. O texto acompanha a direção do cabo e o desenho preserva as cores por equipamento e as lombadas nos cruzamentos.
+
+## v3.0.85 — 2026-12-26
+
+- VPN, WAN e Roteamento usam o mesmo desenho de equipamento do mapa L3. Ícones, cores, nomes e endereços acompanham o equipamento nos mapas, nas fichas e nas exportações.
+- Os cabos paralelos de VPN e roteamento seguem caminhos separados. Cada descrição acompanha a direção do próprio cabo, inclusive na exportação.
+- Em L1 e L2, as portas do mesmo port-channel ficam juntas. Os cabos ocupam caminhos separados e usam lombadas nos cruzamentos.
+- A opção Cores por equipamento identifica cada vizinho e mantém a mesma cor nos cabos paralelos. No mapa físico com portas visíveis, o contorno âmbar indica o bloqueio STP. O vPC mantém as cores dos demais cabos ao destacar uma ligação.
+- O mapa L3 organiza as saídas para reduzir cruzamentos e respeita os nomes das redes, as portas e os grupos de cabos na vista combinada. O app reaproveita o traçado ao exibir o mesmo desenho.
+- Os balões mostram a origem de cada sessão e os dados de cada ponta. Vizinhos e membros de alta disponibilidade sem coleta própria aparecem em cinza.
+- A identificação do fabricante agora desconsidera comandos que o equipamento rejeitou durante a coleta.
+
+## v3.0.84 — 2026-12-26
+
+- Os mapas de roteamento e IPsec seguem a organização do mapa L3. Os equipamentos ficam alinhados, com os dados de cada ponta em balões ligados aos enlaces.
+- As linhas mostram o protocolo ou o nome do túnel. As lombadas indicam cruzamentos sem conexão.
+- No acesso remoto, o mapa separa a origem, as redes do split tunnel, o pool configurado e os IPs atribuídos aos usuários quando disponíveis.
+
+## v3.0.83 — 2026-12-26
+
+- O mapa de roteamento reúne as sessões de cada equipamento e mostra em balões o IP de origem, a interface, a VRF quando identificada e os dados do vizinho.
+- O mapa IPsec separa origem e destino na grade, com os endereços dos peers, os IPs do túnel e as redes de cada ponta.
+- O acesso remoto mostra o endereço da WAN quando identificado, separado do pool dos usuários. O inventário de VPN também exibe o IP de origem.
+
+## v3.0.82 — 2026-12-26
+
+- Ao selecionar um equipamento no minimapa do Painel, o mapa abre centralizado nele desde a primeira vez. A posição leva em conta o espaço disponível depois que a tela do mapa aparece.
+
+## v3.0.81 — 2026-12-26
+
+- O Painel adapta os indicadores à coleta e permite abrir o mapa pela miniatura da rede.
+- O inventário abre filtrado pelo tipo escolhido. A ocupação das portas físicas separa as portas em uso, livres e em outros estados.
+- O Painel mostra sessões por protocolo, rotas, vPCs, port-channels e sincronismo de HA quando há dados disponíveis.
+- As verificações separam falhas, divergências, dados incompletos e recomendações. O atalho de redundância abre o Diagnóstico.
+
+## v3.0.80 — 2026-12-25
+
+- A leitura de coletas grandes e a primeira consulta de VPN e roteamento ficaram mais rápidas. O zoom acompanha o cursor nos dois eixos.
+- O Diagnóstico aponta possíveis sobreposições no mapa e permite copiar os comandos de coleta que faltam por grupo de equipamentos.
+- O mapa em ângulo separa trechos de cabos sobrepostos quando há espaço e preserva os caminhos manuais.
+- A tabela de enlaces, a ficha e as dicas dos cabos mostram a confiança da conexão com base nas evidências da coleta.
+- Comparar coletas ganhou o filtro Cabos e uma aba no Excel para conexões novas, removidas ou alteradas.
+
+## v3.0.79 — 2026-12-25
+
+- O inventário mostra o IP antes do nome e reaproveita as linhas ao voltar à lista. Tabelas grandes de portas e enlaces carregam as células conforme a rolagem.
+- A busca atualiza a seleção de linhas para exportação assim que o texto muda. Cada tabela preserva o próprio filtro.
+- Ao arrastar ou ampliar o mapa, o aplicativo reaproveita os caminhos dos cabos. A leitura das sessões e rotas evita processar novamente tabelas físicas extensas.
+- O zoom dos mapas de VPN e roteamento mantém o ponto sob o cursor quando as barras de rolagem aparecem.
+- Os menus e as janelas usam medidas uniformes. O catálogo de comandos de coleta ajusta a altura ao tamanho da janela.
+
+## v3.0.78 — 2026-12-24
+
+- A barra de título deixa mais espaço para o nome do arquivo. Para buscar comandos ou equipamentos, use Ctrl+K ou Exibir → Buscar.
+- Abrir e Salvar ficam no mesmo lugar nas abas. Os formatos de exportação aparecem na parte superior, junto às ferramentas da tela atual.
+- Em Roteamento, alterne entre Tabela e Mapa para ver as sessões e rotas sem paginação. Abra uma ficha e volte à mesma seleção, com os filtros preservados.
+- As telas e os mapas usam texto regular. A cor e o sublinhado identificam a aba ativa.
+- A leitura de sessões e rotas ocorre em segundo plano e os resultados são reaproveitados ao trocar de aba.
+
 ## v3.0.77 — 2026-12-24
 
 - Os menus da barra abrem para baixo, dentro da janela, com fundo sólido para facilitar a leitura.
