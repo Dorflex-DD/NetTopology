@@ -1,3 +1,10 @@
+## v3.0.88 — 2026-12-27
+
+- A abertura de coletas grandes e a gravação de projetos usam menos memória. Projetos salvos nas versões anteriores continuam compatíveis.
+- O retorno ao mapa, ao painel, às tabelas e às consultas de VPN, vPC e roteamento reaproveita os dados da coleta aberta.
+- O inventário preserva a seleção e a posição da lista ao voltar da ficha e atualiza os filtros ao trocar de local ou equipamento.
+- O traçado de mapas com muitos enlaces e a navegação com zoom reaproveitam cálculos do desenho.
+
 ## v3.0.87 — 2026-12-27
 
 - O mapa de roteamento mostra os IPs de origem e dos vizinhos, as interfaces de cada sessão e as redes usadas via cada próximo salto. Os anúncios e recebimentos BGP ficam separados das rotas instaladas.
