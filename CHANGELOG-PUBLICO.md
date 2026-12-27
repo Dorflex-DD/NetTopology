@@ -1,3 +1,9 @@
+## v3.0.87 — 2026-12-27
+
+- O mapa de roteamento mostra os IPs de origem e dos vizinhos, as interfaces de cada sessão e as redes usadas via cada próximo salto. Os anúncios e recebimentos BGP ficam separados das rotas instaladas.
+- Novos filtros permitem escolher as informações dos balões. As redes conectadas e as saídas estáticas ocupam quadros separados.
+- Consultar IP identifica o prefixo mais específico por equipamento e VRF, mostra saídas alternativas e indica até onde a coleta permite acompanhar o caminho.
+
 ## v3.0.86 — 2026-12-26
 
 - A abertura de coletas grandes e a navegação entre mapa, inventário e roteamento ficaram mais rápidas. O desenho reaproveita os trajetos durante o zoom e a navegação.
