@@ -1,3 +1,9 @@
+## v3.0.89 — 2026-12-27
+
+- Os 20 perfis de coleta incluem consultas de rotas. São 31 entradas novas no catálogo por fabricante e na coleta por SSH.
+- No Cisco IOS, IOS-XE e NX-OS, a leitura das tabelas por VRF mantém separadas as redes com prefixos iguais.
+- A conferência da coleta distingue a tabela global da consulta de todas as VRFs.
+
 ## v3.0.88 — 2026-12-27
 
 - A abertura de coletas grandes e a gravação de projetos usam menos memória. Projetos salvos nas versões anteriores continuam compatíveis.
