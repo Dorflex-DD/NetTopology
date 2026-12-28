@@ -1,3 +1,12 @@
+## v3.0.91 — 2026-12-28
+
+- As portas nos cabos mostram (T) para trunk e (A) para acesso, em letra pequena, no mapa e nas exportações do desenho. Sem o modo informado pela coleta, a porta fica sem marca.
+- Os cabos do mapa ficam mais separados entre si e mais afastados dos equipamentos. As portas da mesma face mantêm a mesma distância.
+- Com o mapa afastado, os nomes dos equipamentos têm um só tamanho e não partem palavras. O nome da sala procura um espaço livre de cabos.
+- O Painel e o Início ficam centralizados em janelas largas, sem cortar o conteúdo à direita.
+- Maximizar, restaurar e redimensionar a janela aproveitam a tela já montada. A busca nos logs reaproveita o índice da coleta aberta.
+- As janelas internas recebem o teclado ao abrir e devolvem o foco ao fechar. O aplicativo avisa quando a exportação da documentação é cancelada.
+
 ## v3.0.90 — 2026-12-27
 
 - A central de exportação reúne mapas e tabelas e indica o alcance dos filtros. As tabelas oferecem Excel, PDF, CSV e JSON.
