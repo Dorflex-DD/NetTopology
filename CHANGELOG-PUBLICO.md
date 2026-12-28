@@ -1,3 +1,10 @@
+## v3.0.90 — 2026-12-27
+
+- A central de exportação reúne mapas e tabelas e indica o alcance dos filtros. As tabelas oferecem Excel, PDF, CSV e JSON.
+- O mapa aguarda o tamanho da janela e destaca os nomes dos equipamentos em zoom baixo. Ajustar e Vizinhos ficam junto ao zoom, e as camadas ficam na lateral.
+- A comparação de portas CDP e LLDP reconhece nomes equivalentes em telefones IP e preserva diferenças reais.
+- As fichas explicam quando há somente dados de vizinhança. A guia Portas mostra a quantidade e o mapa VPN corrige o nome da localidade.
+
 ## v3.0.89 — 2026-12-27
 
 - Os 20 perfis de coleta incluem consultas de rotas. São 31 entradas novas no catálogo por fabricante e na coleta por SSH.
