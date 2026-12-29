@@ -1,3 +1,8 @@
+## v3.0.93 — 2026-12-29
+
+- No estilo Engenharia Visio, as etiquetas das interfaces ficam centralizadas sobre os cabos horizontais e verticais. O fundo protege o nome da porta para facilitar a leitura no mapa e nas exportações.
+- Nos cabos verticais retos com espaço suficiente, o nome de cada porta fica no centro da sua metade do cabo. O espaço central fica livre para o port-channel.
+
 ## v3.0.92 — 2026-12-29
 
 - Escolha Engenharia Visio na lateral do mapa para usar símbolos de rede em fundo claro, com as interfaces físicas junto aos cabos. O projeto guarda o estilo escolhido.

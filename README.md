@@ -2,11 +2,11 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.92 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.92/NetTopology_v3.0.92_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.92/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.92)
+**[Baixar v3.0.93 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.93/NetTopology_v3.0.93_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.93/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.93)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.92** · O novo estilo Engenharia Visio organiza os equipamentos em torno do núcleo da rede e identifica os port-channels em elipses alinhadas aos cabos.
+> **Na v3.0.93** · No estilo Engenharia Visio, o cabo passa pelo centro da etiqueta de cada interface, tanto na horizontal quanto na vertical.
 
 Em **Abrir coletas**, use **Comandos CLI** para escolher o fabricante e copiar os comandos. Feche a janela com **Esc** para voltar às localidades, aos arquivos e às salas que você já preencheu.
 
