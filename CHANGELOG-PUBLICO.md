@@ -1,3 +1,10 @@
+## v3.0.92 — 2026-12-29
+
+- Escolha Engenharia Visio na lateral do mapa para usar símbolos de rede em fundo claro, com as interfaces físicas junto aos cabos. O projeto guarda o estilo escolhido.
+- Cada porta física recebe um contorno fino. Os equipamentos exibem os dados disponíveis de Engenharia, incluindo VLANs, trunks, vPC, STP e velocidades, conforme as opções do mapa.
+- Em redes compatíveis, a organização automática posiciona os vizinhos ao redor do equipamento central ou do par vPC. As posições manuais continuam disponíveis.
+- As elipses dos port-channels acompanham o grupo de cabos. O nome fica em pé nas elipses verticais e na horizontal nas demais, inclusive nas exportações.
+
 ## v3.0.91 — 2026-12-28
 
 - As portas nos cabos mostram (T) para trunk e (A) para acesso, em letra pequena, no mapa e nas exportações do desenho. Sem o modo informado pela coleta, a porta fica sem marca.
