@@ -1,3 +1,7 @@
+## v3.0.99 — 2026-12-30
+
+- Na lista de Roteamento, cada sessão começa com o nome do equipamento e a interface local. A segunda linha mostra o protocolo, o IP do vizinho e a VRF quando informados. A ficha mantém os endereços de origem e do vizinho em colunas separadas.
+
 ## v3.0.98 — 2026-12-30
 
 - Engenharia passa a ser o estilo inicial do mapa. O painel reúne Engenharia, Físico, Cartões, Lucidchart e Engenharia Visio. Cartões é o novo nome do antigo Padrão. Os projetos salvos mantêm o estilo original.

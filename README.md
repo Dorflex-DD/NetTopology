@@ -2,16 +2,14 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.98 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.98/NetTopology_v3.0.98_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.98/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.98)
+**[Baixar v3.0.99 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.99/NetTopology_v3.0.99_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.99/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.99)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-## Novidades da v3.0.98
+## Novidades da v3.0.99
 
-- **Estilos do mapa** — Engenharia é o estilo inicial. As outras opções são Físico, Cartões (antes Padrão), Lucidchart e Engenharia Visio. Projetos salvos mantêm o desenho original.
-- **Portas** — Os nomes e as marcas de trunk ou acesso têm espaço reservado nas etiquetas horizontais e verticais. Os IPs ficam separados das portas, inclusive nas exportações.
-- **Inventário** — Cada membro da pilha tem uma ficha com modelo, número de série, função e componentes identificados na coleta.
-- **Roteamento** — A lista destaca o protocolo, o vizinho e a VRF. O equipamento e a interface ficam na linha seguinte, com espaço para nomes longos.
+- **Roteamento** — A lista identifica primeiro o equipamento e a interface local. O protocolo, o IP do vizinho e a VRF aparecem abaixo. Selecione a sessão para comparar os IPs de origem e do vizinho.
+- **Mapa** — Consulte os endereços das interfaces em **Roteamento → Tabela de rotas → Conectadas**. Os nomes das portas ficam separados dos IPs no desenho.
 
 Em **Abrir coletas**, use **Comandos CLI** para escolher o fabricante e copiar os comandos. Feche a janela com **Esc** para voltar às localidades, aos arquivos e às salas que você já preencheu.
 
