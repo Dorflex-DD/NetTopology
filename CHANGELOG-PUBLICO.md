@@ -1,3 +1,10 @@
+## v3.0.96 — 2026-12-30
+
+- Arraste a janela pela barra de título e solte no topo do monitor para maximizar. Se afastar o ponteiro da borda antes de soltar, a janela continua no tamanho normal.
+- No mapa, as etiquetas mostram a porta e a indicação de trunk. Os cartões agrupam as portas por tipo. Consulte a velocidade de cada porta no inventário.
+- O desenho reserva espaço para as etiquetas, os grupos de portas e as curvas dos cabos. O contorno laranja identifica a ponta bloqueada pelo STP.
+- A leitura da coleta reconhece mais equipamentos de rede e subinterfaces. O minimapa mantém a preferência de cada projeto.
+
 ## v3.0.95 — 2026-12-29
 
 - A barra inferior do mapa ficou mais compacta. Zoom, Ajustar e Vizinhos continuam à mão. O seletor de localidades aparece quando há mais de uma localidade ou um filtro para desfazer.

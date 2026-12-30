@@ -2,11 +2,16 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.95 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.95/NetTopology_v3.0.95_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.95/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.95)
+**[Baixar v3.0.96 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.96/NetTopology_v3.0.96_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.96/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.96)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-> **Na v3.0.95** · A barra inferior do mapa reúne zoom, Ajustar e Vizinhos. A lateral concentra o estilo do desenho, Reorganizar e os editores de legenda e cabeçalho.
+## Novidades da v3.0.96
+
+- **Janela** — Arraste a barra de título até o topo do monitor e solte para maximizar.
+- **Mapa** — A etiqueta mostra a porta e o modo de operação. Em **Fa0/24 (T)**, o **(T)** indica trunk. O contorno laranja marca a ponta bloqueada pelo STP.
+- **Portas** — Os cartões agrupam as portas por tipo. Consulte as velocidades no inventário.
+- **Desenho** — As curvas dos cabos respeitam o espaço das etiquetas e dos grupos de portas. O minimapa mantém a preferência de cada projeto.
 
 Em **Abrir coletas**, use **Comandos CLI** para escolher o fabricante e copiar os comandos. Feche a janela com **Esc** para voltar às localidades, aos arquivos e às salas que você já preencheu.
 
@@ -219,7 +224,7 @@ Em **Mapa → Camadas da rede**, escolha a vista e abra **Detalhes das camadas**
 
 | Vista | Informações exibidas, conforme a coleta |
 | --- | --- |
-| **L1 + L2** | Cabos, portas e velocidades, VLANs, trunks, STP e EtherChannel. |
+| **L1 + L2** | Cabos, portas, VLANs, trunks, STP e EtherChannel. |
 | **L3** | Endereços IP, sub-redes, gateways e vizinhos de roteamento. |
 | **L1 + L2 + L3** | A rede física com as informações lógicas na mesma vista. |
 
