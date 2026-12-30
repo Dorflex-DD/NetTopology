@@ -1,3 +1,8 @@
+## v3.0.95 — 2026-12-29
+
+- A barra inferior do mapa ficou mais compacta. Zoom, Ajustar e Vizinhos continuam à mão. O seletor de localidades aparece quando há mais de uma localidade ou um filtro para desfazer.
+- Na lateral do mapa, use Organização para reorganizar os equipamentos e Estilo do mapa para mudar o desenho. Em Exibir, a seção Editar no mapa abre a legenda dos cabos e o cabeçalho.
+
 ## v3.0.94 — 2026-12-29
 
 - As etiquetas de portas mantêm o contorno ao afastar o mapa e ao selecionar cabos. No mapa vPC, as interfaces do peer-link e do keepalive aparecem contornadas nas duas pontas.
