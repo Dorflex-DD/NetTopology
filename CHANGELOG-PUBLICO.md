@@ -1,3 +1,10 @@
+## v3.0.97 — 2026-12-30
+
+- Arraste a barra de título até o topo para maximizar. Com o ajuste de janelas do Windows ativo, solte em uma lateral para ocupar metade da tela ou em um canto para ocupar um quarto.
+- O painel físico do inventário abre com todos os membros da pilha, um abaixo do outro. Selecione um membro para ver só as portas dele e use Todos para voltar à pilha completa.
+- Os rótulos das portas aproveitam a largura disponível e acompanham a escala do monitor para melhorar a nitidez.
+- A lista de módulos elimina repetições idênticas da coleta. O painel distingue encaixes vazios confirmados de portas sem informação sobre o meio físico.
+
 ## v3.0.96 — 2026-12-30
 
 - Arraste a janela pela barra de título e solte no topo do monitor para maximizar. Se afastar o ponteiro da borda antes de soltar, a janela continua no tamanho normal.
