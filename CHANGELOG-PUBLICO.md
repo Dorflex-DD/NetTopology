@@ -1,3 +1,9 @@
+## v3.0.94 — 2026-12-29
+
+- As etiquetas de portas mantêm o contorno ao afastar o mapa e ao selecionar cabos. No mapa vPC, as interfaces do peer-link e do keepalive aparecem contornadas nas duas pontas.
+- Os mapas usam novos ícones de rede e respeitam a escolha manual do ícone de cada equipamento. O estilo escolhido acompanha os desenhos de VPN, WAN, roteamento e vPC.
+- A organização automática mantém os pares vPC juntos e separa melhor os cabos, os grupos de portas e os port-channels. As lombadas ajudam a distinguir os cruzamentos.
+
 ## v3.0.93 — 2026-12-29
 
 - No estilo Engenharia Visio, as etiquetas das interfaces ficam centralizadas sobre os cabos horizontais e verticais. O fundo protege o nome da porta para facilitar a leitura no mapa e nas exportações.
