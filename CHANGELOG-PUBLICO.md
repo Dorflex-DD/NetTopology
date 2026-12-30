@@ -1,3 +1,10 @@
+## v3.0.98 — 2026-12-30
+
+- Engenharia passa a ser o estilo inicial do mapa. O painel reúne Engenharia, Físico, Cartões, Lucidchart e Engenharia Visio. Cartões é o novo nome do antigo Padrão. Os projetos salvos mantêm o estilo original.
+- As etiquetas mostram a interface e as marcas de trunk ou acesso, com espaço para o texto nas duas orientações. Os endereços IP ficam separados das portas no mapa e nas exportações.
+- No inventário, cada membro da pilha tem sua própria ficha com modelo, número de série, função e componentes disponíveis na coleta.
+- Em Roteamento, a lista mostra o protocolo, o vizinho e a VRF na primeira linha. O equipamento e a interface aparecem abaixo, com quebra de linha para nomes longos.
+
 ## v3.0.97 — 2026-12-30
 
 - Arraste a barra de título até o topo para maximizar. Com o ajuste de janelas do Windows ativo, solte em uma lateral para ocupar metade da tela ou em um canto para ocupar um quarto.
