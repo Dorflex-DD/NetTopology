@@ -1,3 +1,9 @@
+## v3.0.100 — 2026-12-31
+
+- O mesmo NetTopology.exe abre a janela do aplicativo e atende um cliente MCP em segundo plano. Use o argumento mcp para consultar equipamentos e enlaces, gerar mapas ou abrir projetos.
+- O comando draw recebe coletas diretamente e cria PDF, PNG, SVG, HTML, projeto e resumo em uma pasta nova.
+- O pacote traz o guia AGENTS.md. O MCP permite escolher as pastas de leitura e gravação e avisa quando duas coletas têm o mesmo nome.
+
 ## v3.0.99 — 2026-12-30
 
 - Na lista de Roteamento, cada sessão começa com o nome do equipamento e a interface local. A segunda linha mostra o protocolo, o IP do vizinho e a VRF quando informados. A ficha mantém os endereços de origem e do vizinho em colunas separadas.

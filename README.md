@@ -2,14 +2,37 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.99 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.99/NetTopology_v3.0.99_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.99/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.99)
+**[Baixar v3.0.100 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.100/NetTopology_v3.0.100_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.100/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.100)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-## Novidades da v3.0.99
+## Novidades da v3.0.100
 
-- **Roteamento** — A lista identifica primeiro o equipamento e a interface local. O protocolo, o IP do vizinho e a VRF aparecem abaixo. Selecione a sessão para comparar os IPs de origem e do vizinho.
-- **Mapa** — Consulte os endereços das interfaces em **Roteamento → Tabela de rotas → Conectadas**. Os nomes das portas ficam separados dos IPs no desenho.
+**Um único NetTopology para a tela e para o MCP.** Abra `NetTopology.exe` normalmente para trabalhar no mapa. Um cliente MCP pode iniciar esse mesmo arquivo em segundo plano para consultar coletas e gerar mapas. A janela aparece quando você solicita a abertura de um projeto.
+
+### Usar como ferramenta MCP
+
+1. Extraia o ZIP completo em uma pasta de confiança.
+2. No cliente, crie um servidor local chamado `nettopology`, selecione o transporte `stdio` e indique o caminho completo de `NetTopology.exe`. Use `mcp` como único argumento.
+3. Salve a [coleta de demonstração](docs/pares.txt) na Área de Trabalho. Peça ao agente para ler o arquivo e listar os equipamentos e as portas de cada enlace.
+
+| Ferramenta | Resultado |
+| --- | --- |
+| `ler_coleta` | Equipamentos, IPs e totais de uma coleta ou projeto |
+| `listar_enlaces` | Portas das duas pontas, protocolos e ligações estimadas |
+| `gerar_mapa` | PDF, PNG, SVG, HTML, projeto editável e resumo |
+| `abrir_projeto` | Projeto aberto na janela do NetTopology |
+
+O cliente troca mensagens com o programa pela entrada e pela saída padrão. O MCP começa com acesso à Área de Trabalho e permite configurar as pastas de leitura e gravação. Consulte o [guia para agentes](AGENTS.md) incluído no ZIP. O projeto gerado contém o texto das coletas. Verifique quais dados podem ser enviados ao cliente MCP.
+
+### Gerar o mapa pela linha de comando
+
+Na pasta do aplicativo, execute no PowerShell o exemplo abaixo. O arquivo `pares.txt` deve estar na Área de Trabalho e a pasta `Mapa-lab` precisa ser nova.
+
+```powershell
+$desktop = [Environment]::GetFolderPath('DesktopDirectory')
+.\NetTopology.exe draw "$desktop\pares.txt" --output "$desktop\Mapa-lab"
+```
 
 Em **Abrir coletas**, use **Comandos CLI** para escolher o fabricante e copiar os comandos. Feche a janela com **Esc** para voltar às localidades, aos arquivos e às salas que você já preencheu.
 
@@ -30,6 +53,8 @@ Em **Roteamento**, a saída de `get router info routing-table connected` mostra 
 No mapa físico e em **vPC → Cabos**, as lombadas indicam onde duas linhas se cruzam sem conexão. No vPC, clique no arco para selecionar o cabo de cima ou no centro para selecionar o de baixo.
 
 Em **VPN & WAN**, filtre por **RA**, **IPsec** ou **Roteamento**. O acesso remoto separa o pool configurado, os IPs atribuídos às sessões identificadas e as redes do split. Para o FortiGate, consulte os [comandos de coleta](docs/Coleta-FortiGate.txt) e colete com sessões ativas. A tabela de rotas reconhece também as redes conectadas de IOS e NX-OS.
+
+## Roteamento e inventário
 
 Em **Roteamento → Mapa**, o tracejado representa uma relação lógica. Quando os dois equipamentos observam as mesmas adjacências, compare os IPs nas linhas correspondentes dos balões L3. Clique em uma linha para abrir a ficha daquela ponta. A tabela e a planilha preservam cada observação.
 
