@@ -1,3 +1,19 @@
+## v3.0.102 — 2026-12-31
+
+- Os cartões dos mapas mostram o ícone e o nome. Dados técnicos ficam nas fichas e dicas, e as portas ficam nos cabos. Pontos de acesso estimados sem identificação ficam no diagnóstico.
+- Se o equipamento não tem tipo identificado, o mapa usa siglas do nome, como RO, SW, AP e SRV, para escolher um ícone. Escolhas manuais e identificação técnica têm prioridade.
+- Melhorias de Ligações usa a largura da janela para a prévia. O botão Editar abre e recolhe os controles sem perder as escolhas.
+- Os equipamentos e ícones mantêm a mesma escala nos quadros de ligações atuais e recomendadas. A caixa reserva espaço para o maior conteúdo do documento.
+- O quadro de trunks separa origem, porta de origem, porta de destino, destino e ação. As portas seguem a ordem física mesmo com tipos de cabo diferentes.
+- A Central de Exportação oferece PDF, Excel, Word, CSV, JSON, HTML, PNG, SVG, TIFF, Visio e draw.io para Melhorias. O Visio e o draw.io recebem cada página como imagem.
+- A análise preserva a velocidade em operação e mostra os trunks ativos mesmo quando nenhuma ligação precisa de aumento de velocidade.
+- As listas começam pelo núcleo da rede e agrupam as interfaces por equipamento, membro, slot e número de porta.
+- Melhorias de Ligações preserva os trunks em operação e procura vagas no próprio switch antes de propor um remanejamento.
+- O mapa físico organiza as ligações em linhas retas e separa a autoria do objetivo no cabeçalho. A ficha traz o modelo identificado pelo LLDP.
+- O zoom do mapa permite afastar além de 5% e ampliar além de 400%. Use Ctrl+0 para ajustar à janela.
+- O perfil Cisco IOS solicita a tabela e os detalhes do LLDP. A leitura identifica vizinhos sem porta local e orienta como completar a coleta.
+- O quadro de portas mostra a situação atual, os trunks que mudam, os que permanecem e os destinos livres. É possível incluir um equipamento apenas na lista.
+
 ## v3.0.101 — 2026-12-31
 
 - A nova aba Melhorias de Ligações reúne as ligações de hoje, as conexões recomendadas e a situação de cada porta. Use Sugerir para incluir as ligações abaixo de 1 Gb/s, ajuste os equipamentos e as portas, confira a prévia e salve o PDF. As escolhas ficam no projeto.

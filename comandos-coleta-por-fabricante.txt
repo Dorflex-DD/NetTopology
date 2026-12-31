@@ -37,6 +37,7 @@ show inventory
 show switch
 show interfaces transceiver
 show cdp neighbors detail
+show lldp neighbors
 show lldp neighbors detail
 show interfaces status
 show interfaces description
@@ -51,6 +52,8 @@ show ip interface brief
 show ip interface
 show ip route connected
 show ip route
+show ip vrf
+show ip route vrf *
 show ip ospf neighbor
 show ip bgp summary
 show ip bgp neighbors
@@ -113,6 +116,8 @@ show route-map
 show ip prefix-list
 show ip route direct
 show ip route
+show vrf
+show ip route vrf all
 show ip ospf neighbors
 show ip bgp summary
 show ip bgp neighbors
@@ -153,6 +158,7 @@ show object
 show object-group
 show access-list
 show nat detail
+show route
 
 
 Cisco IOS XR (ASR 9000, NCS, 8000)
@@ -179,6 +185,8 @@ show route summary
 show rpl active route-policy detail
 show rpl active prefix-set
 show crypto ipsec sa
+show vrf
+show route
 
 
 Cisco Business (CBS, SG com CLI)
@@ -201,6 +209,7 @@ show arp
 show spanning-tree
 show power inline
 show access-lists
+show ip route
 
 
 Arista EOS
@@ -239,6 +248,9 @@ show route-map
 show ip prefix-list
 show ip bgp neighbors
 show ip access-lists
+show vrf
+show ip route
+show ip route vrf all
 
 
 Dell OS10 (SmartFabric)
@@ -268,6 +280,8 @@ show spanning-tree
 show route-map
 show ip prefix-list
 show ip access-lists
+show ip vrf
+show ip route
 
 
 Dell OS9 (Force10, FTOS)
@@ -294,6 +308,7 @@ show spanning-tree
 show route-map
 show ip prefix-list
 show ip access-lists
+show ip route
 
 
 Dell OS6 (N-Series, N1524)
@@ -316,6 +331,7 @@ show arp
 show spanning-tree
 show power inline
 show ip access-lists
+show ip route
 
 
 FortiGate (com VDOM, colete os dados globais e os de cada VDOM separadamente)
@@ -366,6 +382,7 @@ diagnose sys sdwan advpn-session
 show system zone
 diagnose lldp rx neighbor summary
 diagnose lldp rx neighbor details
+get router info routing-table all
 
 
 FortiSwitch
@@ -380,6 +397,7 @@ diagnose stp instance list
 diagnose switch trunk list
 diagnose switch vlan list
 diagnose switch mac-address list
+get router info routing-table all
 
 
 Huawei (VRP e YunShan OS V600)
@@ -424,6 +442,8 @@ display ipsec sa | include Interface|Tunnel|tunnel|Flow|flow|address/port|sour a
 display route-policy
 display ip ip-prefix
 display acl all
+display ip vpn-instance
+display ip routing-table
 
 
 H3C / HPE Comware
@@ -458,6 +478,8 @@ display ipsec sa | include Interface|Tunnel|tunnel|Flow|flow|address/port|sour a
 display route-policy
 display ip ip-prefix
 display acl all
+display ip vpn-instance
+display ip routing-table
 
 
 Aruba AOS-CX
@@ -488,6 +510,8 @@ show spanning-tree detail
 show route-map
 show ip prefix-list
 show access-list
+show vrf
+show ip route all-vrfs
 
 
 Aruba / ProCurve (AOS-S)
@@ -516,6 +540,7 @@ show ip route summary
 show spanning-tree
 show access-list ports all
 show access-list
+show ip route
 
 
 Juniper (Junos)
@@ -547,6 +572,7 @@ show security ipsec security-associations detail | match "ID:|Local [Gg]ateway|R
 show bgp neighbor
 show policy
 show route instance
+show route
 
 
 Extreme (EXOS)
@@ -566,6 +592,8 @@ show iparp
 show vrrp
 show iproute summary
 show access-list
+show virtual-router
+show iproute
 
 
 Palo Alto (PAN-OS)
@@ -586,6 +614,7 @@ show vpn flow
 show global-protect-gateway statistics
 show running security-policy
 show running nat-policy
+show routing route
 
 
 MikroTik (RouterOS)
@@ -611,6 +640,8 @@ MikroTik (RouterOS)
 /ip firewall nat print detail without-paging
 /routing filter rule print detail without-paging
 /interface list member print detail without-paging
+/ip vrf print without-paging
+/ip route print detail without-paging
 
 
 Check Point (Gaia Clish)
@@ -621,3 +652,4 @@ show bgp peers
 show ospf neighbors
 show bgp routemap
 show ospf routemap
+show route all

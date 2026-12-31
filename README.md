@@ -2,21 +2,25 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.101 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.101/NetTopology_v3.0.101_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.101/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.101)
+**[Baixar v3.0.102 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.102/NetTopology_v3.0.102_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.102/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.102)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-## Novidades da v3.0.101
+## Novidades da v3.0.102
 
-**Aba Melhorias de Ligações.** Use Sugerir para incluir as ligações abaixo de 1 Gb/s, escolha os equipamentos e as portas e confira a prévia antes de salvar o PDF. As escolhas ficam no projeto.
+**Mapa com nome e ícone.** As portas ficam nos cabos. Consulte a ficha para ver endereço, modelo e dados técnicos. Quando a coleta não identifica o tipo, siglas como SW, RO, AP e SRV ajudam a escolher o ícone. A escolha manual tem prioridade. Indícios de pontos de acesso sem nome ficam no diagnóstico.
 
-**Documento de recomendação pronto em PDF.** O NetTopology monta em A3 as ligações de hoje, as conexões recomendadas e o padrão de portas de cada switch, com objetivo, legenda, tabela numerada e autoria. As recomendadas ficam só no documento e não alteram a coleta.
+![Ícones para roteador, switch, ponto de acesso, servidor, firewall, controladora, computador e telefone](docs/icones-equipamentos.png)
 
-- **Portas livres com preferência para SFP**: sem a porta definida, o NetTopology escolhe uma livre de 1 Gb/s ou mais e informa a situação de cada ponta.
-- **Painel como na frente do switch**: ímpares em cima, pares embaixo e SFP separadas à direita.
-- **Mapa**: ligações retas entre equipamentos frente a frente, quantidade de portas livres em cada equipamento e cor por ligação no botão direito do cabo.
+[Ver exemplo de ligações retas com quatro switches](docs/pares.png)
 
-O documento sai pela aba Melhorias de Ligações, pelo MCP ou pela linha de comando. Veja o formato do pedido no [guia para agentes](AGENTS.md).
+- **Ligações retas.** Em Engenharia ou Físico, abra Organização e escolha Ligações retas. Use o zoom para examinar as portas e Ctrl+0 para ajustar a folha à janela.
+- **Melhorias de Ligações.** Clique em Sugerir para verificar os enlaces abaixo de 1 Gb/s. A análise procura primeiro uma porta livre compatível no próprio switch. Clique em Editar para ajustar as pontas ou recolher o painel.
+- **Trunks.** Confira a situação atual por equipamento e por porta. A tabela mostra origem, as duas portas, destino e ação recomendada. As propostas ficam no documento e preservam a coleta.
+- **Exportar.** Salve o documento de melhorias em PDF, Excel, Word, CSV, JSON, HTML, PNG, SVG, TIFF, Visio ou draw.io. Nas duas últimas opções, cada página é uma imagem.
+- **Coleta Cisco IOS.** Inclua tanto `show lldp neighbors` quanto `show lldp neighbors detail`. A primeira saída ajuda a identificar a porta local quando ela falta na segunda.
+
+O mesmo executável gera o documento por MCP ou pela linha de comando. Consulte o [guia para agentes](AGENTS.md).
 
 ## MCP e linha de comando
 
@@ -96,7 +100,7 @@ Abra a [coleta fictícia](docs/vpn-wan.txt) e entre em **VPN & WAN**. O desenho 
 
 Para reproduzir o desenho abaixo, abra a [coleta de demonstração do Inventário VPN](docs/inventario-vpn.txt). Em **VPN & WAN**, abra **Filtros**, escolha **IPsec** e selecione **Por equipamento** em **Organização**. No primeiro desenho, o firewall FG-01 tem dois túneis ativos e um de backup inativo. Compare **Origem** e **Destino** nas duas pontas de cada conexão.
 
-[![Exemplo fictício de três túneis do FG-01 com portas, IPs de origem e destino, BGP e AS](docs/vpn-ipsec-pontas.png)](docs/vpn-ipsec-pontas.png)
+[Exemplo de versão anterior · Exemplo fictício de três túneis do FG-01 com portas, IPs de origem e destino, BGP e AS](docs/vpn-ipsec-pontas.png)
 
 ### Mapa e navegação
 
@@ -112,7 +116,7 @@ Abra a [coleta de demonstração](docs/inventario-vpn.txt) e clique em **VPN & W
 
 Leia uma linha por vez. À esquerda ficam o equipamento, a interface e o IP da filial. No topo de cada coluna ficam a WAN e o IP do HUB. O cruzamento mostra o nome do túnel e o estado observado na coleta.
 
-[![Exemplo de pares com duas WANs no HUB e três conexões](docs/pares-ipsec.png)](docs/pares-ipsec.png)
+[Exemplo de versão anterior · Exemplo de pares com duas WANs no HUB e três conexões](docs/pares-ipsec.png)
 
 Um traço indica que a coleta não confirmou aquele par. Se houver dúvida sobre a WAN, a conexão aparece em uma página separada. Use as setas para ver as próximas páginas. Na faixa de comandos, escolha **Esta página** ou **Todas as páginas** para exportar o resultado filtrado. Em Excel, a coluna **Observado em** indica qual equipamento forneceu o nome e o estado do túnel.
 
@@ -120,7 +124,7 @@ Um traço indica que a coleta não confirmou aquele par. Se houver dúvida sobre
 
 Abra o [exemplo com 15 tipos de registro](docs/inventario-vpn.txt) e selecione **Inventário VPN** na barra superior. A tabela abre em **Tudo junto**, com VPNs, acessos remotos, HA, SD-WAN, vizinhos de roteamento e rotas. O total conta registros de todos esses tipos. Em **Filtros → Tipo**, escolha **IPsec** para contar só os túneis IPsec. O botão à direita de **Estado** amplia a tabela. Clique nele de novo ou dê dois cliques em uma linha para voltar à ficha.
 
-[![Inventário VPN com lista de conexões, as duas pontas de Lisboa-A e redes por origem](docs/inventario-vpn.png)](docs/inventario-vpn.png)
+[Exemplo de versão anterior · Inventário VPN com lista de conexões, as duas pontas de Lisboa-A e redes por origem](docs/inventario-vpn.png)
 
 O exemplo tem **27 registros**. São seis túneis IPsec, três serviços de acesso remoto, IKE, ADVPN, DMVPN, HA, SD-WAN e seu membro, cinco sessões ou vizinhos de roteamento e sete registros de rotas. Escolha **Por tipo** para conferir cada grupo.
 
@@ -161,7 +165,7 @@ Recebidas podem sofrer filtros. Anunciadas não comprovam aceitação pelo parce
 
 Abra a [coleta fictícia com duas sessões BGP](docs/bgp-id.txt) em **VPN & WAN**. O app mostra o roteamento diretamente quando há somente dados de roteamento. Em coletas mistas, selecione **Roteamento** em **Organização** ou **Tudo junto** para incluir os túneis.
 
-[![Duas sessões BGP com IP, AS e Router ID. A primeira está ativa e mostra 12 redes enviadas e 12 recebidas.](docs/roteamento-bgp.png)](docs/roteamento-bgp.png)
+[Exemplo de versão anterior · Duas sessões BGP com IP, AS e Router ID. A primeira está ativa e mostra 12 redes enviadas e 12 recebidas.](docs/roteamento-bgp.png)
 
 Neste exemplo, o FG-01 enviou 12 redes e recebeu 12 do primeiro vizinho. A tabela local confirma duas redes com esse próximo salto. Para conferir quais são, abra **Ver ficha** e depois **Ver tabela local**. Na segunda sessão, o estado é **DOWN** e a coleta não trouxe as listas de redes.
 
@@ -213,13 +217,13 @@ Em **Equipamentos**, marque as linhas desejadas ou use **Marcar visíveis**. A s
 - **Lista única** reúne as linhas em uma tabela. CSV e JSON sempre usam esse formato.
 - **Excel e PDF · Por equipamento** gera uma aba ou uma página para cada equipamento escolhido.
 
-Em **Enlaces**, clique na linha para destacá-la. A tabela agrupa por nome e ordena as portas. Quando só uma ponta foi coletada, ela aparece à esquerda. As colunas **MAC A** e **MAC B** ficam vazias quando a coleta não identifica o endereço da interface.
+Em **Enlaces**, clique na linha para destacá-la. A tabela segue a hierarquia da rede e ordena as interfaces de cada equipamento. Quando só uma ponta foi coletada, ela aparece à esquerda. As colunas **MAC A** e **MAC B** ficam vazias quando a coleta não identifica o endereço da interface.
 
 O botão no canto superior direito do mapa abre o **Inspetor de Rede**. Selecionar um equipamento mantém o painel como você deixou.
 
 ## Cabeçalho e rodapé
 
-O rodapé mostra o nome preenchido, inclusive o padrão. Apague o texto para ocultá-lo. No primeiro preenchimento, confira o autor sugerido e a revisão inicial **1.0**. O botão **Usar nome do usuário** preenche o autor com o nome de exibição do Windows ou, quando indisponível, o login da conta. A legenda começa ligada em novos mapas. Projetos salvos mantêm a escolha de exibição.
+O rodapé mostra o nome preenchido, inclusive o padrão. Apague o texto para ocultá-lo. No primeiro preenchimento, confira o autor sugerido e a versão inicial **1.0**. O botão **Usar nome do usuário** preenche o autor com o nome de exibição do Windows ou, quando indisponível, o login da conta. A legenda começa ligada em novos mapas. Projetos salvos mantêm a escolha de exibição.
 
 Em **Abrir coletas**, confira os nomes sob cada localidade. Use **Adicionar arquivos** para manter os anteriores. O × de cada arquivo retira apenas aquele item da seleção.
 
@@ -245,7 +249,7 @@ Em **Mapa → Cabeçalho**, preencha o título e os dados de identificação. A 
 2. Salve a [coleta de demonstração em TXT](https://raw.githubusercontent.com/Dorflex-DD/NetTopology/main/docs/pares.txt). Clique em **Abrir**, depois em **Selecionar arquivos**. Escolha o TXT e clique em **Montar topologia**.
 3. Em **Mapa**, selecione **Engenharia**, **Automático** e **L1 + L2 + L3**. O exemplo usa quatro switches fictícios e funciona sem acessar equipamentos de rede.
 
-[![Mapa de Engenharia com dois pares de switches, um grupo HSRP e um grupo VRRP](docs/pares.png)](docs/pares.png)
+[Ver o mapa dos dois pares de switches da demonstração](docs/pares.png)
 
 Clique no mapa para ampliar. Neste exemplo, as linhas contínuas representam os enlaces físicos. As tracejadas ligam cada par ao seu IP virtual. A tabela mostra o papel e a prioridade de cada switch no momento da coleta.
 
@@ -264,7 +268,7 @@ Em **Mapa → Camadas da rede**, escolha a vista e abra **Detalhes das camadas**
 | **L3** | Endereços IP, sub-redes, gateways e vizinhos de roteamento. |
 | **L1 + L2 + L3** | A rede física com as informações lógicas na mesma vista. |
 
-[![Seleção das três camadas em uma rede de demonstração com HSRP e VRRP](docs/camadas.png)](docs/camadas.png)
+[Exemplo de versão anterior · Seleção das três camadas em uma rede de demonstração com HSRP e VRRP](docs/camadas.png)
 
 Em **Mapa → Cabeçalho**, altere **Nome no rodapé do mapa e nos PDFs** e clique em **Aplicar no mapa**. Se apagar o nome, as contagens permanecem. Use **Restaurar padrão** para voltar a exibir NetTopology. Salve o projeto com **Ctrl+S** para manter a escolha.
 
@@ -274,7 +278,7 @@ Em **Mapa → Cabeçalho**, altere **Nome no rodapé do mapa e nos PDFs** e cliq
 2. Em **Organização**, selecione **Barramentos**. A barra reúne as portas de um mesmo equipamento. Leia o nome na extremidade da barra e siga o cabo até a porta do vizinho.
 3. Para identificar o circuito, clique com o botão direito no roteador WAN e escolha **Anotação…**. Uma linha como `WAN: Operadora A | LAB-A-01 | 200 Mbps` identifica a operadora, o circuito e a velocidade.
 
-[![Mapa fictício com duas operadoras, CORE-01, firewalls e switches de acesso](docs/barramentos.png)](docs/barramentos.png)
+[Exemplo de versão anterior · Mapa fictício com duas operadoras, CORE-01, firewalls e switches de acesso](docs/barramentos.png)
 
 No exemplo, siga o cabo de **Gi1/1/1** na barra de acesso do **CORE-01** até **Gi1/0/25** no **SW-05**. As 16 ligações têm as duas portas identificadas. Em uma coleta real, o mapa exibe as portas que os equipamentos informaram.
 
