@@ -1,3 +1,14 @@
+## v3.0.101 — 2026-12-31
+
+- A nova aba Melhorias de Ligações reúne as ligações de hoje, as conexões recomendadas e a situação de cada porta. Use Sugerir para incluir as ligações abaixo de 1 Gb/s, ajuste os equipamentos e as portas, confira a prévia e salve o PDF. As escolhas ficam no projeto.
+- O NetTopology monta um documento em PDF A3 com as ligações de hoje, as conexões recomendadas e o padrão de portas. Cada quadro tem objetivo, legenda, tabela numerada e o bloco de autoria. As conexões recomendadas ficam só no documento e não alteram a coleta. Também disponível em gerar_mapa e em draw --stdin.
+- Na conexão recomendada sem porta definida, o NetTopology escolhe uma porta livre de 1 Gb/s ou mais, com preferência para as SFP. A tabela informa se a porta está livre, desativada, em uso ou se outra mudança a libera.
+- O painel do documento mostra as portas em duas fileiras, ímpares em cima e pares embaixo, com as SFP separadas à direita e os trunks fora do padrão destacados.
+- No documento, os equipamentos ficam em uma grade para as ligações saírem retas, com a porta nas duas pontas. Quando a porta SFP está vazia, a tabela pede o módulo e a velocidade.
+- As ligações entre equipamentos frente a frente ficam retas no mapa.
+- Clique com o botão direito em um cabo para escolher a cor da ligação. A cor vale na tela, na legenda, no projeto e nas exportações.
+- O equipamento mostra no mapa quantas portas estão livres. A nova ferramenta listar_portas informa as portas livres, em uso e desativadas.
+
 ## v3.0.100 — 2026-12-31
 
 - O mesmo NetTopology.exe abre a janela do aplicativo e atende um cliente MCP em segundo plano. Use o argumento mcp para consultar equipamentos e enlaces, gerar mapas ou abrir projetos.

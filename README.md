@@ -2,11 +2,23 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.100 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.100/NetTopology_v3.0.100_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.100/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.100)
+**[Baixar v3.0.101 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.101/NetTopology_v3.0.101_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.101/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.101)
 
 [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-## Novidades da v3.0.100
+## Novidades da v3.0.101
+
+**Aba Melhorias de Ligações.** Use Sugerir para incluir as ligações abaixo de 1 Gb/s, escolha os equipamentos e as portas e confira a prévia antes de salvar o PDF. As escolhas ficam no projeto.
+
+**Documento de recomendação pronto em PDF.** O NetTopology monta em A3 as ligações de hoje, as conexões recomendadas e o padrão de portas de cada switch, com objetivo, legenda, tabela numerada e autoria. As recomendadas ficam só no documento e não alteram a coleta.
+
+- **Portas livres com preferência para SFP**: sem a porta definida, o NetTopology escolhe uma livre de 1 Gb/s ou mais e informa a situação de cada ponta.
+- **Painel como na frente do switch**: ímpares em cima, pares embaixo e SFP separadas à direita.
+- **Mapa**: ligações retas entre equipamentos frente a frente, quantidade de portas livres em cada equipamento e cor por ligação no botão direito do cabo.
+
+O documento sai pela aba Melhorias de Ligações, pelo MCP ou pela linha de comando. Veja o formato do pedido no [guia para agentes](AGENTS.md).
+
+## MCP e linha de comando
 
 **Um único NetTopology para a tela e para o MCP.** Abra `NetTopology.exe` normalmente para trabalhar no mapa. Um cliente MCP pode iniciar esse mesmo arquivo em segundo plano para consultar coletas e gerar mapas. A janela aparece quando você solicita a abertura de um projeto.
 
@@ -20,7 +32,8 @@
 | --- | --- |
 | `ler_coleta` | Equipamentos, IPs e totais de uma coleta ou projeto |
 | `listar_enlaces` | Portas das duas pontas, protocolos e ligações estimadas |
-| `gerar_mapa` | PDF, PNG, SVG, HTML, projeto editável e resumo |
+| `listar_portas` | Portas livres, em uso e desativadas de cada switch |
+| `gerar_mapa` | PDF, PNG, SVG, HTML, projeto editável, resumo e documento de recomendação |
 | `abrir_projeto` | Projeto aberto na janela do NetTopology |
 
 O cliente troca mensagens com o programa pela entrada e pela saída padrão. O MCP começa com acesso à Área de Trabalho e permite configurar as pastas de leitura e gravação. Consulte o [guia para agentes](AGENTS.md) incluído no ZIP. O projeto gerado contém o texto das coletas. Verifique quais dados podem ser enviados ao cliente MCP.
