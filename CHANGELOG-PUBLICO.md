@@ -1,3 +1,40 @@
+## v3.0.108 — 2027-01-01
+
+- Em Melhorias de Ligações, abra Redundância para comparar a rede atual com a proposta em X. Confira se cada acesso chega a duas distribuições diferentes e cada distribuição a dois cores.
+- Simule a perda de um switch ou cabo para ver quais acessos mantêm um caminho até o core. Uma pilha conta como um destino, mesmo com vários cabos.
+- Nos pares vPC identificados, o desenho mostra o domínio e o agregado de portas. O cabo de keepalive aparece na tabela como controle e fica fora dos caminhos de dados.
+- Veja as portas sugeridas nas duas pontas. Os cabos em azul entram na simulação e as ligações em laranja ficam pendentes de definição.
+- A opção Gigabit procura portas livres nos mesmos equipamentos para as ligações abaixo de 1 Gb/s. Quando falta capacidade, o relatório indica quantas portas são necessárias.
+- Escolha Cascata ou Estrela e os dados dos equipamentos. Gere o relatório pela janela ou pelo MCP integrado ao aplicativo.
+
+## v3.0.107 — 2027-01-01
+
+- Melhorias de Ligações mostra o que fazer em cada ponta de uma ligação lenta. Se só uma ponta tem porta Gigabit livre, ela aparece como candidata até a outra ponta estar pronta.
+- Quando faltam portas, a proposta indica quantas faltam e quantas conexões Gigabit o switch substituto deve atender, mantendo os vizinhos e as fibras em uso.
+- A cascata alinha os equipamentos em colunas. As portas acompanham os cabos com texto regular e fundo branco por padrão.
+
+## v3.0.106 — 2027-01-01
+
+- O desenho de Melhorias pode mostrar cada membro da pilha lado a lado, etiquetas preenchidas com a cor da ligação e a legenda grande acima do desenho. Os desenhos atuais continuam iguais quando essas opções não são pedidas.
+- A ligação de hoje e a ligação proposta aparecem juntas, com cores próprias. O quadro de portas pinta também a porta proposta de uma ligação nova.
+
+## v3.0.105 — 2027-01-01
+
+- Melhorias de Ligações abre em cascata e oferece a opção Estrela em Dados do documento. O projeto guarda a escolha para a próxima abertura.
+- As portas acompanham a direção dos cabos na tela e nas exportações. O estudo Gigabit distingue os cabos em análise, as ligações existentes de referência e os casos ainda sem uma troca definida.
+
+## v3.0.104 — 2027-01-01
+
+- A consulta de ligações do MCP pode estudar uma segunda conexão por outro vizinho, sem remover o cabo de 100 Mb/s. Mostra as portas, a ligação de apoio e o que ainda precisa ser verificado.
+- O estudo identifica os membros de uma pilha pelo inventário, sinaliza portas disputadas com o plano Gigabit e compara os caminhos físicos ao retirar um cabo ou um vizinho.
+
+## v3.0.103 — 2027-01-01
+
+- Melhorias de Ligações mantém os dois equipamentos do cabo ao sugerir portas Gigabit. Mostra onde há uma vaga compatível, onde falta capacidade e onde as duas portas já suportam a velocidade.
+- As caixas de Melhorias mostram nome, modelo e número de série por padrão, inclusive por membro de uma pilha. É possível escolher os campos, incluir IP ou versão e guardar a seleção no projeto.
+- O MCP permite gerar apenas o documento de Melhorias ou escolher os formatos do mapa. A leitura de projetos e a organização dos cabos aproveitam os cálculos já feitos.
+- A leitura do inventário reconhece o número de série e a versão em mais formatos de saída de switches Dell.
+
 ## v3.0.102 — 2026-12-31
 
 - Os cartões dos mapas mostram o ícone e o nome. Dados técnicos ficam nas fichas e dicas, e as portas ficam nos cabos. Pontos de acesso estimados sem identificação ficam no diagnóstico.
