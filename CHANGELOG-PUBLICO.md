@@ -1,3 +1,9 @@
+## v3.0.109 — 2027-01-01
+
+- Veja a porta física nas duas pontas de cada cabo no desenho de redundância. O contorno acompanha a cor do cabo.
+- Confira os cabos paralelos de cada par vPC, o grupo de portas e o enlace de controle em linhas separadas.
+- Abra a vista ampliada do desenho em X no aplicativo ou no relatório exportado pelo MCP.
+
 ## v3.0.108 — 2027-01-01
 
 - Em Melhorias de Ligações, abra Redundância para comparar a rede atual com a proposta em X. Confira se cada acesso chega a duas distribuições diferentes e cada distribuição a dois cores.

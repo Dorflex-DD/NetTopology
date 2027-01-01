@@ -2,32 +2,31 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.108 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.108/NetTopology_v3.0.108_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.108/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.108)
+**[Baixar v3.0.109 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.109/NetTopology_v3.0.109_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.109/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.109)
 
-[Baixar pelo GitLab](https://gitlab.com/fabioffg/NetTopology/-/releases/v3.0.108/downloads/NetTopology_v3.0.108_executavel_sem-runtime.zip) · [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
+[Baixar pelo GitLab](https://gitlab.com/fabioffg/NetTopology/-/releases/v3.0.109/downloads/NetTopology_v3.0.109_executavel_sem-runtime.zip) · [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-## Novidades da v3.0.108
+## Novidades da v3.0.109
 
-Em **Melhorias de Ligações**, escolha o que quer resolver na rede.
+Em **Melhorias de Ligações → Redundância**, cada cabo mostra a porta física junto ao equipamento de origem e ao de destino. O contorno da etiqueta acompanha a cor do cabo. O texto fica na horizontal, com fundo branco.
 
-| Objetivo | Opção | O que conferir |
-| --- | --- | --- |
-| Passar uma ligação de 100 Mb/s para 1 Gb/s | **Gigabit** | As portas livres no próprio switch, a capacidade das duas pontas e os módulos necessários. Os vizinhos continuam os mesmos. |
-| Manter um caminho se um equipamento ou cabo falhar | **Redundância** | Os destinos distintos em cada camada, as ligações que faltam e os acessos que continuam com caminho até o core. |
+[Ver as portas ampliadas na folha 2](docs/portas-fisicas.png) · [Comparar a rede atual e a proposta](docs/exemplo-redundancia.png) · [Usar pelo MCP](AGENTS.md)
 
-![Tela de Melhorias de Ligações com a rede de laboratório antes e depois da proposta em X](docs/redundancia-em-x.png)
+- **Cabos em paralelo.** Em um par vPC, confira o domínio na caixa de cada switch. Cada cabo do agregado aparece em uma linha, com as portas nas duas pontas e o nome do Port-Channel (Po) no centro.
+- **Controle.** O keepalive dedicado aparece em marrom pontilhado. Ele fica fora do cálculo dos caminhos de dados.
+- **Simulação de falha.** Em **Editar → Simular uma falha**, escolha um switch ou cabo. Confira quais acessos ainda chegam ao core. A seleção muda a prévia e o relatório exportado avalia todas as falhas individuais.
 
-### Como ler o X
+![Rede de laboratório no NetTopology com as portas dos cabos atuais e propostos](docs/redundancia-em-x.png)
 
-Na rede de demonstração, cada switch de acesso chega a uma única distribuição. A proposta acrescenta os cabos azuis para levar cada acesso às duas distribuições e cada distribuição aos dois cores. O cruzamento no centro do X não une os cabos.
+### Como ler o desenho em X
 
-1. Abra **Redundância → Editar** e confira o papel e os destinos de cada switch. Dois cabos no mesmo vizinho contam como um destino. Uma pilha também conta como um destino.
-2. Retire um switch ou cabo da simulação. Compare os acessos com caminho físico e os que só precisam subir de camada. Em pares vPC identificados, o desenho mostra o domínio e o agregado. O keepalive dedicado serve ao controle e fica fora dos caminhos de dados.
-3. Confira a tabela de portas antes de implantar. Verde indica ligação existente e azul tracejado indica cabo proposto com portas identificadas. O laranja indica uma pendência e fica fora do cálculo. Valide VLANs, STP, roteamento, módulos e trajetos no local.
+Cada switch de acesso do exemplo tem um cabo verde até uma distribuição. A proposta acrescenta um cabo azul tracejado até a outra distribuição. O mesmo princípio liga as distribuições aos dois cores. O cruzamento no centro do X não representa uma conexão.
 
-[Ver o relatório de demonstração](docs/exemplo-redundancia.png) · [Consultar o guia do MCP](AGENTS.md)
+1. Na **folha 1**, compare a rede atual com a proposta e confira os papéis e destinos dos switches. Uma pilha conta como um único destino.
+2. Na **folha 2**, siga o cabo azul de **ACESSO-1 · Gi1/0/1** até **DIST-2 · Gi1/0/3**. Antes de instalar, confirme se as duas portas estão disponíveis e se os módulos, as VLANs e a configuração são compatíveis.
+3. Quando faltam informações para indicar as duas portas, a ligação pendente aparece em laranja e fica fora da simulação.
 
-### Outras melhorias
+### Gigabit, exportação e MCP
 
 - Em **Gigabit**, quando falta capacidade, confira quantas portas são necessárias. Você pode escolher **Cascata** ou **Estrela** e definir quais dados aparecem nas caixas. A seleção inicial inclui nome, modelo e número de série.
 - Exporte Melhorias em PDF, Excel, Word, CSV, JSON, HTML, PNG, SVG, TIFF, Visio ou draw.io. No Visio e no draw.io, cada página é uma imagem.
