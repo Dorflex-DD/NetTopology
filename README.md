@@ -2,21 +2,36 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.109 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.109/NetTopology_v3.0.109_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.109/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.109)
+**[Baixar v3.0.111 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.111/NetTopology_v3.0.111_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.111/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.111)
 
-[Baixar pelo GitLab](https://gitlab.com/fabioffg/NetTopology/-/releases/v3.0.109/downloads/NetTopology_v3.0.109_executavel_sem-runtime.zip) · [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
+[Baixar pelo GitLab](https://gitlab.com/fabioffg/NetTopology/-/releases/v3.0.111/downloads/NetTopology_v3.0.111_executavel_sem-runtime.zip) · [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-## Novidades da v3.0.109
+## Novidades da v3.0.111
 
-Em **Melhorias de Ligações → Redundância**, cada cabo mostra a porta física junto ao equipamento de origem e ao de destino. O contorno da etiqueta acompanha a cor do cabo. O texto fica na horizontal, com fundo branco.
+### Quando trocar de porta para chegar a 1 Gb/s
 
-[Ver as portas ampliadas na folha 2](docs/portas-fisicas.png) · [Comparar a rede atual e a proposta](docs/exemplo-redundancia.png) · [Usar pelo MCP](AGENTS.md)
+Em **Melhorias de Ligações → Gigabit**, o contorno de cada porta mostra o que a coleta permite concluir. Nos dois cabos do laboratório, as duas pontas registraram 100 Mb/s. Só um deles precisa mudar de porta.
+
+| [Ligações de hoje](docs/gigabit-hoje.png) | [Conexões recomendadas](docs/gigabit-proposta.png) |
+| --- | --- |
+| [![Duas portas Gigabit em âmbar no primeiro cabo. No segundo, uma Gigabit verde e uma FastEthernet vermelha.](docs/gigabit-hoje.png)](docs/gigabit-hoje.png) | [![O cabo 1 mantém as portas. No cabo 2, a conexão do ACESSO-2 passa de Fa0/24 para Gi0/1.](docs/gigabit-proposta.png)](docs/gigabit-proposta.png) |
+
+- **Cabo 1, duas portas em âmbar.** DIST-1 e ACESSO-1 já têm portas Gigabit. Mantenha as duas portas e confira o cabo, os erros de interface e a negociação.
+- **Cabo 2, uma porta verde e outra vermelha.** Mantenha Gi1/0/2 em DIST-2. Em ACESSO-2, a Fa0/24 é limitada a 100 Mb/s. O relatório sugere Gi0/1, livre na coleta. Confirme a disponibilidade e a configuração antes da troca.
+
+O estudo de Gigabit mantém os mesmos vizinhos. Se faltar uma porta compatível, o relatório mostra a capacidade necessária. Ao reabrir um estudo sem trocas, você pode consultar o painel de trunks.
+
+### Stack e redundância
+
+No desenho abaixo, **CORE-1** tem dois chassis. Cada um exibe o próprio modelo e, logo abaixo, o número de série coletado. Os dois formam um único destino lógico. Em um par vPC, cada switch continua sendo um destino distinto.
+
+[Ampliar as portas físicas](docs/portas-fisicas.png) · [Comparar a rede atual e a proposta em X](docs/exemplo-redundancia.png) · [Guia do MCP](AGENTS.md)
 
 - **Cabos em paralelo.** Em um par vPC, confira o domínio na caixa de cada switch. Cada cabo do agregado aparece em uma linha, com as portas nas duas pontas e o nome do Port-Channel (Po) no centro.
 - **Controle.** O keepalive dedicado aparece em marrom pontilhado. Ele fica fora do cálculo dos caminhos de dados.
 - **Simulação de falha.** Em **Editar → Simular uma falha**, escolha um switch ou cabo. Confira quais acessos ainda chegam ao core. A seleção muda a prévia e o relatório exportado avalia todas as falhas individuais.
 
-![Rede de laboratório no NetTopology com as portas dos cabos atuais e propostos](docs/redundancia-em-x.png)
+![NetTopology 3.0.111 com o core em stack e as portas físicas do laboratório](docs/redundancia-em-x.png)
 
 ### Como ler o desenho em X
 
@@ -26,17 +41,21 @@ Cada switch de acesso do exemplo tem um cabo verde até uma distribuição. A pr
 2. Na **folha 2**, siga o cabo azul de **ACESSO-1 · Gi1/0/1** até **DIST-2 · Gi1/0/3**. Antes de instalar, confirme se as duas portas estão disponíveis e se os módulos, as VLANs e a configuração são compatíveis.
 3. Quando faltam informações para indicar as duas portas, a ligação pendente aparece em laranja e fica fora da simulação.
 
-### Gigabit, exportação e MCP
+### Como exportar o estudo
 
 - Em **Gigabit**, quando falta capacidade, confira quantas portas são necessárias. Você pode escolher **Cascata** ou **Estrela** e definir quais dados aparecem nas caixas. A seleção inicial inclui nome, modelo e número de série.
 - Exporte Melhorias em PDF, Excel, Word, CSV, JSON, HTML, PNG, SVG, TIFF, Visio ou draw.io. No Visio e no draw.io, cada página é uma imagem.
-- O mesmo executável atende ao MCP. Use `listar_enlaces` com `redundancia` igual a `true` para consultar a rede. Em `gerar_mapa`, use `somenteDocumento` igual a `true` e `documento.sugerir` igual a `redundancia` ou `gigabit`.
 
 ## MCP e linha de comando
 
 **Um único NetTopology para a tela e para o MCP.** Abra `NetTopology.exe` normalmente para trabalhar no mapa. Um cliente MCP pode iniciar esse mesmo arquivo em segundo plano para consultar coletas e gerar mapas. A janela aparece quando você solicita a abertura de um projeto.
 
 ### Usar como ferramenta MCP
+
+O guia de uso acompanha o ZIP e também está disponível no recurso `nettopology://guia/uso`. Se a sessão estava aberta antes da atualização, reconecte o servidor e atualize a lista de ferramentas.
+
+- Para localizar candidatas a melhoria, use `listar_enlaces` com `somenteLentas` igual a `true`. Confira a taxa coletada e a capacidade de cada ponta. O campo `evidenciaVelocidade` indica se as duas leituras coincidem, se veio só uma, se divergem ou se faltam dados.
+- Para gerar só o relatório desejado, use `gerar_mapa` com `somenteDocumento` igual a `true`. Em `documento.sugerir`, escolha `gigabit` para avaliar as portas ou `redundancia` para simular outro caminho. Faça um pedido por estudo.
 
 1. Extraia o ZIP completo em uma pasta de confiança.
 2. No cliente, crie um servidor local chamado `nettopology`, selecione o transporte `stdio` e indique o caminho completo de `NetTopology.exe`. Use `mcp` como único argumento.
@@ -45,8 +64,8 @@ Cada switch de acesso do exemplo tem um cabo verde até uma distribuição. A pr
 | Ferramenta | Resultado |
 | --- | --- |
 | `ler_coleta` | Equipamentos, IPs e totais de uma coleta ou projeto |
-| `listar_enlaces` | Portas das duas pontas, protocolos e ligações estimadas |
-| `listar_portas` | Portas livres, em uso e desativadas de cada switch |
+| `listar_enlaces` | Portas, velocidades, capacidades, protocolos e evidência de cada ligação |
+| `listar_portas` | Portas por chassi, livres, em uso e desativadas |
 | `gerar_mapa` | PDF, PNG, SVG, HTML, projeto editável, resumo e documento de recomendação |
 | `abrir_projeto` | Projeto aberto na janela do NetTopology |
 

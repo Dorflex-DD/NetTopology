@@ -2,6 +2,52 @@
 
 Quando o usuário pedir para usar este aplicativo como MCP, procure o servidor `nettopology` no cliente atual e use os nomes e os argumentos anunciados por ele. Alguns clientes exibem o prefixo `mcp__nettopology__`. Se o usuário indicou o arquivo e a tarefa, execute a operação adequada.
 
+## Comece pelo pedido da pessoa
+
+O servidor entrega as regras essenciais ao iniciar. Este guia também está disponível no próprio MCP, no recurso `nettopology://guia/uso`. Se a sessão já estava aberta durante uma atualização, confira a versão em `serverInfo.version` e a presença de `somenteLentas` em `listar_enlaces`. Se faltar esse campo, reconecte o servidor e atualize a lista de ferramentas. Use os argumentos anunciados pela sessão.
+
+1. Use o projeto indicado ou as coletas da mesma rede e da mesma base. Separe redes e datas em pedidos e pastas diferentes. Não mescle arquivos com base apenas na semelhança dos nomes. Se a origem estiver ambígua, confirme qual usar.
+2. Escolha uma das operações abaixo. Para um PDF, faça uma chamada a `gerar_mapa` por estudo. Use a mesma sessão nas consultas seguintes. Dispense a leitura integral dos TXT e a exportação de todos os formatos quando o pedido for só um PDF.
+3. Confira se a resposta contém erro, quais arquivos foram gravados e se há avisos. Abra as folhas para verificar as portas das duas pontas, seriais, legendas, cortes e sobreposições. Se a pessoa pediu o resultado limpo, entregue o PDF original, sem régua, setas de revisão ou comentários externos.
+4. Responda com o caminho do resultado, o que a coleta comprova e o que continua pendente. Diferencie número de cabos, portas, switches, ações e simulações. A ferramenta desenha e analisa os dados fornecidos. Ela não executa a mudança na rede.
+
+### Atalhos para o agente
+
+Troque os caminhos de exemplo por caminhos absolutos autorizados. Use uma pasta de saída que ainda não existe. Cada linha de JSON abaixo é um pedido independente.
+
+**“Desenhe a rede como está”** pede o mapa físico. Para o PDF, use `gerar_mapa`. Preserve o arranjo salvo e entregue `mapa.pdf`.
+
+```json
+{"projeto":"C:\\Users\\usuario\\Desktop\\Estudo.topologia","saida":"C:\\Users\\usuario\\Desktop\\Mapa-atual","formatosMapa":["pdf"]}
+```
+
+**“Quais cabos estão a 100?”** pede uma consulta. Use `listar_enlaces` e procure `mbpsHoje` igual a 100. Confira a evidência antes de afirmar que as duas pontas informaram a taxa. O filtro traz os candidatos a melhoria, inclusive outras taxas abaixo de 1 Gb/s e portas limitadas sem medição. Para auditar todas as leituras, inclusive divergências, omita o filtro.
+
+```json
+{"projeto":"C:\\Users\\usuario\\Desktop\\Estudo.topologia","somenteLentas":true}
+```
+
+**“Passe as ligações de 100 para Gigabit”** pede manter os dois vizinhos e avaliar as portas. Use `gerar_mapa` e entregue `documento.pdf`.
+
+```json
+{"projeto":"C:\\Users\\usuario\\Desktop\\Estudo.topologia","saida":"C:\\Users\\usuario\\Desktop\\Melhorias","somenteDocumento":true,"documento":{"sugerir":"gigabit","formatos":["pdf"]}}
+```
+
+**“Quero outro caminho se um switch cair”** pede redundância por camada, em qualquer velocidade. Use `gerar_mapa` e entregue o outro `documento.pdf`. Se a pessoa pedir os dois estudos, produza dois PDFs separados.
+
+```json
+{"projeto":"C:\\Users\\usuario\\Desktop\\Estudo.topologia","saida":"C:\\Users\\usuario\\Desktop\\Redundancia","somenteDocumento":true,"documento":{"sugerir":"redundancia","formatos":["pdf"]}}
+```
+
+### Como conferir portas e equipamentos
+
+- Em `listar_enlaces`, associe `a`, `portaA`, `mbpsColetadoA` e `capacidadeA`. Faça o mesmo para B. A ordem pode se inverter em outro desenho. `duasPontas` é a confirmação de vizinhança por descoberta. `evidenciaVelocidade` é a confirmação da velocidade, em Mb/s.
+- Com `ambas`, as duas leituras coincidem. Com `uma-ponta`, só uma foi informada. Com `divergente` ou `sem-leitura`, `mbpsHoje` é nulo. Informe a lacuna. A sigla da interface e a capacidade do conector não comprovam a taxa negociada.
+- Nos quadros de Gigabit, leia `corPortaAtualA` e `corPortaAtualB` separadamente da cor do cabo. Duas portas Gigabit a 100 Mb/s ficam em âmbar. Mantenha as portas e verifique cabo, erros e negociação. A causa depende de confirmação. Vermelho marca a ponta limitada. Verde indica que a outra suporta Gigabit. Duas FastEthernet podem ficar vermelhas. Cinza indica capacidade incerta. As cores do mapa físico, do inventário e da redundância seguem as próprias legendas.
+- Prefira uma vaga compatível no próprio switch e preserve o lado que já atende à meta quando a mídia permitir. Se mudar as duas pontas para usar fibra, explique a necessidade de módulos e ativação. Confira `listar_portas` com `equipamento`, `ligadaEm`, estado, conector e reservas. Não desloque um trunk que funciona enquanto houver vaga adequada. Sem capacidade, use o dimensionamento em `planoA` e `planoB`.
+- Confira `documento.gigabit` por ação. Se a lista estiver vazia, comunique que a base não tem ligações elegíveis. O painel ainda pode mostrar trunks em uso. `totalTrunks` conta registros de portas, não alterações. Em redes sem evidência suficiente, evite afirmar que todos os cabos estão a 1 Gb/s.
+- `ler_coleta` e `listar_portas` trazem `pilha` com número, modelo e série por chassi identificado. Relacione `portas[].chassi` com `pilha[].numero`. Sem identificação segura, o número é nulo. Um stack tem um nome e um destino lógico. Cada chassi tem seu próprio modelo e sua série logo abaixo. Não replique uma série para preencher lacunas. Um par vPC reúne dois equipamentos distintos. O keepalive permanece separado do caminho de dados.
+
 ## Um programa, dois modos
 
 Abra `NetTopology.exe` para usar a interface gráfica. Para trabalhar em segundo plano, configure o cliente MCP com o caminho completo desse mesmo executável, o argumento `mcp` e o transporte `stdio`. O cliente inicia o processo e troca mensagens pela entrada e pela saída padrão. O aplicativo não abre uma porta de rede para o MCP.
@@ -124,7 +170,7 @@ Para avaliar ligações abaixo de 1 Gb/s, chame `gerar_mapa` com `somenteDocumen
 
 O campo `documento.organizacao` escolhe o desenho de Melhorias. Use `cascata` para seguir a hierarquia de cima para baixo ou `estrela` para destacar o equipamento com mais vizinhos no recorte. Ao omitir o campo, vale a escolha do projeto. Projetos sem uma escolha abrem em cascata. Na janela, use **Melhorias de Ligações → Dados do documento → Organização das ligações**. A opção também vale para quadros manuais de ligações. O mapa geral e o painel de trunks conservam suas próprias regras.
 
-Nos quadros automáticos de Gigabit, o número liga o cabo à linha do estudo. As portas acompanham a direção do cabo em cada extremidade. As ligações cinza sem número ajudam a localizar os equipamentos. Elas já existem na coleta. Não as inclua entre as alterações. Na proposta, o azul indica a troca de portas, o ocre pede diagnóstico e o vermelho mantém o cabo pendente nas portas atuais.
+Nos quadros automáticos de Gigabit, o número liga o cabo à linha do estudo. As portas acompanham a direção do cabo em cada extremidade. As ligações cinza sem número ajudam a localizar os equipamentos. Elas já existem na coleta. Não as inclua entre as alterações. Na proposta, o azul indica a troca de portas, o âmbar pede diagnóstico e o vermelho mantém o cabo pendente nas portas atuais.
 
 Confira em `documento.diagramas` a organização efetiva de cada desenho, o número de ligações analisadas no quadro, as pendências desenhadas e as referências. Se houver cabos paralelos ou se não houver espaço para separar todas as etiquetas, o desenho usa o traçado automático e registra um aviso. O plano de portas permanece o mesmo.
 
@@ -147,7 +193,7 @@ Para gerar apenas o PDF do mapa geral, use `"formatosMapa": ["pdf"]` sem `soment
 
 Todas são opcionais e ficam em `documento`. Sem elas, o desenho não muda.
 
-- `separarPilha` mostra Stack 1, Stack 2 e os demais membros lado a lado, pelo número do membro na porta. Vale só na cascata.
+- Stacks confirmados aparecem automaticamente com os chassis sobrepostos. Deixe `separarPilha` desmarcado. É uma opção antiga da cascata manual para agrupar portas numeradas sem identificação de chassi.
 - `etiquetaPreenchida` pinta a etiqueta da porta com a cor da ligação.
 - `legendaPosicao` igual a `topo` e `legendaTamanho` de 8 a 28 deixam a legenda grande acima do desenho.
 - `letraGrande` aumenta os nomes e as portas e põe o ícone ao lado do texto, para leitura no celular.
@@ -196,6 +242,12 @@ A opção `documento.formatos` aceita uma lista de extensões. Exemplo de campo 
   ]
 }
 ```
+
+## Se a chamada falhar
+
+- Se a saída já existir, escolha outro nome dentro da pasta autorizada e preserve a anterior. Para caminho recusado, confira a raiz autorizada e a origem, sem ampliar permissões.
+- Se o resultado vier cortado, filtre por equipamento ou por `somenteLentas`. Para as tabelas completas de um estudo gerado, consulte apenas a seção necessária de `resumo.json`.
+- Preserve `projeto.topologia` na área privada da entrega. Evite divulgar coletas, endereços internos e dados de inventário em repositórios, serviços externos ou exemplos públicos.
 
 ## Teste e entrega
 

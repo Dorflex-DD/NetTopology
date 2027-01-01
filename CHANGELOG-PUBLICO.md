@@ -1,3 +1,11 @@
+## v3.0.111 — 2027-01-01
+
+- Nos desenhos, os switches de um stack aparecem um sobre o outro, com a série abaixo do modelo de cada chassi identificado.
+- Em Melhorias, duas portas Gigabit a 100 Mb/s ficam em âmbar. A porta limitada a 100 Mb/s fica em vermelho e a ponta que suporta Gigabit fica em verde.
+- Consulte no MCP a velocidade informada por cada ponta e a capacidade de cada porta. O filtro somenteLentas seleciona as ligações candidatas a melhoria.
+- Ao reabrir um estudo sem ligações para atualizar, o aplicativo conserva o painel de trunks gerado pelo MCP.
+- O guia incluído no aplicativo orienta o agente a gerar o mapa, avaliar a mudança para Gigabit e examinar a redundância em pedidos separados.
+
 ## v3.0.109 — 2027-01-01
 
 - Veja a porta física nas duas pontas de cada cabo no desenho de redundância. O contorno acompanha a cor do cabo.
