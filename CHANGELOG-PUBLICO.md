@@ -1,3 +1,11 @@
+## v3.0.112 — 2027-01-01
+
+- No desenho em Cascata de Melhorias, a pilha de switches fica inteira dentro da folha e separada do equipamento ao lado.
+- Cabos paralelos entre os mesmos dois switches aparecem lado a lado, e cada ponta recebe a cor da sua porta.
+- Ao reler uma coleta ainda em gravação, o aplicativo conserva os equipamentos já lidos e não duplica o arquivo. Coletas de mesmo nome vindas de pastas diferentes ficam com nomes distintos.
+- No estudo de redundância, um switch reconhecido como distribuição só pela posição pede confirmação do papel antes de receber cabos. O par vPC comprovado completa a dupla de destinos.
+- O MCP informa qual campo corrigir quando o pedido chega em formato inválido e avisa quando o desenho não mostra todas as ligações.
+- Um aviso de ligações não confirmadas só aparece quando há ligação de hoje no estudo, com a quantidade exata.
 ## v3.0.111 — 2027-01-01
 
 - Nos desenhos, os switches de um stack aparecem um sobre o outro, com a série abaixo do modelo de cada chassi identificado.

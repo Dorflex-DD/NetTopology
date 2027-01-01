@@ -2,11 +2,20 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.111 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.111/NetTopology_v3.0.111_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.111/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.111)
+**[Baixar v3.0.112 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.112/NetTopology_v3.0.112_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.112/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.112)
 
-[Baixar pelo GitLab](https://gitlab.com/fabioffg/NetTopology/-/releases/v3.0.111/downloads/NetTopology_v3.0.111_executavel_sem-runtime.zip) · [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
+[Baixar pelo GitLab](https://gitlab.com/fabioffg/NetTopology/-/releases/v3.0.112/downloads/NetTopology_v3.0.112_executavel_sem-runtime.zip) · [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-## Novidades da v3.0.111
+## Novidades da v3.0.112
+
+- No desenho em Cascata de Melhorias, a pilha de switches fica inteira dentro da folha e separada do equipamento ao lado.
+- Cabos paralelos entre os mesmos dois switches aparecem lado a lado, e cada ponta recebe a cor da sua porta.
+- Ao reler uma coleta ainda em gravação, o aplicativo conserva os equipamentos já lidos e não duplica o arquivo. Coletas de mesmo nome vindas de pastas diferentes ficam com nomes distintos.
+- No estudo de redundância, um switch reconhecido como distribuição só pela posição pede confirmação do papel antes de receber cabos. O par vPC comprovado completa a dupla de destinos.
+- O MCP informa qual campo corrigir quando o pedido chega em formato inválido e avisa quando o desenho não mostra todas as ligações.
+- Um aviso de ligações não confirmadas só aparece quando há ligação de hoje no estudo, com a quantidade exata.
+
+## Recursos da v3.0.111
 
 ### Quando trocar de porta para chegar a 1 Gb/s
 

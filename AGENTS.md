@@ -120,7 +120,7 @@ Use os nomes ou IDs devolvidos por `ler_coleta`. O aplicativo traz um papel suge
 }
 ```
 
-Os valores de papel aceitos são `core`, `distribuicao`, `acesso` e `ignorar`. Cada dicionário informado substitui as escolhas daquele tipo no estudo. Um objeto vazio restaura a seleção automática. Sem o campo, o projeto mantém suas escolhas. Os dois destinos devem ser switches coletados diferentes situados na camada imediatamente acima. A indicação de um alvo já conectado preserva o cabo. Ela nunca gera uma ligação paralela. As escolhas do estudo ficam no projeto exportado e podem ser revistas em **Melhorias de Ligações → Redundância → Editar**. A organização do desenho é por camadas. Não combine com quadros personalizados, estrela ou separação da pilha.
+Os valores de papel aceitos são `core`, `distribuicao`, `acesso` e `ignorar`. Cada dicionário informado substitui as escolhas daquele tipo no estudo. Um objeto vazio restaura a seleção automática. Sem o campo, o projeto mantém suas escolhas. Os dois destinos devem ser switches coletados diferentes situados na camada imediatamente acima. A indicação de um alvo já conectado preserva o cabo. Ela nunca gera uma ligação paralela. A ordem da lista vale como preferência. Se a meta de dois destinos já fechar sem um dos indicados, `avisos` diz qual ficou de fora. O mesmo vale quando o outro indicado veio antes e está pendente. Um destino inválido no pedido é recusado. Um destino salvo no projeto que deixou de valer com os papéis atuais é desconsiderado e aparece em `avisos`. As escolhas do estudo ficam no projeto exportado e podem ser revistas em **Melhorias de Ligações → Redundância → Editar**. A organização do desenho é por camadas. Não combine com quadros personalizados, estrela ou separação da pilha.
 
 ### Como ler o resultado
 
@@ -128,6 +128,7 @@ Quando dois acessos compartilham um par de distribuições identificado, confira
 
 - Conte destinos distintos por equipamento. Uma pilha vale um destino. Dois cabos para o mesmo vizinho ajudam contra uma ruptura de cabo e continuam sujeitos à perda desse vizinho. Uma ligação direta de acesso ao core pode servir de caminho físico mesmo sem atender à meta de duas distribuições.
 - Confira `origemPapel` e os vínculos de cada par. Quando houver vários candidatos sem indicação suficiente, peça a confirmação antes de escolher uma distribuição ou outro core. Confira as pendências sem criar nomes de equipamentos ou números de porta.
+- A pendência `confirmar-papel` indica um switch de borda ou de WAN sem papel escolhido, que não recebe proposta de cabo. Um destino indicado em `destinos` para esse switch vale como confirmação. Em `definir-destino`, pode faltar confirmar quais switches são distribuição, quando esse papel vem só da posição no desenho e nenhum acesso está ligado abaixo deles. Nos dois casos, confirme com a pessoa e mande `papeis` ou `destinos`.
 - `propostas` contém cabos adicionais, com uma porta identificada em cada ponta. A capacidade é nominal. Uma porta desativada exige confirmação de disponibilidade e habilitação planejada. Confira as reservas de outros planos e valide mídia, ópticas, FEC e distâncias. `conferir` lista observações excluídas da prova.
 - `semFalha` dá a referência. `falhas` remove um switch ou cabo de cada vez e traz os resultados de hoje e da proposta. O teste exclui o equipamento retirado do total de sobreviventes. `acessosComCaminho` aceita trajetos laterais. `acessosPorSubida` exige um nível acima a cada salto. Os caminhos físicos não comprovam continuidade do serviço. Validar VLANs, STP, roteamento, energia, configuração e separação dos trajetos.
 - Em pares vPC confirmados nas duas pontas, cada cabo registra `funcaoVpc`, `dominioVpc` e, quando o agregado é o mesmo, `agregadoVpc`. O peer-link liga os participantes do par. O keepalive dedicado aparece na lista de cabos com `usadoNoCaminhoDeDados` igual a `false`. Ele ocupa portas e serve ao controle. O teste de conectividade física não simula as decisões do protocolo ao perder esse canal.
@@ -172,7 +173,7 @@ O campo `documento.organizacao` escolhe o desenho de Melhorias. Use `cascata` pa
 
 Nos quadros automáticos de Gigabit, o número liga o cabo à linha do estudo. As portas acompanham a direção do cabo em cada extremidade. As ligações cinza sem número ajudam a localizar os equipamentos. Elas já existem na coleta. Não as inclua entre as alterações. Na proposta, o azul indica a troca de portas, o âmbar pede diagnóstico e o vermelho mantém o cabo pendente nas portas atuais.
 
-Confira em `documento.diagramas` a organização efetiva de cada desenho, o número de ligações analisadas no quadro, as pendências desenhadas e as referências. Se houver cabos paralelos ou se não houver espaço para separar todas as etiquetas, o desenho usa o traçado automático e registra um aviso. O plano de portas permanece o mesmo.
+Confira em `documento.diagramas` a organização efetiva de cada desenho, o número de ligações analisadas no quadro, as pendências desenhadas e as referências. Se houver cabos paralelos ou se não houver espaço para separar todas as etiquetas, o desenho usa o traçado automático e registra um aviso. O plano de portas permanece o mesmo. A seleção automática inclui até 60 ligações por estudo. Se houver mais, `avisos` informa quantas ficaram de fora.
 
 O PDF, o projeto editável e o resumo completo ficam em `documento.pdf`, `projeto.topologia` e `resumo.json`. A resposta compacta traz `documento.gigabit` com as portas de hoje, a velocidade em Mb/s, as capacidades e uma ação por ligação. Confira também as notas e os avisos.
 
@@ -200,7 +201,7 @@ Todas são opcionais e ficam em `documento`. Sem elas, o desenho não muda.
 - `camposNaOrdem` segue a ordem escrita em `campos`, por exemplo `["nome","ip","modelo"]`.
 - `tabelaNaOrdem` mantém na tabela a ordem das ligações do pedido.
 - `cabecalhoResumido` tira a contagem de quadros e o nome do arranjo do cabeçalho.
-- `paralelas` desenha lado a lado dois cabos do mesmo par de equipamentos.
+- `paralelas` desenha lado a lado os cabos do mesmo par de equipamentos. Sem o campo, já vale no estudo gigabit.
 - Em um quadro `recomendado`, `"atual": true` na ligação mostra também um cabo que já existe na coleta. Ele não reserva portas e pode repetir o número da ligação nova que o substitui. Use `"numero": ""` para tirar a bolinha.
 
 ## Documento de recomendação
