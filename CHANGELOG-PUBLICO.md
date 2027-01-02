@@ -1,3 +1,12 @@
+## v3.0.115 — 2027-01-01
+
+- Na redundância, o Antes e o Depois saem em folhas separadas, cada um na largura inteira e com os equipamentos no mesmo lugar.
+- As portas ficam afastadas umas das outras, os membros do stack aparecem lado a lado e nenhum fio passa colado em outro nem atrás de etiqueta ou quadro. O cabo do acesso direto ao core contorna a distribuição.
+- A folha é A3 sempre que o desenho cabe. Com muitas portas, ela passa para A2, A1 ou A0, e a letra continua do mesmo tamanho.
+- Em Melhorias de Ligações, a porta Gigabit em cobre que já está em uso fica no lugar. Só o lado FastEthernet muda para uma porta Gigabit livre do próprio switch.
+- Se a porta livre só aceita SFP, o documento pede um módulo SFP de cobre (RJ45) para essa porta. Antes da compra, confira no modelo do switch se ele aceita o módulo.
+- O MCP informa esse módulo no campo modulo e recusa a troca da porta Gigabit em cobre por uma porta SFP do mesmo switch.
+
 ## v3.0.114 — 2027-01-01
 
 - No desenho de redundância, o cabo entre dois equipamentos que ficam um abaixo do outro desce reto. A porta de cima e a de baixo ficam na mesma linha, inclusive quando um dos equipamentos tem mais cabos.

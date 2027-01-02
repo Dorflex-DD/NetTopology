@@ -2,11 +2,20 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.114 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.114/NetTopology_v3.0.114_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.114/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.114)
+**[Baixar v3.0.115 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.115/NetTopology_v3.0.115_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.115/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.115)
 
-[Baixar pelo GitLab](https://gitlab.com/fabioffg/NetTopology/-/releases/v3.0.114/downloads/NetTopology_v3.0.114_executavel_sem-runtime.zip) · [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
+[Baixar pelo GitLab](https://gitlab.com/fabioffg/NetTopology/-/releases/v3.0.115/downloads/NetTopology_v3.0.115_executavel_sem-runtime.zip) · [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-## Novidades da v3.0.114
+## Novidades da v3.0.115
+
+- Na redundância, o Antes e o Depois saem em folhas separadas, cada um na largura inteira e com os equipamentos no mesmo lugar.
+- As portas ficam afastadas umas das outras, os membros do stack aparecem lado a lado e nenhum fio passa colado em outro nem atrás de etiqueta ou quadro. O cabo do acesso direto ao core contorna a distribuição.
+- A folha é A3 sempre que o desenho cabe. Com muitas portas, ela passa para A2, A1 ou A0, e a letra continua do mesmo tamanho.
+- Em Melhorias de Ligações, a porta Gigabit em cobre que já está em uso fica no lugar. Só o lado FastEthernet muda para uma porta Gigabit livre do próprio switch.
+- Se a porta livre só aceita SFP, o documento pede um módulo SFP de cobre (RJ45) para essa porta. Antes da compra, confira no modelo do switch se ele aceita o módulo.
+- O MCP informa esse módulo no campo modulo e recusa a troca da porta Gigabit em cobre por uma porta SFP do mesmo switch.
+
+## Recursos da v3.0.114
 
 - No desenho de redundância, o cabo entre dois equipamentos que ficam um abaixo do outro desce reto. A porta de cima e a de baixo ficam na mesma linha, inclusive quando um dos equipamentos tem mais cabos.
 - O desenho de redundância pode destacar as portas de 100 Mb/s. O botão Mostrar 100 Mb liga e desliga o destaque e inclui a lista desses cabos.
@@ -15,7 +24,7 @@
 ## Recursos da v3.0.113
 
 - Na redundância, um core em stack vale como dois cores. Cada distribuição recebe um cabo em dois chassis diferentes do stack.
-- O desenho de redundância mostra o Antes e o Depois lado a lado, com as portas de cada cabo, os cabos novos e o que ainda falta.
+- O desenho de redundância mostra o Antes e o Depois, com as portas de cada cabo, os cabos novos e o que ainda falta.
 - Em Melhorias, duas portas Gigabit a 100 Mb/s ficam nas mesmas portas, com o pedido de conferir o cabo. Só a ponta limitada a 100 Mb/s muda para uma porta Gigabit livre do próprio switch.
 - As portas indicadas em um mesmo switch ficam próximas umas das outras, para facilitar a passagem dos cabos. Os cruzamentos entre cabos têm a lombada em todos os desenhos.
 - O MCP traz instruções mais curtas para montar cada desenho. Ele recusa uma troca de porta inválida e explica o que corrigir.
@@ -46,7 +55,7 @@ No desenho do laboratório, **LAB-CORE-01** é um core em stack com dois chassis
 - **Controle.** O keepalive dedicado aparece em marrom pontilhado. Ele fica fora do cálculo dos caminhos de dados.
 - **Simulação de falha.** Em **Editar → Simular uma falha**, escolha um switch ou cabo. Confira quais acessos ainda chegam ao core. A seleção muda a prévia e o relatório exportado avalia todas as falhas individuais.
 
-![NetTopology 3.0.114 com o antes e o depois da redundância e o core em stack do laboratório](docs/redundancia-em-x.png)
+![NetTopology 3.0.115 com o antes e o depois da redundância e o core em stack do laboratório](docs/redundancia-em-x.png)
 
 ### Como ler o desenho em X
 
