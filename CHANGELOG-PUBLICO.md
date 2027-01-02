@@ -1,3 +1,9 @@
+## v3.0.114 — 2027-01-01
+
+- No desenho de redundância, o cabo entre dois equipamentos que ficam um abaixo do outro desce reto. A porta de cima e a de baixo ficam na mesma linha, inclusive quando um dos equipamentos tem mais cabos.
+- O desenho de redundância pode destacar as portas de 100 Mb/s. O botão Mostrar 100 Mb liga e desliga o destaque e inclui a lista desses cabos.
+- Em Melhorias de Ligações, o botão Gigabit passa a se chamar FastEthernet, porque mostra as ligações a 100 Mb/s que precisam de melhoria. O aviso que cobria o desenho foi retirado.
+
 ## v3.0.113 — 2027-01-01
 
 - Na redundância, um core em stack vale como dois cores. Cada distribuição recebe um cabo em dois chassis diferentes do stack.

@@ -2,11 +2,17 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.113 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.113/NetTopology_v3.0.113_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.113/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.113)
+**[Baixar v3.0.114 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.114/NetTopology_v3.0.114_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.114/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.114)
 
-[Baixar pelo GitLab](https://gitlab.com/fabioffg/NetTopology/-/releases/v3.0.113/downloads/NetTopology_v3.0.113_executavel_sem-runtime.zip) · [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
+[Baixar pelo GitLab](https://gitlab.com/fabioffg/NetTopology/-/releases/v3.0.114/downloads/NetTopology_v3.0.114_executavel_sem-runtime.zip) · [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-## Novidades da v3.0.113
+## Novidades da v3.0.114
+
+- No desenho de redundância, o cabo entre dois equipamentos que ficam um abaixo do outro desce reto. A porta de cima e a de baixo ficam na mesma linha, inclusive quando um dos equipamentos tem mais cabos.
+- O desenho de redundância pode destacar as portas de 100 Mb/s. O botão Mostrar 100 Mb liga e desliga o destaque e inclui a lista desses cabos.
+- Em Melhorias de Ligações, o botão Gigabit passa a se chamar FastEthernet, porque mostra as ligações a 100 Mb/s que precisam de melhoria. O aviso que cobria o desenho foi retirado.
+
+## Recursos da v3.0.113
 
 - Na redundância, um core em stack vale como dois cores. Cada distribuição recebe um cabo em dois chassis diferentes do stack.
 - O desenho de redundância mostra o Antes e o Depois lado a lado, com as portas de cada cabo, os cabos novos e o que ainda falta.
@@ -19,7 +25,7 @@
 
 ### Quando trocar de porta para chegar a 1 Gb/s
 
-Em **Melhorias de Ligações → Gigabit**, o contorno de cada porta mostra o que a coleta permite concluir. Nos dois cabos do laboratório, as duas pontas registraram 100 Mb/s. Só um deles precisa mudar de porta.
+Em **Melhorias de Ligações → FastEthernet**, o contorno de cada porta mostra o que a coleta permite concluir. Nos dois cabos do laboratório, as duas pontas registraram 100 Mb/s. Só um deles precisa mudar de porta.
 
 | [Ligações de hoje](docs/gigabit-hoje.png) | [Conexões recomendadas](docs/gigabit-proposta.png) |
 | --- | --- |
@@ -40,7 +46,7 @@ No desenho do laboratório, **LAB-CORE-01** é um core em stack com dois chassis
 - **Controle.** O keepalive dedicado aparece em marrom pontilhado. Ele fica fora do cálculo dos caminhos de dados.
 - **Simulação de falha.** Em **Editar → Simular uma falha**, escolha um switch ou cabo. Confira quais acessos ainda chegam ao core. A seleção muda a prévia e o relatório exportado avalia todas as falhas individuais.
 
-![NetTopology 3.0.113 com o antes e o depois da redundância e o core em stack do laboratório](docs/redundancia-em-x.png)
+![NetTopology 3.0.114 com o antes e o depois da redundância e o core em stack do laboratório](docs/redundancia-em-x.png)
 
 ### Como ler o desenho em X
 
@@ -52,7 +58,7 @@ Cada switch de acesso do exemplo tem um cabo verde até uma distribuição. A pr
 
 ### Como exportar o estudo
 
-- Em **Gigabit**, quando falta capacidade, confira quantas portas são necessárias. Você pode escolher **Cascata** ou **Estrela** e definir quais dados aparecem nas caixas. A seleção inicial inclui nome, modelo e número de série.
+- Em **FastEthernet**, quando falta capacidade, confira quantas portas são necessárias. Você pode escolher **Cascata** ou **Estrela** e definir quais dados aparecem nas caixas. A seleção inicial inclui nome, modelo e número de série.
 - Exporte Melhorias em PDF, Excel, Word, CSV, JSON, HTML, PNG, SVG, TIFF, Visio ou draw.io. No Visio e no draw.io, cada página é uma imagem.
 
 ## MCP e linha de comando
