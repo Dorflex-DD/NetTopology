@@ -2,20 +2,20 @@
 
 **Mapeie sua rede a partir de coletas CDP e LLDP.** Confira as portas nas duas pontas de cada enlace, identifique o gateway ativo e gere o inventário por equipamento.
 
-**[Baixar v3.0.112 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.112/NetTopology_v3.0.112_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.112/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.112)
+**[Baixar v3.0.113 para Windows x64 · ZIP portátil](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.113/NetTopology_v3.0.113_executavel_sem-runtime.zip)** · [Verificar SHA-256](https://github.com/Dorflex-DD/NetTopology/releases/download/v3.0.113/SHA256.txt) · [Notas da versão](https://github.com/Dorflex-DD/NetTopology/releases/tag/v3.0.113)
 
-[Baixar pelo GitLab](https://gitlab.com/fabioffg/NetTopology/-/releases/v3.0.112/downloads/NetTopology_v3.0.112_executavel_sem-runtime.zip) · [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
+[Baixar pelo GitLab](https://gitlab.com/fabioffg/NetTopology/-/releases/v3.0.113/downloads/NetTopology_v3.0.113_executavel_sem-runtime.zip) · [Coleta de demonstração](docs/pares.txt) · [Comandos por fabricante](comandos-coleta-por-fabricante.txt) · [Comandos reunidos](comandos-coleta.txt) · [Histórico de versões](CHANGELOG-PUBLICO.md)
 
-## Novidades da v3.0.112
+## Novidades da v3.0.113
 
-- No desenho em Cascata de Melhorias, a pilha de switches fica inteira dentro da folha e separada do equipamento ao lado.
-- Cabos paralelos entre os mesmos dois switches aparecem lado a lado, e cada ponta recebe a cor da sua porta.
-- Ao reler uma coleta ainda em gravação, o aplicativo conserva os equipamentos já lidos e não duplica o arquivo. Coletas de mesmo nome vindas de pastas diferentes ficam com nomes distintos.
-- No estudo de redundância, um switch reconhecido como distribuição só pela posição pede confirmação do papel antes de receber cabos. O par vPC comprovado completa a dupla de destinos.
-- O MCP informa qual campo corrigir quando o pedido chega em formato inválido e avisa quando o desenho não mostra todas as ligações.
-- Um aviso de ligações não confirmadas só aparece quando há ligação de hoje no estudo, com a quantidade exata.
+- Na redundância, um core em stack vale como dois cores. Cada distribuição recebe um cabo em dois chassis diferentes do stack.
+- O desenho de redundância mostra o Antes e o Depois lado a lado, com as portas de cada cabo, os cabos novos e o que ainda falta.
+- Em Melhorias, duas portas Gigabit a 100 Mb/s ficam nas mesmas portas, com o pedido de conferir o cabo. Só a ponta limitada a 100 Mb/s muda para uma porta Gigabit livre do próprio switch.
+- As portas indicadas em um mesmo switch ficam próximas umas das outras, para facilitar a passagem dos cabos. Os cruzamentos entre cabos têm a lombada em todos os desenhos.
+- O MCP traz instruções mais curtas para montar cada desenho. Ele recusa uma troca de porta inválida e explica o que corrigir.
+- A aba Diagnóstico foi retirada.
 
-## Recursos da v3.0.111
+## Como ler os desenhos de melhorias
 
 ### Quando trocar de porta para chegar a 1 Gb/s
 
@@ -32,22 +32,22 @@ O estudo de Gigabit mantém os mesmos vizinhos. Se faltar uma porta compatível,
 
 ### Stack e redundância
 
-No desenho abaixo, **CORE-1** tem dois chassis. Cada um exibe o próprio modelo e, logo abaixo, o número de série coletado. Os dois formam um único destino lógico. Em um par vPC, cada switch continua sendo um destino distinto.
+No desenho do laboratório, **LAB-CORE-01** é um core em stack com dois chassis. Cada chassi vale como um core e recebe um cabo de cada distribuição. Para isso, a coleta do core precisa ter o `show switch` ou o comando equivalente do fabricante. Em um par vPC, cada switch continua sendo um destino distinto.
 
-[Ampliar as portas físicas](docs/portas-fisicas.png) · [Comparar a rede atual e a proposta em X](docs/exemplo-redundancia.png) · [Guia do MCP](AGENTS.md)
+[Ampliar o antes e o depois](docs/redundancia-em-x.png) · [Guia do MCP](AGENTS.md)
 
 - **Cabos em paralelo.** Em um par vPC, confira o domínio na caixa de cada switch. Cada cabo do agregado aparece em uma linha, com as portas nas duas pontas e o nome do Port-Channel (Po) no centro.
 - **Controle.** O keepalive dedicado aparece em marrom pontilhado. Ele fica fora do cálculo dos caminhos de dados.
 - **Simulação de falha.** Em **Editar → Simular uma falha**, escolha um switch ou cabo. Confira quais acessos ainda chegam ao core. A seleção muda a prévia e o relatório exportado avalia todas as falhas individuais.
 
-![NetTopology 3.0.111 com o core em stack e as portas físicas do laboratório](docs/redundancia-em-x.png)
+![NetTopology 3.0.113 com o antes e o depois da redundância e o core em stack do laboratório](docs/redundancia-em-x.png)
 
 ### Como ler o desenho em X
 
 Cada switch de acesso do exemplo tem um cabo verde até uma distribuição. A proposta acrescenta um cabo azul tracejado até a outra distribuição. O mesmo princípio liga as distribuições aos dois cores. O cruzamento no centro do X não representa uma conexão.
 
-1. Na **folha 1**, compare a rede atual com a proposta e confira os papéis e destinos dos switches. Uma pilha conta como um único destino.
-2. Na **folha 2**, siga o cabo azul de **ACESSO-1 · Gi1/0/1** até **DIST-2 · Gi1/0/3**. Antes de instalar, confirme se as duas portas estão disponíveis e se os módulos, as VLANs e a configuração são compatíveis.
+1. Na **folha 1**, compare a rede atual com a proposta e confira os papéis e destinos dos switches. Uma pilha conta como um único destino, com exceção do core em stack, em que cada chassi vale como um core.
+2. Na **folha 2**, siga o cabo azul de **LAB-ACC-02 · Gi0/2** até **LAB-DIST-02 · Gi1/0/4**. Antes de instalar, confirme se as duas portas estão disponíveis e se os módulos, as VLANs e a configuração são compatíveis.
 3. Quando faltam informações para indicar as duas portas, a ligação pendente aparece em laranja e fica fora da simulação.
 
 ### Como exportar o estudo
@@ -240,11 +240,11 @@ Abra a [coleta de laboratório](docs/vizinhos-wan.txt) em VPN & WAN → Roteamen
 
 Um resumo de vizinhos não fornece a lista dos anúncios. A importação dos prefixos por vizinho aceita as consultas indicadas de FortiGate e Cisco IOS. A correlação de um peer com o nome de um equipamento depende de um endereço único. A indicação de duas pontas BGP requer pares recíprocos e AS compatíveis. O mapa físico continua a usar as evidências próprias de CDP e LLDP.
 
-## Portas e diagnóstico
+## Portas e leitura da coleta
 
 Clique na linha para destacá-la. Em **Todas as portas**, verde indica conexão ativa, azul indica porta livre, vermelho indica porta desativada e âmbar indica alerta. Em **Equipamentos**, use as caixas de seleção para escolher o que exportar.
 
-O **Diagnóstico** reorganiza os indicadores ao redimensionar a janela. Na importação, preserve o banner de cada aparelho. O app reconhece campos como `Site: London` e `Room: IDF 2`. A sala tem preferência sobre o site. A lista de salas importada continua prevalecendo sobre a coleta.
+Na importação, preserve o banner de cada aparelho. O app reconhece campos como `Site: London` e `Room: IDF 2`. A sala tem preferência sobre o site. A lista de salas importada continua prevalecendo sobre a coleta.
 
 Os 19 perfis de coleta ganharam consultas complementares conforme a plataforma. Confira a disponibilidade no modelo e na versão do sistema antes de coletar.
 
@@ -265,7 +265,7 @@ O rodapé mostra o nome preenchido, inclusive o padrão. Apague o texto para ocu
 
 Em **Abrir coletas**, confira os nomes sob cada localidade. Use **Adicionar arquivos** para manter os anteriores. O × de cada arquivo retira apenas aquele item da seleção.
 
-Em **Mapa → Exibir**, ligue ou desligue **Mostrar minimapa**. Os pontos únicos de falha podem ser consultados em **Diagnóstico** e ficaram fora dos desenhos.
+Em **Mapa → Exibir**, ligue ou desligue **Mostrar minimapa**. Para ver o que para se um switch ou cabo falhar, use **Melhorias de Ligações → Redundância**.
 
 Em **Cabeçalho**, revise as sugestões da coleta e do projeto antes de aplicar. O nome personalizado aparece no rodapé em todos os estilos. Em **Rodapé do mapa → Tabelas de documentação**, escolha os quadros adicionais.
 
@@ -383,7 +383,7 @@ Guarde o log da sessão com o nome do equipamento e o comando antes de cada resp
 | --- | --- |
 | Organizar por prédio ou sala | Em **Mapa**, carregue um TXT ou Excel ou cole o texto das localidades. Em seguida, escolha **Localidades**. |
 | Conferir as conexões | Em **Enlaces**, consulte origem, destino e portas. No mapa, abra **Detalhes das camadas** para escolher o que exibir. |
-| Revisar a redundância | Em **L1 + L2 + L3**, confira o grupo, a VLAN, o IP virtual e a prioridade. Consulte os pontos únicos de falha em **Diagnóstico**. |
+| Revisar a redundância | Em **L1 + L2 + L3**, confira o grupo, a VLAN, o IP virtual e a prioridade. Simule a perda de um switch ou cabo em **Melhorias de Ligações → Redundância**. |
 | Entregar o inventário | Em **Inventário**, selecione os equipamentos, os tipos e os saltos de vizinhança. Exporte em Excel ou PDF. |
 | Compartilhar o desenho | Exporte o mapa em PDF, PNG ou SVG. Para editar em outra ferramenta, use Visio ou draw.io. |
 

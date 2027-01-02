@@ -2,6 +2,30 @@
 
 Quando o usuário pedir para usar este aplicativo como MCP, procure o servidor `nettopology` no cliente atual e use os nomes e os argumentos anunciados por ele. Alguns clientes exibem o prefixo `mcp__nettopology__`. Se o usuário indicou o arquivo e a tarefa, execute a operação adequada.
 
+## Receita rápida
+
+O aplicativo monta a topologia. O seu trabalho é fazer uma chamada e conferir o resultado. Não desenhe por conta própria em SVG, HTML, Mermaid ou Python e não escolha portas de cabeça.
+
+| A pessoa pediu | Chame | Entregue |
+| --- | --- | --- |
+| O desenho da rede | `gerar_mapa` com `formatosMapa: ["pdf"]` | `mapa.pdf` |
+| Passar ligações para 1 Gb/s | `gerar_mapa` com `somenteDocumento: true` e `documento: {"sugerir":"gigabit"}` | `documento.pdf` |
+| Redundância, contingência da rede, dois caminhos ou X | `gerar_mapa` com `somenteDocumento: true` e `documento: {"sugerir":"redundancia"}` | `documento.pdf` |
+| Só saber quais cabos estão lentos | `listar_enlaces` com `somenteLentas: true` | A resposta em texto |
+| Só saber quais portas estão livres | `listar_portas` com `equipamento` e `estado: "livre"` | A resposta em texto |
+
+Regras que não mudam:
+
+1. Use `sugerir`. Só escreva `quadros` se a pessoa ditar cada ligação.
+2. Duas portas Gigabit a 100 Mb/s ficam onde estão. Confira cabo, erros e negociação. Não recomende trocar de porta Gigabit para porta Gigabit.
+3. Só o lado FastEthernet muda, para uma porta Gigabit livre do próprio switch. O lado que já é Gigabit fica.
+4. Sem porta livre, diga que falta porta. Não invente porta, módulo, switch, modelo nem série.
+5. Uma porta recebe um cabo só. Não repita a mesma porta em dois estudos.
+6. Um core em stack já vale como dois cores. Ligue um cabo em cada chassi, por exemplo Gi1/0/8 e Gi2/0/8. Não peça outro core. Se a resposta pedir `show switch`, diga que falta esse comando na coleta do core.
+7. Antes de entregar, leia `avisos` e `pendencias` e abra o PDF.
+
+Um pedido que contraria essas regras é recusado, com o motivo e a correção. Corrija o pedido e chame de novo.
+
 ## Comece pelo pedido da pessoa
 
 O servidor entrega as regras essenciais ao iniciar. Este guia também está disponível no próprio MCP, no recurso `nettopology://guia/uso`. Se a sessão já estava aberta durante uma atualização, confira a versão em `serverInfo.version` e a presença de `somenteLentas` em `listar_enlaces`. Se faltar esse campo, reconecte o servidor e atualize a lista de ferramentas. Use os argumentos anunciados pela sessão.
@@ -46,7 +70,7 @@ Troque os caminhos de exemplo por caminhos absolutos autorizados. Use uma pasta 
 - Nos quadros de Gigabit, leia `corPortaAtualA` e `corPortaAtualB` separadamente da cor do cabo. Duas portas Gigabit a 100 Mb/s ficam em âmbar. Mantenha as portas e verifique cabo, erros e negociação. A causa depende de confirmação. Vermelho marca a ponta limitada. Verde indica que a outra suporta Gigabit. Duas FastEthernet podem ficar vermelhas. Cinza indica capacidade incerta. As cores do mapa físico, do inventário e da redundância seguem as próprias legendas.
 - Prefira uma vaga compatível no próprio switch e preserve o lado que já atende à meta quando a mídia permitir. Se mudar as duas pontas para usar fibra, explique a necessidade de módulos e ativação. Confira `listar_portas` com `equipamento`, `ligadaEm`, estado, conector e reservas. Não desloque um trunk que funciona enquanto houver vaga adequada. Sem capacidade, use o dimensionamento em `planoA` e `planoB`.
 - Confira `documento.gigabit` por ação. Se a lista estiver vazia, comunique que a base não tem ligações elegíveis. O painel ainda pode mostrar trunks em uso. `totalTrunks` conta registros de portas, não alterações. Em redes sem evidência suficiente, evite afirmar que todos os cabos estão a 1 Gb/s.
-- `ler_coleta` e `listar_portas` trazem `pilha` com número, modelo e série por chassi identificado. Relacione `portas[].chassi` com `pilha[].numero`. Sem identificação segura, o número é nulo. Um stack tem um nome e um destino lógico. Cada chassi tem seu próprio modelo e sua série logo abaixo. Não replique uma série para preencher lacunas. Um par vPC reúne dois equipamentos distintos. O keepalive permanece separado do caminho de dados.
+- `ler_coleta` e `listar_portas` trazem `pilha` com número, modelo e série por chassi identificado. Relacione `portas[].chassi` com `pilha[].numero`. Sem identificação segura, o número é nulo. Um stack tem um nome só. Na redundância, cada chassi do core em stack vale como um core. Cada chassi tem seu próprio modelo e sua série logo abaixo. Não replique uma série para preencher lacunas. Um par vPC reúne dois equipamentos distintos. O keepalive permanece separado do caminho de dados.
 
 ## Um programa, dois modos
 
@@ -124,15 +148,15 @@ Os valores de papel aceitos são `core`, `distribuicao`, `acesso` e `ignorar`. C
 
 ### Como ler o resultado
 
-Quando dois acessos compartilham um par de distribuições identificado, confira `esquemaX`. É um recorte da rede com quatro pares entre as distribuições e os cores e quatro entre os acessos e as distribuições. Um cruzamento de traços não é uma conexão. Na meta em X, verde indica ligação existente, azul tracejado indica proposta com portas e laranja tracejado indica necessidade sem cabo definido. Se faltar um core independente, o segundo destino fica nulo e a perna pendente não participa da simulação. Para o restante da rede, consulte `equipamentos`, `propostas` e `pendencias`.
+Quando dois acessos compartilham um par de distribuições identificado, confira `esquemaX`. É um recorte da rede com quatro pares entre as distribuições e os cores e quatro entre os acessos e as distribuições. Um cruzamento de traços não é uma conexão. Na meta em X, verde indica ligação existente, azul tracejado indica proposta com portas e laranja tracejado indica necessidade sem cabo definido. Em um core em stack, os dois cores do desenho são os chassis, com o número em `equipamentos[].chassi`. Se houver um único core sem stack, o segundo destino fica nulo e a perna pendente não participa da simulação. Para o restante da rede, consulte `equipamentos`, `propostas` e `pendencias`.
 
-- Conte destinos distintos por equipamento. Uma pilha vale um destino. Dois cabos para o mesmo vizinho ajudam contra uma ruptura de cabo e continuam sujeitos à perda desse vizinho. Uma ligação direta de acesso ao core pode servir de caminho físico mesmo sem atender à meta de duas distribuições.
+- Conte destinos distintos. Se o único core é um stack, `coreEmStack` é verdadeiro e cada chassi conta como um core. Os cabos trazem `chassiA` ou `chassiB`, e `pontoA` e `pontoB` são os mesmos valores de `id` em `equipamentos`. Um stack de distribuição ou de acesso conta como um destino. A pendência `confirmar-chassi` indica que falta a lista de portas ou o `show switch` na coleta do core (`show virtual-chassis` no Juniper, `show vsf` no Aruba, `display irf` no H3C, `display stack` no Huawei). Não peça outro core nesse caso. Dois cabos para o mesmo vizinho ajudam contra uma ruptura de cabo e continuam sujeitos à perda desse vizinho. Uma ligação direta de acesso ao core pode servir de caminho físico mesmo sem atender à meta de duas distribuições.
 - Confira `origemPapel` e os vínculos de cada par. Quando houver vários candidatos sem indicação suficiente, peça a confirmação antes de escolher uma distribuição ou outro core. Confira as pendências sem criar nomes de equipamentos ou números de porta.
 - A pendência `confirmar-papel` indica um switch de borda ou de WAN sem papel escolhido, que não recebe proposta de cabo. Um destino indicado em `destinos` para esse switch vale como confirmação. Em `definir-destino`, pode faltar confirmar quais switches são distribuição, quando esse papel vem só da posição no desenho e nenhum acesso está ligado abaixo deles. Nos dois casos, confirme com a pessoa e mande `papeis` ou `destinos`.
 - `propostas` contém cabos adicionais, com uma porta identificada em cada ponta. A capacidade é nominal. Uma porta desativada exige confirmação de disponibilidade e habilitação planejada. Confira as reservas de outros planos e valide mídia, ópticas, FEC e distâncias. `conferir` lista observações excluídas da prova.
 - `semFalha` dá a referência. `falhas` remove um switch ou cabo de cada vez e traz os resultados de hoje e da proposta. O teste exclui o equipamento retirado do total de sobreviventes. `acessosComCaminho` aceita trajetos laterais. `acessosPorSubida` exige um nível acima a cada salto. Os caminhos físicos não comprovam continuidade do serviço. Validar VLANs, STP, roteamento, energia, configuração e separação dos trajetos.
 - Em pares vPC confirmados nas duas pontas, cada cabo registra `funcaoVpc`, `dominioVpc` e, quando o agregado é o mesmo, `agregadoVpc`. O peer-link liga os participantes do par. O keepalive dedicado aparece na lista de cabos com `usadoNoCaminhoDeDados` igual a `false`. Ele ocupa portas e serve ao controle. O teste de conectividade física não simula as decisões do protocolo ao perder esse canal.
-- A resposta rápida de `gerar_mapa` resume o plano. Consulte `documento.redundancia` em `resumo.json` para todas as simulações, inclusive as rupturas de cabos paralelos. O comparativo mostra a porta física junto a cada ponta, com contorno na cor do cabo. Quando houver um desenho em X, abra também a folha ampliada. Cada cabo do agregado aparece em sua própria linha. O controle usa pontilhado marrom. As pendências ficam sem número de porta. Para conferir os dados, associe os IDs de `esquemaX.ligacoes[].cabos` aos itens de `atuais` ou `propostas`. Use `portaA` com `a` e `portaB` com `b`, inclusive se o desenho inverter a ordem. As interligações laterais e o controle estão em `atuais`. A lista de ligações de Gigabit continua disponível no projeto. A ferramenta não altera equipamentos da rede.
+- A resposta rápida de `gerar_mapa` resume o plano. Consulte `documento.redundancia` em `resumo.json` para todas as simulações, inclusive as rupturas de cabos paralelos. O comparativo mostra o antes, com as ligações atuais, e o depois, com os cabos novos. A porta física aparece junto a cada ponta, com contorno na cor do cabo. Quando houver um desenho em X, abra também a folha ampliada. Cada cabo do agregado aparece em sua própria linha. O controle usa pontilhado marrom. As pendências ficam sem número de porta. Para conferir os dados, associe os IDs de `esquemaX.ligacoes[].cabos` aos itens de `atuais` ou `propostas`. Use `portaA` com `a` e `portaB` com `b`, inclusive se o desenho inverter a ordem. As interligações laterais e o controle estão em `atuais`. A lista de ligações de Gigabit continua disponível no projeto. A ferramenta não altera equipamentos da rede.
 
 ## Contingência por outro vizinho
 
@@ -178,7 +202,7 @@ Confira em `documento.diagramas` a organização efetiva de cada desenho, o núm
 O PDF, o projeto editável e o resumo completo ficam em `documento.pdf`, `projeto.topologia` e `resumo.json`. A resposta compacta traz `documento.gigabit` com as portas de hoje, a velocidade em Mb/s, as capacidades e uma ação por ligação. Confira também as notas e os avisos.
 
 - `mudar-portas` indica vagas nos mesmos equipamentos. Preserve a ponta Gigabit quando o meio permitir. Confirme o cabo, o módulo, a disponibilidade e a configuração das portas.
-- `diagnosticar` indica que as duas interfaces já suportam Gigabit. Confira o cabo, a negociação e os erros antes de trocar portas.
+- `diagnosticar` indica que as duas interfaces já suportam Gigabit. Mantenha as portas e confira o cabo, a negociação e os erros.
 - `pendente` conserva o enlace da coleta e deixa `novaA` e `novaB` nulas. Quando faltar capacidade local, leia `planoA` e `planoB` e apresente as duas pontas, mesmo se só uma puder melhorar agora. Não crie outro vizinho nem outro cabo. Contingência é um estudo separado.
 - Em cada ponta, `manter` reaproveita a interface já compatível. `candidata` identifica uma vaga local condicional depois de atribuir todos os pares completos. Antes da migração, confirme reserva, estado, conector, módulo, cabeamento e negociação. Porta desativada precisa ser habilitada no local. Em `verificar`, a disponibilidade é incerta.
 - Em `substituir`, proponha substituir o switch no mesmo papel e preserve as conexões existentes. `faltam`, `minimoGigabit` e `fibrasAtivas` são totais por equipamento no estudo. Conte o equipamento uma só vez, mesmo que apareça em várias linhas. O mínimo é de portas simultâneas, além de atender os demais serviços do equipamento. Não atribua número de porta ao substituto sem o modelo e o inventário. Confirme no local os requisitos de acesso, PoE e mídias.

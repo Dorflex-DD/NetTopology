@@ -1,3 +1,12 @@
+## v3.0.113 — 2027-01-01
+
+- Na redundância, um core em stack vale como dois cores. Cada distribuição recebe um cabo em dois chassis diferentes do stack.
+- O desenho de redundância mostra o Antes e o Depois lado a lado, com as portas de cada cabo, os cabos novos e o que ainda falta.
+- Em Melhorias, duas portas Gigabit a 100 Mb/s ficam nas mesmas portas, com o pedido de conferir o cabo. Só a ponta limitada a 100 Mb/s muda para uma porta Gigabit livre do próprio switch.
+- As portas indicadas em um mesmo switch ficam próximas umas das outras, para facilitar a passagem dos cabos. Os cruzamentos entre cabos têm a lombada em todos os desenhos.
+- O MCP traz instruções mais curtas para montar cada desenho. Ele recusa uma troca de porta inválida e explica o que corrigir.
+- A aba Diagnóstico foi retirada.
+
 ## v3.0.112 — 2027-01-01
 
 - No desenho em Cascata de Melhorias, a pilha de switches fica inteira dentro da folha e separada do equipamento ao lado.
